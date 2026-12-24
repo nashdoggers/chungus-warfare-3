@@ -1,8 +1,8 @@
-# Modern Warfare 3 Co-op Mod
+# Modern Warfare 3 Campaign Co-op Mod
 
 Play the campaign of Call of Duty: Modern Warfare 3 (2011) with a friend.
 
-**[Download](https://github.com/nashdoggers/modern-warfare-3-coop-mod/releases)** · [Known issues](KNOWN-ISSUES.md) · [Report a bug](https://github.com/nashdoggers/modern-warfare-3-coop-mod/issues/new/choose)
+**[Download](https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/releases)** · [Known issues](KNOWN-ISSUES.md) · [Report a bug](https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/issues/new/choose)
 
 > **Early test version.** Five missions have been finished by two people. Nobody has played the whole campaign with it yet, so expect bugs.
 
@@ -38,7 +38,7 @@ In every mission:
 
 You both need Windows 11, your own copy of the game on Steam, and the same version of this mod.
 
-1. [Download the zip](https://github.com/nashdoggers/modern-warfare-3-coop-mod/releases) and unpack it into a new folder, not into the game's folder.
+1. [Download the zip](https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/releases) and unpack it into a new folder, not into the game's folder.
 2. Start `ChungusWarfare3.exe`. Windows may warn you, because the program is not signed.
 3. Press **Install the mod**.
 
