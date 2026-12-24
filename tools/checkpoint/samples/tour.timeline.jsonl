@@ -1,0 +1,719 @@
+{"at":3,"copy":"A","key":"launch","value":"starting"}
+{"at":3,"copy":"A","key":"sync","value":"waiting for a level"}
+{"at":5,"copy":"B","key":"launch","value":"starting"}
+{"at":5,"copy":"B","key":"sync","value":"waiting for a level"}
+{"at":7,"copy":"A","key":"launch","value":"menu"}
+{"at":7,"copy":"A","key":"world","value":"map= t=0 running=0 coop=0 slots=0,0"}
+{"at":7,"copy":"B","key":"launch","value":"menu"}
+{"at":7,"copy":"B","key":"world","value":"map= t=0 running=0 coop=0 slots=0,0"}
+{"at":14,"copy":"A","key":"launch","value":"lobby 2 of 2 sp_ny_manhattan"}
+{"at":14,"copy":"B","key":"launch","value":"lobby 2 of 2 sp_ny_manhattan"}
+{"at":14,"copy":"A","key":"world","value":"map= t=0 running=0 coop=1 slots=2,4"}
+{"at":14,"copy":"B","key":"world","value":"map= t=0 running=0 coop=1 slots=4,2"}
+{"at":16,"copy":"A","key":"launch","value":"loading sp_ny_manhattan"}
+{"at":16,"copy":"B","key":"launch","value":"loading sp_ny_manhattan"}
+{"at":24,"copy":"A","key":"script_errors","value":"none"}
+{"at":25,"copy":"B","key":"script_errors","value":"none"}
+{"at":59,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=300 running=0 coop=1 slots=2,4"}
+{"at":59,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=300 running=0 coop=1 slots=4,2"}
+{"at":60,"copy":"A","key":"launch","value":"inlevel sp_ny_manhattan"}
+{"at":60,"copy":"A","key":"sync","value":"waiting for the joiner's numbers"}
+{"at":60,"copy":"A","key":"p0","value":"here x=-4192 y=-3600 z=-111 yaw=95 health=100 alive=1 weapon=none clip=-1 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":60,"copy":"A","key":"p1","value":"other PC x=-4266 y=-3617 z=-14 yaw=82 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":60,"copy":"B","key":"launch","value":"inlevel sp_ny_manhattan"}
+{"at":60,"copy":"B","key":"sync","value":"ok"}
+{"at":60,"copy":"B","key":"p0","value":"other PC x=-4192 y=-3600 z=-111 yaw=95 health=100 alive=1 weapon=none clip=-1 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":60,"copy":"B","key":"p1","value":"here x=-4266 y=-3617 z=-14 yaw=82 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":61,"copy":"A","key":"sync","value":"ok"}
+{"at":64,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=3900 running=1 coop=1 slots=2,4"}
+{"at":64,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=3850 running=1 coop=1 slots=4,2"}
+{"at":65,"copy":"A","key":"p0","value":"here x=-4229 y=-3241 z=-120 yaw=120 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=369 shots=0 reloads=0 stance=crouched t=5000"}
+{"at":65,"copy":"A","key":"p1","value":"other PC x=-4180 y=-3455 z=-120 yaw=102 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=124 shots=0 reloads=0 stance=standing t=5000"}
+{"at":65,"copy":"B","key":"p0","value":"other PC x=-4229 y=-3241 z=-120 yaw=120 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=369 shots=0 reloads=0 stance=crouched t=5000"}
+{"at":65,"copy":"B","key":"p1","value":"here x=-4180 y=-3455 z=-120 yaw=102 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=124 shots=0 reloads=0 stance=standing t=5000"}
+{"at":69,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=8900 running=1 coop=1 slots=2,4"}
+{"at":69,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=8850 running=1 coop=1 slots=4,2"}
+{"at":70,"copy":"A","key":"p0","value":"here x=-4328 y=-2936 z=-120 yaw=81 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=21 ammo=667 walked=698 shots=9 reloads=0 stance=standing t=10000"}
+{"at":70,"copy":"A","key":"p1","value":"other PC x=-4299 y=-3076 z=-120 yaw=105 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=29 ammo=675 walked=523 shots=1 reloads=0 stance=standing t=10000"}
+{"at":70,"copy":"B","key":"p0","value":"other PC x=-4328 y=-2936 z=-120 yaw=81 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=21 ammo=667 walked=698 shots=9 reloads=0 stance=standing t=10000"}
+{"at":70,"copy":"B","key":"p1","value":"here x=-4299 y=-3076 z=-120 yaw=105 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=29 ammo=675 walked=523 shots=1 reloads=0 stance=standing t=10000"}
+{"at":74,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=13900 running=1 coop=1 slots=2,4"}
+{"at":74,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=13850 running=1 coop=1 slots=4,2"}
+{"at":75,"copy":"A","key":"p0","value":"here x=-4352 y=-2847 z=-120 yaw=93 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=646 walked=882 shots=30 reloads=0 stance=standing t=15000"}
+{"at":75,"copy":"A","key":"p1","value":"other PC x=-4338 y=-2981 z=-120 yaw=93 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=29 ammo=675 walked=693 shots=1 reloads=0 stance=standing t=15000"}
+{"at":75,"copy":"B","key":"p0","value":"other PC x=-4352 y=-2847 z=-120 yaw=93 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=646 walked=882 shots=30 reloads=0 stance=standing t=15000"}
+{"at":75,"copy":"B","key":"p1","value":"here x=-4338 y=-2981 z=-120 yaw=93 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=29 ammo=675 walked=693 shots=1 reloads=0 stance=standing t=15000"}
+{"at":90,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=27900 running=1 coop=1 slots=2,4"}
+{"at":90,"copy":"A","key":"p0","value":"here x=-4375 y=-2747 z=-120 yaw=-74 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=643 walked=984 shots=33 reloads=1 stance=standing t=28000"}
+{"at":90,"copy":"A","key":"p1","value":"other PC x=-4308 y=-2979 z=-120 yaw=106 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=673 walked=723 shots=3 reloads=0 stance=standing t=28000"}
+{"at":90,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=28050 running=1 coop=1 slots=4,2"}
+{"at":90,"copy":"B","key":"p0","value":"other PC x=-4375 y=-2747 z=-120 yaw=-74 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=643 walked=984 shots=33 reloads=1 stance=standing t=28000"}
+{"at":90,"copy":"B","key":"p1","value":"here x=-4308 y=-2979 z=-120 yaw=106 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=673 walked=723 shots=3 reloads=0 stance=standing t=28000"}
+{"at":95,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=32950 running=1 coop=1 slots=2,4"}
+{"at":95,"copy":"A","key":"p0","value":"here x=-4409 y=-2707 z=-112 yaw=94 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=616 walked=1165 shots=60 reloads=1 stance=standing t=33000"}
+{"at":95,"copy":"A","key":"p1","value":"other PC x=-4317 y=-2814 z=-120 yaw=97 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=11 ammo=657 walked=925 shots=19 reloads=0 stance=standing t=33000"}
+{"at":95,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=33050 running=1 coop=1 slots=4,2"}
+{"at":95,"copy":"B","key":"p0","value":"other PC x=-4409 y=-2707 z=-112 yaw=94 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=616 walked=1165 shots=60 reloads=1 stance=standing t=33000"}
+{"at":95,"copy":"B","key":"p1","value":"here x=-4317 y=-2814 z=-120 yaw=97 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=11 ammo=657 walked=925 shots=19 reloads=0 stance=standing t=33000"}
+{"at":100,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=37950 running=1 coop=1 slots=2,4"}
+{"at":100,"copy":"A","key":"p0","value":"here x=-4381 y=-2256 z=-120 yaw=91 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=9 ammo=595 walked=1677 shots=81 reloads=2 stance=standing t=38000"}
+{"at":100,"copy":"A","key":"p1","value":"other PC x=-4398 y=-2549 z=-118 yaw=90 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=4 ammo=650 walked=1242 shots=26 reloads=0 stance=standing t=38000"}
+{"at":100,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=38050 running=1 coop=1 slots=4,2"}
+{"at":100,"copy":"B","key":"p0","value":"other PC x=-4381 y=-2256 z=-120 yaw=91 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=9 ammo=595 walked=1677 shots=81 reloads=2 stance=standing t=38000"}
+{"at":100,"copy":"B","key":"p1","value":"here x=-4398 y=-2549 z=-118 yaw=90 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=4 ammo=650 walked=1242 shots=26 reloads=0 stance=standing t=38000"}
+{"at":105,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=43000 running=1 coop=1 slots=2,4"}
+{"at":105,"copy":"A","key":"p0","value":"here x=-4463 y=-1723 z=-112 yaw=84 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=12 ammo=568 walked=2228 shots=108 reloads=3 stance=standing t=43000"}
+{"at":105,"copy":"A","key":"p1","value":"other PC x=-4390 y=-1970 z=-120 yaw=89 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=640 walked=1822 shots=36 reloads=1 stance=standing t=43000"}
+{"at":105,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=43100 running=1 coop=1 slots=4,2"}
+{"at":105,"copy":"B","key":"p0","value":"other PC x=-4463 y=-1723 z=-112 yaw=84 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=12 ammo=568 walked=2228 shots=108 reloads=3 stance=standing t=43000"}
+{"at":105,"copy":"B","key":"p1","value":"here x=-4390 y=-1970 z=-120 yaw=89 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=640 walked=1822 shots=36 reloads=1 stance=standing t=43000"}
+{"at":110,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=48000 running=1 coop=1 slots=2,4"}
+{"at":110,"copy":"A","key":"p0","value":"here x=-4470 y=-1133 z=-112 yaw=71 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=20 ammo=546 walked=2823 shots=130 reloads=4 stance=standing t=48000"}
+{"at":110,"copy":"A","key":"p1","value":"other PC x=-4495 y=-1443 z=-112 yaw=72 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=616 walked=2370 shots=60 reloads=2 stance=standing t=48000"}
+{"at":110,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=48100 running=1 coop=1 slots=4,2"}
+{"at":110,"copy":"B","key":"p0","value":"other PC x=-4470 y=-1133 z=-112 yaw=71 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=20 ammo=546 walked=2823 shots=130 reloads=4 stance=standing t=48000"}
+{"at":110,"copy":"B","key":"p1","value":"here x=-4495 y=-1443 z=-112 yaw=72 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=616 walked=2370 shots=60 reloads=2 stance=standing t=48000"}
+{"at":115,"copy":"B","key":"p0","value":"other PC x=-4230 y=-634 z=-120 yaw=88 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=526 walked=3403 shots=150 reloads=4 stance=standing t=53000"}
+{"at":115,"copy":"B","key":"p1","value":"here x=-4415 y=-836 z=-120 yaw=48 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=20 ammo=606 walked=3000 shots=70 reloads=2 stance=standing t=53000"}
+{"at":115,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=53000 running=1 coop=1 slots=2,4"}
+{"at":115,"copy":"A","key":"p0","value":"here x=-4230 y=-634 z=-120 yaw=88 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=526 walked=3403 shots=150 reloads=4 stance=standing t=53000"}
+{"at":115,"copy":"A","key":"p1","value":"other PC x=-4415 y=-836 z=-120 yaw=48 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=20 ammo=606 walked=3000 shots=70 reloads=2 stance=standing t=53000"}
+{"at":115,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=53150 running=1 coop=1 slots=4,2"}
+{"at":120,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=58050 running=1 coop=1 slots=2,4"}
+{"at":120,"copy":"A","key":"p0","value":"here x=-4271 y=-105 z=-120 yaw=20 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=16 ammo=512 walked=3978 shots=164 reloads=5 stance=standing t=58000"}
+{"at":120,"copy":"A","key":"p1","value":"other PC x=-4255 y=-315 z=-120 yaw=110 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=12 ammo=598 walked=3627 shots=78 reloads=2 stance=standing t=58000"}
+{"at":120,"copy":"B","key":"p0","value":"other PC x=-4271 y=-105 z=-120 yaw=20 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=16 ammo=512 walked=3978 shots=164 reloads=5 stance=standing t=58000"}
+{"at":120,"copy":"B","key":"p1","value":"here x=-4255 y=-315 z=-120 yaw=110 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=12 ammo=598 walked=3627 shots=78 reloads=2 stance=standing t=58000"}
+{"at":120,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=58200 running=1 coop=1 slots=4,2"}
+{"at":125,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=63100 running=1 coop=1 slots=2,4"}
+{"at":125,"copy":"A","key":"p0","value":"here x=-3958 y=279 z=-120 yaw=6 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=493 walked=4475 shots=183 reloads=6 stance=standing t=63000"}
+{"at":125,"copy":"A","key":"p1","value":"other PC x=-4230 y=-8 z=-120 yaw=14 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=26 ammo=582 walked=4019 shots=94 reloads=3 stance=standing t=63000"}
+{"at":125,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=63200 running=1 coop=1 slots=4,2"}
+{"at":125,"copy":"B","key":"p0","value":"other PC x=-3958 y=279 z=-120 yaw=6 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=493 walked=4475 shots=183 reloads=6 stance=standing t=63000"}
+{"at":125,"copy":"B","key":"p1","value":"here x=-4230 y=-8 z=-120 yaw=14 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=26 ammo=582 walked=4019 shots=94 reloads=3 stance=standing t=63000"}
+{"at":130,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=68150 running=1 coop=1 slots=2,4"}
+{"at":130,"copy":"A","key":"p0","value":"here x=-3529 y=392 z=-109 yaw=-1 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=22 ammo=488 walked=4950 shots=188 reloads=6 stance=standing t=68000"}
+{"at":130,"copy":"A","key":"p1","value":"other PC x=-3824 y=316 z=-120 yaw=7 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=16 ammo=662 walked=4566 shots=103 reloads=3 stance=standing t=68000"}
+{"at":130,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=68300 running=1 coop=1 slots=4,2"}
+{"at":131,"copy":"B","key":"p0","value":"other PC x=-3361 y=370 z=-103 yaw=-9 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=22 ammo=488 walked=5120 shots=188 reloads=6 stance=standing t=69000"}
+{"at":131,"copy":"B","key":"p1","value":"here x=-3653 y=334 z=-114 yaw=3 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=16 ammo=662 walked=4738 shots=103 reloads=3 stance=standing t=69000"}
+{"at":135,"copy":"A","key":"p0","value":"here x=-2887 y=386 z=-78 yaw=49 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=10 ammo=476 walked=5617 shots=200 reloads=6 stance=standing t=73000"}
+{"at":135,"copy":"A","key":"p1","value":"other PC x=-3088 y=341 z=-86 yaw=9 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=11 ammo=657 walked=5316 shots=108 reloads=3 stance=standing t=73000"}
+{"at":135,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=73200 running=1 coop=1 slots=2,4"}
+{"at":135,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=73400 running=1 coop=1 slots=4,2"}
+{"at":136,"copy":"B","key":"p0","value":"other PC x=-2772 y=501 z=-77 yaw=67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=10 ammo=476 walked=5781 shots=200 reloads=6 stance=standing t=74000"}
+{"at":136,"copy":"B","key":"p1","value":"here x=-2928 y=398 z=-83 yaw=32 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=11 ammo=657 walked=5488 shots=108 reloads=3 stance=standing t=74000"}
+{"at":140,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=78300 running=1 coop=1 slots=2,4"}
+{"at":140,"copy":"A","key":"p0","value":"here x=-2581 y=684 z=-69 yaw=43 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=466 walked=6168 shots=210 reloads=7 stance=standing t=78000"}
+{"at":140,"copy":"A","key":"p1","value":"other PC x=-2671 y=540 z=-73 yaw=47 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=4 ammo=650 walked=5836 shots=115 reloads=3 stance=standing t=78000"}
+{"at":140,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=78400 running=1 coop=1 slots=4,2"}
+{"at":141,"copy":"B","key":"p0","value":"other PC x=-2518 y=696 z=-66 yaw=35 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=27 ammo=463 walked=6285 shots=213 reloads=7 stance=standing t=79000"}
+{"at":141,"copy":"B","key":"p1","value":"here x=-2614 y=635 z=-70 yaw=35 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=0 ammo=646 walked=5948 shots=119 reloads=3 stance=standing t=79000"}
+{"at":156,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=94300 running=1 coop=1 slots=2,4"}
+{"at":156,"copy":"A","key":"p0","value":"here x=-2294 y=634 z=-45 yaw=44 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=434 walked=6611 shots=242 reloads=8 stance=standing t=94000"}
+{"at":156,"copy":"A","key":"p1","value":"other PC x=-2502 y=717 z=-60 yaw=51 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=22 ammo=638 walked=6246 shots=127 reloads=4 stance=standing t=94000"}
+{"at":156,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=93450 running=1 coop=1 slots=4,2"}
+{"at":156,"copy":"B","key":"p0","value":"other PC x=-2294 y=634 z=-45 yaw=44 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=434 walked=6611 shots=242 reloads=8 stance=standing t=94000"}
+{"at":156,"copy":"B","key":"p1","value":"here x=-2502 y=717 z=-60 yaw=51 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=22 ammo=638 walked=6246 shots=127 reloads=4 stance=standing t=94000"}
+{"at":156,"copy":"A","key":"game_error","value":"3: COOP_HOST_END_GAME"}
+{"at":157,"copy":"A","key":"launch","value":"ended sp_ny_manhattan"}
+{"at":157,"copy":"B","key":"launch","value":"ended sp_ny_manhattan"}
+{"at":162,"copy":"A","key":"launch","value":"menu"}
+{"at":162,"copy":"B","key":"launch","value":"menu"}
+{"at":162,"copy":"A","key":"launch","value":"lobby 2 of 2 sp_payback"}
+{"at":162,"copy":"B","key":"launch","value":"lobby 2 of 2 sp_payback"}
+{"at":163,"copy":"A","key":"world","value":"map=sp_ny_manhattan t=94450 running=0 coop=1 slots=2,4"}
+{"at":163,"copy":"B","key":"world","value":"map=sp_ny_manhattan t=94450 running=0 coop=1 slots=4,2"}
+{"at":164,"copy":"B","key":"launch","value":"loading sp_payback"}
+{"at":165,"copy":"A","key":"launch","value":"loading sp_payback"}
+{"at":201,"copy":"A","key":"world","value":"map=sp_payback t=300 running=0 coop=1 slots=2,4"}
+{"at":201,"copy":"B","key":"world","value":"map=sp_payback t=300 running=0 coop=1 slots=4,2"}
+{"at":202,"copy":"A","key":"launch","value":"inlevel sp_payback"}
+{"at":202,"copy":"A","key":"sync","value":"waiting for the joiner's numbers"}
+{"at":202,"copy":"A","key":"p0","value":"here x=-288 y=-1086 z=821 yaw=167 health=100 alive=1 weapon=none clip=-1 ammo=669 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":202,"copy":"A","key":"p1","value":"other PC x=-9673 y=-6055 z=-55 yaw=44 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":202,"copy":"B","key":"launch","value":"inlevel sp_payback"}
+{"at":202,"copy":"B","key":"p0","value":"other PC x=-288 y=-1086 z=821 yaw=167 health=100 alive=1 weapon=none clip=-1 ammo=669 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":202,"copy":"B","key":"p1","value":"here x=-9673 y=-6055 z=-55 yaw=44 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":203,"copy":"A","key":"sync","value":"ok"}
+{"at":206,"copy":"A","key":"world","value":"map=sp_payback t=3900 running=1 coop=1 slots=2,4"}
+{"at":206,"copy":"B","key":"world","value":"map=sp_payback t=3850 running=1 coop=1 slots=4,2"}
+{"at":207,"copy":"A","key":"p0","value":"here x=-451 y=-1148 z=786 yaw=-73 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=215 shots=0 reloads=0 stance=standing t=5000"}
+{"at":207,"copy":"A","key":"p1","value":"other PC x=-377 y=-1109 z=784 yaw=-156 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=142 shots=0 reloads=0 stance=standing t=5000"}
+{"at":207,"copy":"B","key":"p0","value":"other PC x=-451 y=-1148 z=786 yaw=-73 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=215 shots=0 reloads=0 stance=standing t=5000"}
+{"at":207,"copy":"B","key":"p1","value":"here x=-377 y=-1109 z=784 yaw=-156 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=142 shots=0 reloads=0 stance=standing t=5000"}
+{"at":211,"copy":"B","key":"world","value":"map=sp_payback t=8850 running=1 coop=1 slots=4,2"}
+{"at":211,"copy":"A","key":"world","value":"map=sp_payback t=8900 running=1 coop=1 slots=2,4"}
+{"at":212,"copy":"A","key":"p0","value":"here x=-363 y=-1136 z=784 yaw=107 health=100 alive=1 weapon=m4m203_acog_payback clip=18 ammo=657 walked=322 shots=12 reloads=0 stance=standing t=10000"}
+{"at":212,"copy":"A","key":"p1","value":"other PC x=-377 y=-1109 z=784 yaw=52 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=142 shots=0 reloads=0 stance=standing t=10000"}
+{"at":212,"copy":"B","key":"p0","value":"other PC x=-363 y=-1136 z=784 yaw=107 health=100 alive=1 weapon=m4m203_acog_payback clip=18 ammo=657 walked=322 shots=12 reloads=0 stance=standing t=10000"}
+{"at":212,"copy":"B","key":"p1","value":"here x=-377 y=-1109 z=784 yaw=52 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=142 shots=0 reloads=0 stance=standing t=10000"}
+{"at":216,"copy":"A","key":"world","value":"map=sp_payback t=13900 running=1 coop=1 slots=2,4"}
+{"at":216,"copy":"B","key":"world","value":"map=sp_payback t=13850 running=1 coop=1 slots=4,2"}
+{"at":217,"copy":"A","key":"p0","value":"here x=-363 y=-1136 z=784 yaw=-8 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=322 shots=12 reloads=1 stance=standing t=15000"}
+{"at":217,"copy":"A","key":"p1","value":"other PC x=-246 y=-1152 z=786 yaw=-98 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=456 shots=0 reloads=0 stance=standing t=15000"}
+{"at":217,"copy":"B","key":"p0","value":"other PC x=-363 y=-1136 z=784 yaw=-8 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=322 shots=12 reloads=1 stance=standing t=15000"}
+{"at":217,"copy":"B","key":"p1","value":"here x=-246 y=-1152 z=786 yaw=-98 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=456 shots=0 reloads=0 stance=standing t=15000"}
+{"at":222,"copy":"A","key":"world","value":"map=sp_payback t=19900 running=1 coop=1 slots=2,4"}
+{"at":222,"copy":"A","key":"p0","value":"here x=-293 y=-1090 z=784 yaw=-147 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=20000"}
+{"at":222,"copy":"A","key":"p1","value":"other PC x=-399 y=-1159 z=786 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=614 shots=0 reloads=0 stance=standing t=20000"}
+{"at":222,"copy":"B","key":"world","value":"map=sp_payback t=19850 running=1 coop=1 slots=4,2"}
+{"at":222,"copy":"B","key":"p0","value":"other PC x=-293 y=-1090 z=784 yaw=-147 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=20000"}
+{"at":222,"copy":"B","key":"p1","value":"here x=-399 y=-1159 z=786 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=614 shots=0 reloads=0 stance=standing t=20000"}
+{"at":227,"copy":"A","key":"world","value":"map=sp_payback t=24900 running=1 coop=1 slots=2,4"}
+{"at":227,"copy":"A","key":"p0","value":"here x=-293 y=-1090 z=784 yaw=-147 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=25000"}
+{"at":227,"copy":"A","key":"p1","value":"other PC x=-399 y=-1159 z=786 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=614 shots=0 reloads=0 stance=standing t=25000"}
+{"at":227,"copy":"B","key":"world","value":"map=sp_payback t=24850 running=1 coop=1 slots=4,2"}
+{"at":227,"copy":"B","key":"p0","value":"other PC x=-293 y=-1090 z=784 yaw=-147 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=25000"}
+{"at":227,"copy":"B","key":"p1","value":"here x=-399 y=-1159 z=786 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=614 shots=0 reloads=0 stance=standing t=25000"}
+{"at":232,"copy":"A","key":"world","value":"map=sp_payback t=29900 running=1 coop=1 slots=2,4"}
+{"at":232,"copy":"A","key":"p0","value":"here x=-293 y=-1090 z=784 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=30000"}
+{"at":232,"copy":"A","key":"p1","value":"other PC x=-364 y=-1137 z=784 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=655 shots=0 reloads=0 stance=standing t=30000"}
+{"at":232,"copy":"B","key":"world","value":"map=sp_payback t=29850 running=1 coop=1 slots=4,2"}
+{"at":232,"copy":"B","key":"p0","value":"other PC x=-293 y=-1090 z=784 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=405 shots=12 reloads=1 stance=standing t=30000"}
+{"at":232,"copy":"B","key":"p1","value":"here x=-364 y=-1137 z=784 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=655 shots=0 reloads=0 stance=standing t=30000"}
+{"at":237,"copy":"A","key":"world","value":"map=sp_payback t=34900 running=1 coop=1 slots=2,4"}
+{"at":237,"copy":"A","key":"p0","value":"here x=-219 y=-1037 z=786 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=711 shots=12 reloads=1 stance=standing t=35000"}
+{"at":237,"copy":"A","key":"p1","value":"other PC x=-364 y=-1137 z=784 yaw=105 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=655 shots=0 reloads=0 stance=standing t=35000"}
+{"at":237,"copy":"B","key":"world","value":"map=sp_payback t=34850 running=1 coop=1 slots=4,2"}
+{"at":237,"copy":"B","key":"p0","value":"other PC x=-219 y=-1037 z=786 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=711 shots=12 reloads=1 stance=standing t=35000"}
+{"at":237,"copy":"B","key":"p1","value":"here x=-364 y=-1137 z=784 yaw=105 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=655 shots=0 reloads=0 stance=standing t=35000"}
+{"at":242,"copy":"A","key":"world","value":"map=sp_payback t=39900 running=1 coop=1 slots=2,4"}
+{"at":242,"copy":"A","key":"p0","value":"here x=-350 y=-919 z=744 yaw=167 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=904 shots=24 reloads=2 stance=standing t=40000"}
+{"at":242,"copy":"A","key":"p1","value":"other PC x=-383 y=-912 z=722 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=1034 shots=0 reloads=0 stance=standing t=40000"}
+{"at":242,"copy":"B","key":"world","value":"map=sp_payback t=39850 running=1 coop=1 slots=4,2"}
+{"at":242,"copy":"B","key":"p0","value":"other PC x=-350 y=-919 z=744 yaw=167 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=904 shots=24 reloads=2 stance=standing t=40000"}
+{"at":242,"copy":"B","key":"p1","value":"here x=-383 y=-912 z=722 yaw=33 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=669 walked=1034 shots=0 reloads=0 stance=standing t=40000"}
+{"at":247,"copy":"A","key":"world","value":"map=sp_payback t=44900 running=1 coop=1 slots=2,4"}
+{"at":247,"copy":"B","key":"world","value":"map=sp_payback t=44850 running=1 coop=1 slots=4,2"}
+{"at":247,"copy":"B","key":"p0","value":"other PC x=-350 y=-919 z=744 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=904 shots=24 reloads=2 stance=standing t=45000"}
+{"at":247,"copy":"B","key":"p1","value":"here x=-296 y=-1033 z=784 yaw=115 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1192 shots=12 reloads=1 stance=standing t=45000"}
+{"at":247,"copy":"A","key":"p0","value":"here x=-350 y=-919 z=744 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=904 shots=24 reloads=2 stance=standing t=45000"}
+{"at":247,"copy":"A","key":"p1","value":"other PC x=-296 y=-1033 z=784 yaw=115 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1192 shots=12 reloads=1 stance=standing t=45000"}
+{"at":252,"copy":"A","key":"world","value":"map=sp_payback t=49900 running=1 coop=1 slots=2,4"}
+{"at":252,"copy":"A","key":"p0","value":"here x=-251 y=-1020 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=1461 shots=24 reloads=2 stance=standing t=50000"}
+{"at":252,"copy":"A","key":"p1","value":"other PC x=-423 y=-937 z=699 yaw=-164 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1393 shots=12 reloads=1 stance=standing t=50000"}
+{"at":252,"copy":"B","key":"world","value":"map=sp_payback t=49850 running=1 coop=1 slots=4,2"}
+{"at":252,"copy":"B","key":"p0","value":"other PC x=-251 y=-1020 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=1461 shots=24 reloads=2 stance=standing t=50000"}
+{"at":252,"copy":"B","key":"p1","value":"here x=-423 y=-937 z=699 yaw=-164 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1393 shots=12 reloads=1 stance=standing t=50000"}
+{"at":257,"copy":"A","key":"world","value":"map=sp_payback t=54850 running=1 coop=1 slots=2,4"}
+{"at":257,"copy":"A","key":"p0","value":"here x=-325 y=-925 z=678 yaw=-71 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=1597 shots=36 reloads=3 stance=standing t=55000"}
+{"at":257,"copy":"A","key":"p1","value":"other PC x=-295 y=-1012 z=678 yaw=102 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1779 shots=12 reloads=1 stance=standing t=55000"}
+{"at":257,"copy":"B","key":"world","value":"map=sp_payback t=54850 running=1 coop=1 slots=4,2"}
+{"at":257,"copy":"B","key":"p0","value":"other PC x=-325 y=-925 z=678 yaw=-71 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=1597 shots=36 reloads=3 stance=standing t=55000"}
+{"at":257,"copy":"B","key":"p1","value":"here x=-295 y=-1012 z=678 yaw=102 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1779 shots=12 reloads=1 stance=standing t=55000"}
+{"at":262,"copy":"A","key":"world","value":"map=sp_payback t=59900 running=1 coop=1 slots=2,4"}
+{"at":262,"copy":"A","key":"p0","value":"here x=-325 y=-925 z=678 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=1597 shots=36 reloads=3 stance=standing t=60000"}
+{"at":262,"copy":"A","key":"p1","value":"other PC x=-287 y=-1049 z=678 yaw=-78 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1817 shots=12 reloads=1 stance=standing t=60000"}
+{"at":262,"copy":"B","key":"world","value":"map=sp_payback t=59800 running=1 coop=1 slots=4,2"}
+{"at":262,"copy":"B","key":"p0","value":"other PC x=-325 y=-925 z=678 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=1597 shots=36 reloads=3 stance=standing t=60000"}
+{"at":262,"copy":"B","key":"p1","value":"here x=-287 y=-1049 z=678 yaw=-78 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=1817 shots=12 reloads=1 stance=standing t=60000"}
+{"at":267,"copy":"A","key":"world","value":"map=sp_payback t=64900 running=1 coop=1 slots=2,4"}
+{"at":267,"copy":"A","key":"p0","value":"here x=-212 y=-1005 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=2182 shots=36 reloads=3 stance=standing t=65000"}
+{"at":267,"copy":"A","key":"p1","value":"other PC x=-204 y=-970 z=678 yaw=12 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=2291 shots=12 reloads=1 stance=standing t=65000"}
+{"at":267,"copy":"B","key":"world","value":"map=sp_payback t=64800 running=1 coop=1 slots=4,2"}
+{"at":267,"copy":"B","key":"p0","value":"other PC x=-212 y=-1005 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=633 walked=2182 shots=36 reloads=3 stance=standing t=65000"}
+{"at":267,"copy":"B","key":"p1","value":"here x=-204 y=-970 z=678 yaw=12 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=657 walked=2291 shots=12 reloads=1 stance=standing t=65000"}
+{"at":272,"copy":"B","key":"world","value":"map=sp_payback t=69850 running=1 coop=1 slots=4,2"}
+{"at":272,"copy":"A","key":"world","value":"map=sp_payback t=69900 running=1 coop=1 slots=2,4"}
+{"at":272,"copy":"A","key":"p0","value":"here x=-280 y=-918 z=680 yaw=-14 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2302 shots=48 reloads=4 stance=standing t=70000"}
+{"at":272,"copy":"A","key":"p1","value":"other PC x=-197 y=-938 z=678 yaw=166 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2324 shots=24 reloads=2 stance=standing t=70000"}
+{"at":272,"copy":"B","key":"p0","value":"other PC x=-280 y=-918 z=680 yaw=-14 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2302 shots=48 reloads=4 stance=standing t=70000"}
+{"at":272,"copy":"B","key":"p1","value":"here x=-197 y=-938 z=678 yaw=166 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2324 shots=24 reloads=2 stance=standing t=70000"}
+{"at":277,"copy":"B","key":"world","value":"map=sp_payback t=74850 running=1 coop=1 slots=4,2"}
+{"at":277,"copy":"A","key":"world","value":"map=sp_payback t=74900 running=1 coop=1 slots=2,4"}
+{"at":277,"copy":"A","key":"p0","value":"here x=-280 y=-918 z=680 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2302 shots=48 reloads=4 stance=standing t=75000"}
+{"at":277,"copy":"A","key":"p1","value":"other PC x=-197 y=-938 z=678 yaw=166 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2324 shots=24 reloads=2 stance=standing t=75000"}
+{"at":277,"copy":"B","key":"p0","value":"other PC x=-280 y=-918 z=680 yaw=132 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2302 shots=48 reloads=4 stance=standing t=75000"}
+{"at":277,"copy":"B","key":"p1","value":"here x=-197 y=-938 z=678 yaw=166 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2324 shots=24 reloads=2 stance=standing t=75000"}
+{"at":282,"copy":"A","key":"world","value":"map=sp_payback t=79900 running=1 coop=1 slots=2,4"}
+{"at":282,"copy":"A","key":"p0","value":"here x=-212 y=-1006 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2866 shots=48 reloads=4 stance=standing t=80000"}
+{"at":282,"copy":"A","key":"p1","value":"other PC x=-322 y=-1097 z=678 yaw=-87 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2536 shots=24 reloads=2 stance=standing t=80000"}
+{"at":282,"copy":"B","key":"world","value":"map=sp_payback t=79800 running=1 coop=1 slots=4,2"}
+{"at":282,"copy":"B","key":"p0","value":"other PC x=-212 y=-1006 z=678 yaw=45 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=621 walked=2866 shots=48 reloads=4 stance=standing t=80000"}
+{"at":282,"copy":"B","key":"p1","value":"here x=-322 y=-1097 z=678 yaw=-87 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2536 shots=24 reloads=2 stance=standing t=80000"}
+{"at":288,"copy":"A","key":"world","value":"map=sp_payback t=84900 running=1 coop=1 slots=2,4"}
+{"at":288,"copy":"A","key":"p0","value":"here x=-280 y=-918 z=680 yaw=-103 health=100 alive=1 weapon=m4m203_acog_payback clip=24 ammo=615 walked=2986 shots=54 reloads=4 stance=standing t=85000"}
+{"at":288,"copy":"A","key":"p1","value":"other PC x=-322 y=-1097 z=678 yaw=77 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2536 shots=24 reloads=2 stance=standing t=85000"}
+{"at":288,"copy":"B","key":"world","value":"map=sp_payback t=85850 running=1 coop=1 slots=4,2"}
+{"at":288,"copy":"B","key":"p0","value":"other PC x=-280 y=-918 z=680 yaw=-103 health=100 alive=1 weapon=m4m203_acog_payback clip=24 ammo=615 walked=2986 shots=54 reloads=4 stance=standing t=85000"}
+{"at":288,"copy":"B","key":"p1","value":"here x=-322 y=-1097 z=678 yaw=77 health=100 alive=1 weapon=m4m203_acog_payback clip=30 ammo=645 walked=2536 shots=24 reloads=2 stance=standing t=85000"}
+{"at":289,"copy":"A","key":"launch","value":"ended sp_payback"}
+{"at":289,"copy":"B","key":"launch","value":"ended sp_payback"}
+{"at":294,"copy":"A","key":"launch","value":"menu"}
+{"at":294,"copy":"B","key":"launch","value":"menu"}
+{"at":294,"copy":"A","key":"launch","value":"lobby 1 of 2 sp_berlin"}
+{"at":295,"copy":"A","key":"launch","value":"lobby 2 of 2 sp_berlin"}
+{"at":295,"copy":"A","key":"world","value":"map=sp_payback t=86100 running=0 coop=1 slots=2,4"}
+{"at":295,"copy":"B","key":"launch","value":"lobby 2 of 2 sp_berlin"}
+{"at":295,"copy":"B","key":"world","value":"map=sp_payback t=86100 running=0 coop=1 slots=4,2"}
+{"at":296,"copy":"A","key":"launch","value":"loading sp_berlin"}
+{"at":297,"copy":"B","key":"launch","value":"loading sp_berlin"}
+{"at":316,"copy":"A","key":"world","value":"map=sp_berlin t=300 running=0 coop=1 slots=2,4"}
+{"at":316,"copy":"B","key":"world","value":"map=sp_berlin t=300 running=0 coop=1 slots=4,2"}
+{"at":318,"copy":"A","key":"launch","value":"inlevel sp_berlin"}
+{"at":318,"copy":"A","key":"p0","value":"here x=2136 y=4753 z=1450 yaw=-60 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":318,"copy":"A","key":"p1","value":"other PC x=3744 y=-12704 z=953 yaw=90 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":318,"copy":"B","key":"launch","value":"inlevel sp_berlin"}
+{"at":318,"copy":"B","key":"p0","value":"other PC x=2136 y=4753 z=1457 yaw=270 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":318,"copy":"B","key":"p1","value":"here x=3744 y=-12704 z=953 yaw=90 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":321,"copy":"A","key":"world","value":"map=sp_berlin t=4150 running=1 coop=1 slots=2,4"}
+{"at":321,"copy":"B","key":"world","value":"map=sp_berlin t=4150 running=1 coop=1 slots=4,2"}
+{"at":323,"copy":"A","key":"p0","value":"here x=2239 y=4285 z=1418 yaw=-57 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=385 shots=0 reloads=0 stance=standing t=6000"}
+{"at":323,"copy":"A","key":"p1","value":"other PC x=2206 y=4367 z=1408 yaw=-74 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=738 walked=321 shots=0 reloads=0 stance=standing t=6000"}
+{"at":323,"copy":"B","key":"p0","value":"other PC x=2239 y=4285 z=1418 yaw=-57 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=367 shots=0 reloads=0 stance=standing t=6000"}
+{"at":323,"copy":"B","key":"p1","value":"here x=2206 y=4367 z=1408 yaw=-74 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=738 walked=321 shots=0 reloads=0 stance=standing t=6000"}
+{"at":326,"copy":"A","key":"world","value":"map=sp_berlin t=9150 running=1 coop=1 slots=2,4"}
+{"at":326,"copy":"B","key":"world","value":"map=sp_berlin t=9100 running=1 coop=1 slots=4,2"}
+{"at":328,"copy":"A","key":"p0","value":"here x=2331 y=4287 z=15 yaw=152 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=385 shots=0 reloads=0 stance=standing t=11000"}
+{"at":328,"copy":"A","key":"p1","value":"other PC x=2375 y=4323 z=1326 yaw=-97 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=738 walked=1010 shots=0 reloads=0 stance=standing t=11000"}
+{"at":328,"copy":"B","key":"p0","value":"other PC x=2331 y=4287 z=15 yaw=152 health=100 alive=1 weapon=none clip=-1 ammo=738 walked=367 shots=0 reloads=0 stance=standing t=11000"}
+{"at":328,"copy":"B","key":"p1","value":"here x=2375 y=4323 z=1326 yaw=-97 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=738 walked=1010 shots=0 reloads=0 stance=standing t=11000"}
+{"at":331,"copy":"A","key":"world","value":"map=sp_berlin t=14150 running=1 coop=1 slots=2,4"}
+{"at":331,"copy":"B","key":"world","value":"map=sp_berlin t=14150 running=1 coop=1 slots=4,2"}
+{"at":336,"copy":"A","key":"world","value":"map=sp_berlin t=19200 running=1 coop=1 slots=2,4"}
+{"at":336,"copy":"A","key":"p0","value":"here x=2497 y=4172 z=-8 yaw=110 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=660 shots=11 reloads=0 stance=standing t=19000"}
+{"at":336,"copy":"A","key":"p1","value":"other PC x=2447 y=4328 z=1217 yaw=-74 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=2119 shots=4 reloads=0 stance=standing t=19000"}
+{"at":336,"copy":"B","key":"world","value":"map=sp_berlin t=19150 running=1 coop=1 slots=4,2"}
+{"at":336,"copy":"B","key":"p0","value":"other PC x=2497 y=4172 z=-8 yaw=110 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=642 shots=11 reloads=0 stance=standing t=19000"}
+{"at":336,"copy":"B","key":"p1","value":"here x=2447 y=4328 z=1217 yaw=-74 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=2119 shots=4 reloads=0 stance=standing t=19000"}
+{"at":341,"copy":"A","key":"p0","value":"here x=2497 y=4172 z=-8 yaw=76 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=660 shots=11 reloads=0 stance=standing t=24000"}
+{"at":341,"copy":"A","key":"p1","value":"other PC x=2537 y=4329 z=1131 yaw=-109 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=3174 shots=4 reloads=0 stance=standing t=24000"}
+{"at":341,"copy":"B","key":"p0","value":"other PC x=2497 y=4172 z=-8 yaw=76 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=642 shots=11 reloads=0 stance=standing t=24000"}
+{"at":341,"copy":"B","key":"p1","value":"here x=2537 y=4329 z=1131 yaw=-109 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=3153 shots=4 reloads=0 stance=standing t=24000"}
+{"at":341,"copy":"A","key":"world","value":"map=sp_berlin t=24150 running=1 coop=1 slots=2,4"}
+{"at":341,"copy":"B","key":"world","value":"map=sp_berlin t=24200 running=1 coop=1 slots=4,2"}
+{"at":346,"copy":"A","key":"world","value":"map=sp_berlin t=28150 running=1 coop=1 slots=2,4"}
+{"at":346,"copy":"A","key":"p0","value":"here x=2478 y=3888 z=0 yaw=-84 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=946 shots=11 reloads=0 stance=standing t=29000"}
+{"at":346,"copy":"A","key":"p1","value":"other PC x=2639 y=4325 z=973 yaw=-155 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=4537 shots=4 reloads=0 stance=standing t=29000"}
+{"at":346,"copy":"B","key":"world","value":"map=sp_berlin t=29150 running=1 coop=1 slots=4,2"}
+{"at":346,"copy":"B","key":"p0","value":"other PC x=2478 y=3888 z=0 yaw=-84 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=928 shots=11 reloads=0 stance=standing t=29000"}
+{"at":346,"copy":"B","key":"p1","value":"here x=2639 y=4325 z=973 yaw=-155 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=4516 shots=4 reloads=0 stance=standing t=29000"}
+{"at":351,"copy":"A","key":"world","value":"map=sp_berlin t=34150 running=1 coop=1 slots=2,4"}
+{"at":351,"copy":"A","key":"p0","value":"here x=2641 y=2628 z=0 yaw=-81 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=2224 shots=11 reloads=0 stance=standing t=34000"}
+{"at":351,"copy":"A","key":"p1","value":"other PC x=2618 y=2839 z=0 yaw=-87 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=5565 shots=4 reloads=0 stance=standing t=34000"}
+{"at":351,"copy":"B","key":"world","value":"map=sp_berlin t=34150 running=1 coop=1 slots=4,2"}
+{"at":351,"copy":"B","key":"p0","value":"other PC x=2641 y=2628 z=0 yaw=-81 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=2206 shots=11 reloads=0 stance=standing t=34000"}
+{"at":351,"copy":"B","key":"p1","value":"here x=2618 y=2839 z=0 yaw=-87 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=5544 shots=4 reloads=0 stance=standing t=34000"}
+{"at":356,"copy":"A","key":"p0","value":"here x=2771 y=1706 z=-26 yaw=-80 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=3156 shots=11 reloads=0 stance=standing t=39000"}
+{"at":356,"copy":"A","key":"p1","value":"other PC x=2699 y=2125 z=-16 yaw=-85 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=6308 shots=4 reloads=0 stance=standing t=39000"}
+{"at":356,"copy":"B","key":"p0","value":"other PC x=2771 y=1706 z=-26 yaw=-80 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=3138 shots=11 reloads=0 stance=standing t=39000"}
+{"at":356,"copy":"B","key":"p1","value":"here x=2699 y=2125 z=-16 yaw=-85 health=100 alive=1 weapon=acr_hybrid_berlin clip=26 ammo=734 walked=6287 shots=4 reloads=0 stance=standing t=39000"}
+{"at":356,"copy":"A","key":"world","value":"map=sp_berlin t=39150 running=1 coop=1 slots=2,4"}
+{"at":356,"copy":"B","key":"world","value":"map=sp_berlin t=39200 running=1 coop=1 slots=4,2"}
+{"at":361,"copy":"A","key":"p0","value":"here x=3233 y=1007 z=-34 yaw=-56 health=100 alive=1 weapon=acr_hybrid_berlin clip=7 ammo=715 walked=4006 shots=23 reloads=0 stance=standing t=44000"}
+{"at":361,"copy":"A","key":"p1","value":"other PC x=3082 y=1174 z=-34 yaw=-47 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=7416 shots=11 reloads=0 stance=standing t=44000"}
+{"at":361,"copy":"B","key":"p0","value":"other PC x=3233 y=1007 z=-34 yaw=-56 health=100 alive=1 weapon=acr_hybrid_berlin clip=7 ammo=715 walked=3988 shots=23 reloads=0 stance=standing t=44000"}
+{"at":361,"copy":"B","key":"p1","value":"here x=3082 y=1174 z=-34 yaw=-47 health=100 alive=1 weapon=acr_hybrid_berlin clip=19 ammo=727 walked=7395 shots=11 reloads=0 stance=standing t=44000"}
+{"at":361,"copy":"A","key":"world","value":"map=sp_berlin t=44150 running=1 coop=1 slots=2,4"}
+{"at":361,"copy":"B","key":"world","value":"map=sp_berlin t=44200 running=1 coop=1 slots=4,2"}
+{"at":366,"copy":"B","key":"world","value":"map=sp_berlin t=48250 running=1 coop=1 slots=4,2"}
+{"at":366,"copy":"A","key":"world","value":"map=sp_berlin t=49150 running=1 coop=1 slots=2,4"}
+{"at":366,"copy":"A","key":"p0","value":"here x=3278 y=573 z=30 yaw=-145 health=100 alive=1 weapon=acr_hybrid_berlin clip=29 ammo=707 walked=4584 shots=31 reloads=1 stance=standing t=49000"}
+{"at":366,"copy":"A","key":"p1","value":"other PC x=3395 y=762 z=-26 yaw=-70 health=100 alive=1 weapon=acr_hybrid_berlin clip=17 ammo=725 walked=7935 shots=13 reloads=0 stance=standing t=49000"}
+{"at":366,"copy":"B","key":"p0","value":"other PC x=3278 y=573 z=30 yaw=-145 health=100 alive=1 weapon=acr_hybrid_berlin clip=29 ammo=707 walked=4566 shots=31 reloads=1 stance=standing t=49000"}
+{"at":366,"copy":"B","key":"p1","value":"here x=3395 y=762 z=-26 yaw=-70 health=100 alive=1 weapon=acr_hybrid_berlin clip=17 ammo=725 walked=7914 shots=13 reloads=0 stance=standing t=49000"}
+{"at":371,"copy":"A","key":"p0","value":"here x=2983 y=328 z=4 yaw=-152 health=100 alive=1 weapon=acr_hybrid_berlin clip=7 ammo=685 walked=5003 shots=53 reloads=1 stance=standing t=54000"}
+{"at":371,"copy":"A","key":"p1","value":"other PC x=3163 y=545 z=71 yaw=-177 health=100 alive=1 weapon=acr_hybrid_berlin clip=17 ammo=725 walked=8352 shots=13 reloads=0 stance=standing t=54000"}
+{"at":371,"copy":"A","key":"world","value":"map=sp_berlin t=54200 running=1 coop=1 slots=2,4"}
+{"at":371,"copy":"B","key":"world","value":"map=sp_berlin t=54250 running=1 coop=1 slots=4,2"}
+{"at":371,"copy":"B","key":"p0","value":"other PC x=2983 y=328 z=4 yaw=-152 health=100 alive=1 weapon=acr_hybrid_berlin clip=7 ammo=685 walked=4985 shots=53 reloads=1 stance=standing t=54000"}
+{"at":371,"copy":"B","key":"p1","value":"here x=3163 y=545 z=71 yaw=-177 health=100 alive=1 weapon=acr_hybrid_berlin clip=17 ammo=725 walked=8331 shots=13 reloads=0 stance=standing t=54000"}
+{"at":376,"copy":"A","key":"p0","value":"here x=2613 y=139 z=-49 yaw=154 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=5503 shots=59 reloads=2 stance=standing t=59000"}
+{"at":376,"copy":"A","key":"p1","value":"other PC x=2819 y=81 z=4 yaw=170 health=100 alive=1 weapon=acr_hybrid_berlin clip=4 ammo=742 walked=8952 shots=26 reloads=0 stance=standing t=59000"}
+{"at":376,"copy":"B","key":"p0","value":"other PC x=2613 y=139 z=-49 yaw=154 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=5485 shots=59 reloads=2 stance=standing t=59000"}
+{"at":376,"copy":"B","key":"p1","value":"here x=2819 y=81 z=4 yaw=170 health=100 alive=1 weapon=acr_hybrid_berlin clip=4 ammo=742 walked=8931 shots=26 reloads=0 stance=standing t=59000"}
+{"at":376,"copy":"A","key":"world","value":"map=sp_berlin t=59200 running=1 coop=1 slots=2,4"}
+{"at":376,"copy":"B","key":"world","value":"map=sp_berlin t=59250 running=1 coop=1 slots=4,2"}
+{"at":381,"copy":"B","key":"world","value":"map=sp_berlin t=63250 running=1 coop=1 slots=4,2"}
+{"at":381,"copy":"A","key":"world","value":"map=sp_berlin t=64200 running=1 coop=1 slots=2,4"}
+{"at":381,"copy":"A","key":"p0","value":"here x=1851 y=248 z=-79 yaw=-53 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6425 shots=59 reloads=2 stance=standing t=64000"}
+{"at":381,"copy":"A","key":"p1","value":"other PC x=2067 y=393 z=-69 yaw=89 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=9809 shots=26 reloads=1 stance=standing t=64000"}
+{"at":381,"copy":"B","key":"p0","value":"other PC x=1851 y=248 z=-79 yaw=-53 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6407 shots=59 reloads=2 stance=standing t=64000"}
+{"at":381,"copy":"B","key":"p1","value":"here x=2067 y=393 z=-69 yaw=89 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=9788 shots=26 reloads=1 stance=standing t=64000"}
+{"at":386,"copy":"A","key":"world","value":"map=sp_berlin t=69200 running=1 coop=1 slots=2,4"}
+{"at":386,"copy":"A","key":"p0","value":"here x=1850 y=247 z=-79 yaw=157 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6427 shots=59 reloads=2 stance=standing t=69000"}
+{"at":386,"copy":"A","key":"p1","value":"other PC x=1903 y=313 z=-62 yaw=-115 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10163 shots=26 reloads=1 stance=standing t=69000"}
+{"at":386,"copy":"B","key":"world","value":"map=sp_berlin t=69250 running=1 coop=1 slots=4,2"}
+{"at":386,"copy":"B","key":"p0","value":"other PC x=1850 y=247 z=-79 yaw=157 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6409 shots=59 reloads=2 stance=standing t=69000"}
+{"at":386,"copy":"B","key":"p1","value":"here x=1903 y=313 z=-62 yaw=-115 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10143 shots=26 reloads=1 stance=standing t=69000"}
+{"at":391,"copy":"A","key":"world","value":"map=sp_berlin t=74000 running=1 coop=1 slots=2,4"}
+{"at":391,"copy":"A","key":"p0","value":"here x=1801 y=378 z=-58 yaw=130 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6635 shots=59 reloads=2 stance=standing t=74000"}
+{"at":391,"copy":"A","key":"p1","value":"other PC x=1941 y=400 z=-56 yaw=65 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10258 shots=26 reloads=1 stance=standing t=74000"}
+{"at":391,"copy":"B","key":"world","value":"map=sp_berlin t=74100 running=1 coop=1 slots=4,2"}
+{"at":391,"copy":"B","key":"p0","value":"other PC x=1801 y=378 z=-58 yaw=130 health=100 alive=1 weapon=rpg_player clip=1 ammo=109 walked=6617 shots=59 reloads=2 stance=standing t=74000"}
+{"at":391,"copy":"B","key":"p1","value":"here x=1941 y=400 z=-56 yaw=65 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10237 shots=26 reloads=1 stance=standing t=74000"}
+{"at":396,"copy":"A","key":"world","value":"map=sp_berlin t=78000 running=1 coop=1 slots=2,4"}
+{"at":396,"copy":"A","key":"p0","value":"here x=1586 y=300 z=-61 yaw=-140 health=100 alive=1 weapon=m14ebr_scope clip=10 ammo=108 walked=6926 shots=60 reloads=3 stance=standing t=78000"}
+{"at":396,"copy":"A","key":"p1","value":"other PC x=2072 y=256 z=-84 yaw=167 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10726 shots=26 reloads=1 stance=standing t=78000"}
+{"at":396,"copy":"B","key":"world","value":"map=sp_berlin t=78050 running=1 coop=1 slots=4,2"}
+{"at":396,"copy":"B","key":"p0","value":"other PC x=1586 y=300 z=-61 yaw=7 health=100 alive=1 weapon=m14ebr_scope clip=10 ammo=108 walked=6907 shots=60 reloads=3 stance=standing t=79000"}
+{"at":396,"copy":"B","key":"p1","value":"here x=1947 y=350 z=-62 yaw=155 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=742 walked=10863 shots=26 reloads=1 stance=standing t=79000"}
+{"at":402,"copy":"A","key":"world","value":"map=sp_berlin t=84000 running=1 coop=1 slots=2,4"}
+{"at":402,"copy":"A","key":"p0","value":"here x=1586 y=300 z=-61 yaw=12 health=100 alive=1 weapon=m14ebr_scope clip=10 ammo=108 walked=6926 shots=60 reloads=3 stance=standing t=84000"}
+{"at":402,"copy":"A","key":"p1","value":"other PC x=1915 y=371 z=-62 yaw=-168 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=730 walked=10921 shots=38 reloads=2 stance=standing t=84000"}
+{"at":402,"copy":"B","key":"world","value":"map=sp_berlin t=84050 running=1 coop=1 slots=4,2"}
+{"at":402,"copy":"B","key":"p0","value":"other PC x=1586 y=300 z=-61 yaw=12 health=100 alive=1 weapon=m14ebr_scope clip=10 ammo=108 walked=6907 shots=60 reloads=3 stance=standing t=84000"}
+{"at":402,"copy":"B","key":"p1","value":"here x=1915 y=371 z=-62 yaw=-168 health=100 alive=1 weapon=acr_hybrid_berlin clip=30 ammo=730 walked=10901 shots=38 reloads=2 stance=standing t=84000"}
+{"at":403,"copy":"A","key":"launch","value":"ended sp_berlin"}
+{"at":403,"copy":"B","key":"launch","value":"ended sp_berlin"}
+{"at":408,"copy":"A","key":"launch","value":"menu"}
+{"at":408,"copy":"B","key":"launch","value":"menu"}
+{"at":408,"copy":"A","key":"launch","value":"lobby 2 of 2 rescue_2"}
+{"at":408,"copy":"B","key":"launch","value":"lobby 2 of 2 rescue_2"}
+{"at":409,"copy":"A","key":"world","value":"map=sp_berlin t=84850 running=0 coop=1 slots=2,4"}
+{"at":409,"copy":"B","key":"world","value":"map=sp_berlin t=84850 running=0 coop=1 slots=4,2"}
+{"at":410,"copy":"A","key":"launch","value":"loading rescue_2"}
+{"at":410,"copy":"B","key":"launch","value":"loading rescue_2"}
+{"at":431,"copy":"A","key":"world","value":"map=rescue_2 t=300 running=0 coop=1 slots=2,4"}
+{"at":431,"copy":"B","key":"world","value":"map=rescue_2 t=300 running=0 coop=1 slots=4,2"}
+{"at":432,"copy":"A","key":"launch","value":"inlevel rescue_2"}
+{"at":432,"copy":"A","key":"sync","value":"waiting for the joiner's numbers"}
+{"at":432,"copy":"A","key":"p0","value":"here x=5392 y=-14416 z=-8743 yaw=90 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":432,"copy":"A","key":"p1","value":"other PC x=7760 y=608 z=-12578 yaw=-180 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":432,"copy":"B","key":"launch","value":"inlevel rescue_2"}
+{"at":432,"copy":"B","key":"p0","value":"other PC x=5392 y=-14416 z=-8743 yaw=90 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":432,"copy":"B","key":"p1","value":"here x=7760 y=608 z=-12578 yaw=-180 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":433,"copy":"A","key":"sync","value":"ok"}
+{"at":436,"copy":"A","key":"world","value":"map=rescue_2 t=4200 running=1 coop=1 slots=2,4"}
+{"at":436,"copy":"B","key":"world","value":"map=rescue_2 t=4150 running=1 coop=1 slots=4,2"}
+{"at":437,"copy":"A","key":"p0","value":"here x=5340 y=152 z=-9232 yaw=99 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=324 shots=0 reloads=0 stance=standing t=5000"}
+{"at":437,"copy":"A","key":"p1","value":"other PC x=5456 y=20 z=-9232 yaw=133 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=100 shots=0 reloads=0 stance=standing t=5000"}
+{"at":437,"copy":"B","key":"p0","value":"other PC x=5340 y=152 z=-9232 yaw=99 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=324 shots=0 reloads=0 stance=standing t=5000"}
+{"at":437,"copy":"B","key":"p1","value":"here x=5456 y=20 z=-9232 yaw=133 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=100 shots=0 reloads=0 stance=standing t=5000"}
+{"at":441,"copy":"A","key":"world","value":"map=rescue_2 t=8200 running=1 coop=1 slots=2,4"}
+{"at":441,"copy":"B","key":"world","value":"map=rescue_2 t=9150 running=1 coop=1 slots=4,2"}
+{"at":442,"copy":"A","key":"p0","value":"here x=5224 y=607 z=-9259 yaw=105 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=807 shots=0 reloads=0 stance=standing t=10000"}
+{"at":442,"copy":"A","key":"p1","value":"other PC x=5250 y=488 z=-9259 yaw=102 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=656 shots=0 reloads=0 stance=standing t=10000"}
+{"at":442,"copy":"B","key":"p0","value":"other PC x=5224 y=607 z=-9259 yaw=105 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=807 shots=0 reloads=0 stance=standing t=10000"}
+{"at":442,"copy":"B","key":"p1","value":"here x=5250 y=488 z=-9259 yaw=102 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=656 shots=0 reloads=0 stance=standing t=10000"}
+{"at":446,"copy":"A","key":"world","value":"map=rescue_2 t=14200 running=1 coop=1 slots=2,4"}
+{"at":446,"copy":"B","key":"world","value":"map=rescue_2 t=14150 running=1 coop=1 slots=4,2"}
+{"at":447,"copy":"A","key":"p0","value":"here x=5224 y=607 z=-9259 yaw=96 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=807 shots=0 reloads=0 stance=standing t=15000"}
+{"at":447,"copy":"A","key":"p1","value":"other PC x=5240 y=531 z=-9259 yaw=102 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=15000"}
+{"at":447,"copy":"B","key":"p0","value":"other PC x=5224 y=607 z=-9259 yaw=96 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=807 shots=0 reloads=0 stance=standing t=15000"}
+{"at":447,"copy":"B","key":"p1","value":"here x=5240 y=531 z=-9259 yaw=102 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=15000"}
+{"at":451,"copy":"A","key":"world","value":"map=rescue_2 t=18200 running=1 coop=1 slots=2,4"}
+{"at":451,"copy":"B","key":"world","value":"map=rescue_2 t=18150 running=1 coop=1 slots=4,2"}
+{"at":452,"copy":"A","key":"p0","value":"here x=5224 y=673 z=-9259 yaw=-83 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=874 shots=0 reloads=0 stance=standing t=20000"}
+{"at":452,"copy":"A","key":"p1","value":"other PC x=5240 y=531 z=-9259 yaw=97 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=20000"}
+{"at":452,"copy":"B","key":"p0","value":"other PC x=5224 y=673 z=-9259 yaw=-83 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=874 shots=0 reloads=0 stance=standing t=20000"}
+{"at":452,"copy":"B","key":"p1","value":"here x=5240 y=531 z=-9259 yaw=97 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=20000"}
+{"at":456,"copy":"A","key":"world","value":"map=rescue_2 t=23200 running=1 coop=1 slots=2,4"}
+{"at":456,"copy":"B","key":"world","value":"map=rescue_2 t=23150 running=1 coop=1 slots=4,2"}
+{"at":457,"copy":"A","key":"p0","value":"here x=5224 y=673 z=-9259 yaw=-83 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=874 shots=0 reloads=0 stance=standing t=25000"}
+{"at":457,"copy":"A","key":"p1","value":"other PC x=5240 y=531 z=-9259 yaw=97 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=25000"}
+{"at":457,"copy":"B","key":"p0","value":"other PC x=5224 y=673 z=-9259 yaw=-83 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=874 shots=0 reloads=0 stance=standing t=25000"}
+{"at":457,"copy":"B","key":"p1","value":"here x=5240 y=531 z=-9259 yaw=97 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=25000"}
+{"at":461,"copy":"A","key":"world","value":"map=rescue_2 t=29200 running=1 coop=1 slots=2,4"}
+{"at":461,"copy":"B","key":"world","value":"map=rescue_2 t=29150 running=1 coop=1 slots=4,2"}
+{"at":462,"copy":"A","key":"p0","value":"here x=5228 y=658 z=-9266 yaw=163 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=30000"}
+{"at":462,"copy":"A","key":"p1","value":"other PC x=5240 y=531 z=-9259 yaw=-50 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=30000"}
+{"at":462,"copy":"B","key":"p0","value":"other PC x=5228 y=658 z=-9266 yaw=163 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=30000"}
+{"at":462,"copy":"B","key":"p1","value":"here x=5240 y=531 z=-9259 yaw=-50 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1118 walked=699 shots=0 reloads=0 stance=standing t=30000"}
+{"at":466,"copy":"A","key":"world","value":"map=rescue_2 t=34200 running=1 coop=1 slots=2,4"}
+{"at":466,"copy":"B","key":"world","value":"map=rescue_2 t=34150 running=1 coop=1 slots=4,2"}
+{"at":467,"copy":"A","key":"p0","value":"here x=5174 y=659 z=-9291 yaw=63 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=35000"}
+{"at":467,"copy":"A","key":"p1","value":"other PC x=5223 y=659 z=-9262 yaw=139 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=35000"}
+{"at":467,"copy":"B","key":"p0","value":"other PC x=5174 y=659 z=-9291 yaw=63 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=35000"}
+{"at":467,"copy":"B","key":"p1","value":"here x=5223 y=659 z=-9262 yaw=139 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=35000"}
+{"at":471,"copy":"A","key":"world","value":"map=rescue_2 t=38200 running=1 coop=1 slots=2,4"}
+{"at":471,"copy":"B","key":"world","value":"map=rescue_2 t=38150 running=1 coop=1 slots=4,2"}
+{"at":472,"copy":"A","key":"p0","value":"here x=5178 y=661 z=-11693 yaw=17 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=40000"}
+{"at":472,"copy":"A","key":"p1","value":"other PC x=5196 y=659 z=-9577 yaw=32 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=40000"}
+{"at":472,"copy":"B","key":"p0","value":"other PC x=5178 y=661 z=-11693 yaw=17 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=889 shots=0 reloads=0 stance=standing t=40000"}
+{"at":472,"copy":"B","key":"p1","value":"here x=5196 y=659 z=-9577 yaw=32 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=40000"}
+{"at":476,"copy":"A","key":"world","value":"map=rescue_2 t=44250 running=1 coop=1 slots=2,4"}
+{"at":476,"copy":"B","key":"world","value":"map=rescue_2 t=44200 running=1 coop=1 slots=4,2"}
+{"at":477,"copy":"A","key":"p0","value":"here x=5176 y=604 z=-12848 yaw=-13 health=100 alive=1 weapon=g36c_reflex clip=8 ammo=1096 walked=976 shots=22 reloads=0 stance=standing t=45000"}
+{"at":477,"copy":"A","key":"p1","value":"other PC x=5181 y=660 z=-12463 yaw=16 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=45000"}
+{"at":477,"copy":"B","key":"p0","value":"other PC x=5176 y=604 z=-12848 yaw=-13 health=100 alive=1 weapon=g36c_reflex clip=8 ammo=1096 walked=976 shots=22 reloads=0 stance=standing t=45000"}
+{"at":477,"copy":"B","key":"p1","value":"here x=5181 y=660 z=-12463 yaw=16 health=100 alive=1 weapon=none clip=-1 ammo=1118 walked=791 shots=0 reloads=0 stance=standing t=45000"}
+{"at":482,"copy":"A","key":"world","value":"map=rescue_2 t=49250 running=1 coop=1 slots=2,4"}
+{"at":482,"copy":"B","key":"world","value":"map=rescue_2 t=49200 running=1 coop=1 slots=4,2"}
+{"at":482,"copy":"A","key":"p0","value":"here x=5921 y=650 z=-12846 yaw=14 health=100 alive=1 weapon=g36c_reflex clip=24 ammo=1082 walked=1722 shots=36 reloads=1 stance=standing t=50000"}
+{"at":482,"copy":"A","key":"p1","value":"other PC x=5465 y=675 z=-12853 yaw=1 health=100 alive=1 weapon=g36c_reflex clip=0 ammo=1088 walked=1149 shots=30 reloads=0 stance=standing t=50000"}
+{"at":482,"copy":"B","key":"p0","value":"other PC x=5921 y=650 z=-12846 yaw=14 health=100 alive=1 weapon=g36c_reflex clip=24 ammo=1082 walked=1722 shots=36 reloads=1 stance=standing t=50000"}
+{"at":482,"copy":"B","key":"p1","value":"here x=5465 y=675 z=-12853 yaw=1 health=100 alive=1 weapon=g36c_reflex clip=0 ammo=1088 walked=1149 shots=30 reloads=0 stance=standing t=50000"}
+{"at":487,"copy":"A","key":"world","value":"map=rescue_2 t=55250 running=1 coop=1 slots=2,4"}
+{"at":487,"copy":"A","key":"p0","value":"here x=6509 y=596 z=-12772 yaw=47 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1058 walked=2314 shots=60 reloads=2 stance=standing t=55000"}
+{"at":487,"copy":"A","key":"p1","value":"other PC x=6310 y=618 z=-12769 yaw=-6 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1084 walked=1998 shots=34 reloads=1 stance=standing t=55000"}
+{"at":487,"copy":"B","key":"world","value":"map=rescue_2 t=55200 running=1 coop=1 slots=4,2"}
+{"at":487,"copy":"B","key":"p0","value":"other PC x=6509 y=596 z=-12772 yaw=47 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1058 walked=2314 shots=60 reloads=2 stance=standing t=55000"}
+{"at":487,"copy":"B","key":"p1","value":"here x=6310 y=618 z=-12769 yaw=-6 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1084 walked=1998 shots=34 reloads=1 stance=standing t=55000"}
+{"at":492,"copy":"A","key":"world","value":"map=rescue_2 t=60250 running=1 coop=1 slots=2,4"}
+{"at":492,"copy":"A","key":"p0","value":"here x=7345 y=731 z=-12775 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3170 shots=64 reloads=2 stance=standing t=60000"}
+{"at":492,"copy":"A","key":"p1","value":"other PC x=6990 y=641 z=-12773 yaw=22 health=100 alive=1 weapon=g36c_reflex clip=11 ammo=1069 walked=2688 shots=49 reloads=1 stance=standing t=60000"}
+{"at":492,"copy":"B","key":"world","value":"map=rescue_2 t=60200 running=1 coop=1 slots=4,2"}
+{"at":492,"copy":"B","key":"p0","value":"other PC x=7345 y=731 z=-12775 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3170 shots=64 reloads=2 stance=standing t=60000"}
+{"at":492,"copy":"B","key":"p1","value":"here x=6990 y=641 z=-12773 yaw=22 health=100 alive=1 weapon=g36c_reflex clip=11 ammo=1069 walked=2688 shots=49 reloads=1 stance=standing t=60000"}
+{"at":497,"copy":"A","key":"p0","value":"here x=7681 y=749 z=-12772 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3509 shots=64 reloads=2 stance=standing t=65000"}
+{"at":497,"copy":"A","key":"p1","value":"other PC x=7623 y=724 z=-12772 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3344 shots=49 reloads=2 stance=standing t=65000"}
+{"at":497,"copy":"B","key":"p0","value":"other PC x=7681 y=749 z=-12772 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3509 shots=64 reloads=2 stance=standing t=65000"}
+{"at":497,"copy":"B","key":"p1","value":"here x=7623 y=724 z=-12772 yaw=4 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3344 shots=49 reloads=2 stance=standing t=65000"}
+{"at":498,"copy":"A","key":"world","value":"map=rescue_2 t=65250 running=1 coop=1 slots=2,4"}
+{"at":498,"copy":"B","key":"world","value":"map=rescue_2 t=65200 running=1 coop=1 slots=4,2"}
+{"at":502,"copy":"A","key":"p0","value":"here x=7564 y=876 z=-12776 yaw=148 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3748 shots=64 reloads=2 stance=standing t=70000"}
+{"at":502,"copy":"A","key":"p1","value":"other PC x=7622 y=716 z=-12772 yaw=148 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3353 shots=49 reloads=2 stance=standing t=70000"}
+{"at":502,"copy":"B","key":"p0","value":"other PC x=7564 y=876 z=-12776 yaw=148 health=100 alive=1 weapon=g36c_reflex clip=26 ammo=1054 walked=3748 shots=64 reloads=2 stance=standing t=70000"}
+{"at":502,"copy":"B","key":"p1","value":"here x=7622 y=716 z=-12772 yaw=148 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3353 shots=49 reloads=2 stance=standing t=70000"}
+{"at":503,"copy":"A","key":"world","value":"map=rescue_2 t=70250 running=1 coop=1 slots=2,4"}
+{"at":503,"copy":"B","key":"world","value":"map=rescue_2 t=71200 running=1 coop=1 slots=4,2"}
+{"at":507,"copy":"A","key":"p0","value":"here x=7681 y=770 z=-12772 yaw=-32 health=100 alive=1 weapon=g36c_reflex clip=14 ammo=1042 walked=3974 shots=76 reloads=2 stance=standing t=75000"}
+{"at":507,"copy":"A","key":"p1","value":"other PC x=7555 y=925 z=-12658 yaw=-63 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3957 shots=49 reloads=2 stance=standing t=75000"}
+{"at":507,"copy":"B","key":"p0","value":"other PC x=7681 y=770 z=-12772 yaw=-32 health=100 alive=1 weapon=g36c_reflex clip=14 ammo=1042 walked=3974 shots=76 reloads=2 stance=standing t=75000"}
+{"at":507,"copy":"B","key":"p1","value":"here x=7555 y=925 z=-12658 yaw=-63 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1069 walked=3957 shots=49 reloads=2 stance=standing t=75000"}
+{"at":508,"copy":"A","key":"world","value":"map=rescue_2 t=76350 running=1 coop=1 slots=2,4"}
+{"at":508,"copy":"B","key":"world","value":"map=rescue_2 t=76200 running=1 coop=1 slots=4,2"}
+{"at":512,"copy":"A","key":"p0","value":"here x=7681 y=770 z=-12772 yaw=133 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1042 walked=3974 shots=76 reloads=3 stance=standing t=80000"}
+{"at":512,"copy":"A","key":"p1","value":"other PC x=7562 y=898 z=-12658 yaw=-47 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1057 walked=3986 shots=61 reloads=3 stance=standing t=80000"}
+{"at":512,"copy":"B","key":"p0","value":"other PC x=7681 y=770 z=-12772 yaw=133 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1042 walked=3974 shots=76 reloads=3 stance=standing t=80000"}
+{"at":512,"copy":"B","key":"p1","value":"here x=7562 y=898 z=-12658 yaw=-47 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1057 walked=3986 shots=61 reloads=3 stance=standing t=80000"}
+{"at":513,"copy":"A","key":"world","value":"map=rescue_2 t=81350 running=1 coop=1 slots=2,4"}
+{"at":513,"copy":"B","key":"world","value":"map=rescue_2 t=81200 running=1 coop=1 slots=4,2"}
+{"at":517,"copy":"A","key":"p0","value":"here x=7422 y=850 z=-12776 yaw=19 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1042 walked=4277 shots=76 reloads=3 stance=standing t=84000"}
+{"at":517,"copy":"A","key":"p1","value":"other PC x=7562 y=898 z=-12658 yaw=-161 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1057 walked=3986 shots=61 reloads=3 stance=standing t=84000"}
+{"at":517,"copy":"B","key":"p0","value":"other PC x=7422 y=850 z=-12776 yaw=19 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1042 walked=4277 shots=76 reloads=3 stance=standing t=84000"}
+{"at":517,"copy":"B","key":"p1","value":"here x=7562 y=898 z=-12658 yaw=-161 health=100 alive=1 weapon=g36c_reflex clip=30 ammo=1057 walked=3986 shots=61 reloads=3 stance=standing t=84000"}
+{"at":518,"copy":"A","key":"launch","value":"ended rescue_2"}
+{"at":518,"copy":"A","key":"world","value":"map=rescue_2 t=85050 running=0 coop=1 slots=2,4"}
+{"at":518,"copy":"B","key":"launch","value":"ended rescue_2"}
+{"at":518,"copy":"B","key":"world","value":"map=rescue_2 t=85050 running=0 coop=1 slots=4,2"}
+{"at":523,"copy":"A","key":"launch","value":"menu"}
+{"at":523,"copy":"B","key":"launch","value":"menu"}
+{"at":523,"copy":"A","key":"launch","value":"lobby 2 of 2 castle"}
+{"at":523,"copy":"A","key":"world","value":"map=rescue_2 t=85050 running=0 coop=1 slots=2,0"}
+{"at":524,"copy":"B","key":"launch","value":"lobby 2 of 2 castle"}
+{"at":524,"copy":"B","key":"world","value":"map=rescue_2 t=85050 running=0 coop=1 slots=4,2"}
+{"at":526,"copy":"B","key":"launch","value":"loading castle"}
+{"at":526,"copy":"A","key":"launch","value":"loading castle"}
+{"at":549,"copy":"A","key":"world","value":"map=castle t=300 running=0 coop=1 slots=2,4"}
+{"at":550,"copy":"B","key":"world","value":"map=castle t=300 running=0 coop=1 slots=4,2"}
+{"at":551,"copy":"A","key":"launch","value":"inlevel castle"}
+{"at":551,"copy":"A","key":"sync","value":"waiting for the joiner's numbers"}
+{"at":551,"copy":"A","key":"p0","value":"here x=391 y=2682 z=21 yaw=45 health=100 alive=1 weapon=none clip=-1 ammo=440 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":551,"copy":"A","key":"p1","value":"other PC x=6149 y=-2799 z=1104 yaw=140 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":551,"copy":"B","key":"launch","value":"inlevel castle"}
+{"at":551,"copy":"B","key":"p0","value":"other PC x=391 y=2682 z=21 yaw=45 health=100 alive=1 weapon=none clip=-1 ammo=440 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":551,"copy":"B","key":"p1","value":"here x=6149 y=-2799 z=1104 yaw=140 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":551,"copy":"A","key":"sync","value":"ok"}
+{"at":554,"copy":"A","key":"world","value":"map=castle t=4150 running=1 coop=1 slots=2,4"}
+{"at":555,"copy":"B","key":"world","value":"map=castle t=5150 running=1 coop=1 slots=4,2"}
+{"at":556,"copy":"A","key":"p0","value":"here x=378 y=2656 z=42 yaw=-126 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=58 shots=0 reloads=0 stance=standing t=6000"}
+{"at":556,"copy":"A","key":"p1","value":"other PC x=392 y=2733 z=23 yaw=16 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=14 shots=0 reloads=0 stance=standing t=6000"}
+{"at":556,"copy":"B","key":"p0","value":"other PC x=378 y=2656 z=42 yaw=-126 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=58 shots=0 reloads=0 stance=standing t=6000"}
+{"at":556,"copy":"B","key":"p1","value":"here x=392 y=2733 z=23 yaw=16 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=14 shots=0 reloads=0 stance=standing t=6000"}
+{"at":559,"copy":"A","key":"world","value":"map=castle t=8150 running=1 coop=1 slots=2,4"}
+{"at":560,"copy":"B","key":"world","value":"map=castle t=9150 running=1 coop=1 slots=4,2"}
+{"at":561,"copy":"B","key":"p0","value":"other PC x=633 y=3014 z=104 yaw=118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=579 shots=0 reloads=0 stance=standing t=10000"}
+{"at":561,"copy":"B","key":"p1","value":"here x=585 y=2945 z=104 yaw=55 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=10000"}
+{"at":561,"copy":"A","key":"p0","value":"here x=633 y=3014 z=104 yaw=118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=579 shots=0 reloads=0 stance=standing t=11000"}
+{"at":561,"copy":"A","key":"p1","value":"other PC x=585 y=2945 z=104 yaw=55 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=11000"}
+{"at":564,"copy":"A","key":"world","value":"map=castle t=13150 running=1 coop=1 slots=2,4"}
+{"at":565,"copy":"B","key":"world","value":"map=castle t=15150 running=1 coop=1 slots=4,2"}
+{"at":569,"copy":"A","key":"world","value":"map=castle t=19150 running=1 coop=1 slots=2,4"}
+{"at":569,"copy":"A","key":"p0","value":"here x=641 y=3049 z=104 yaw=-118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=623 shots=0 reloads=0 stance=standing t=19000"}
+{"at":569,"copy":"A","key":"p1","value":"other PC x=585 y=2945 z=104 yaw=62 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=19000"}
+{"at":569,"copy":"B","key":"p0","value":"other PC x=641 y=3049 z=104 yaw=-118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=623 shots=0 reloads=0 stance=standing t=19000"}
+{"at":569,"copy":"B","key":"p1","value":"here x=585 y=2945 z=104 yaw=62 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=19000"}
+{"at":570,"copy":"B","key":"world","value":"map=castle t=20150 running=1 coop=1 slots=4,2"}
+{"at":574,"copy":"A","key":"world","value":"map=castle t=23150 running=1 coop=1 slots=2,4"}
+{"at":574,"copy":"A","key":"p0","value":"here x=641 y=3049 z=104 yaw=-118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=623 shots=0 reloads=0 stance=standing t=23000"}
+{"at":574,"copy":"A","key":"p1","value":"other PC x=585 y=2945 z=104 yaw=62 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=23000"}
+{"at":574,"copy":"B","key":"p0","value":"other PC x=641 y=3049 z=104 yaw=-118 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=623 shots=0 reloads=0 stance=standing t=23000"}
+{"at":574,"copy":"B","key":"p1","value":"here x=585 y=2945 z=104 yaw=62 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=23000"}
+{"at":575,"copy":"B","key":"world","value":"map=castle t=24150 running=1 coop=1 slots=4,2"}
+{"at":579,"copy":"A","key":"world","value":"map=castle t=28150 running=1 coop=1 slots=2,4"}
+{"at":579,"copy":"A","key":"p0","value":"here x=651 y=3007 z=104 yaw=-132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=690 shots=0 reloads=0 stance=standing t=28000"}
+{"at":579,"copy":"A","key":"p1","value":"other PC x=585 y=2945 z=104 yaw=-37 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=28000"}
+{"at":579,"copy":"B","key":"p0","value":"other PC x=651 y=3007 z=104 yaw=-132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=690 shots=0 reloads=0 stance=standing t=28000"}
+{"at":579,"copy":"B","key":"p1","value":"here x=585 y=2945 z=104 yaw=-37 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=302 shots=0 reloads=0 stance=standing t=28000"}
+{"at":580,"copy":"B","key":"world","value":"map=castle t=29150 running=1 coop=1 slots=4,2"}
+{"at":584,"copy":"A","key":"world","value":"map=castle t=34150 running=1 coop=1 slots=2,4"}
+{"at":584,"copy":"A","key":"p0","value":"here x=177 y=2813 z=22 yaw=135 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=1763 shots=0 reloads=0 stance=standing t=34000"}
+{"at":584,"copy":"A","key":"p1","value":"other PC x=198 y=2730 z=-8 yaw=136 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=869 shots=0 reloads=0 stance=standing t=34000"}
+{"at":584,"copy":"B","key":"p0","value":"other PC x=177 y=2813 z=22 yaw=135 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=1763 shots=0 reloads=0 stance=standing t=34000"}
+{"at":584,"copy":"B","key":"p1","value":"here x=198 y=2730 z=-8 yaw=136 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=869 shots=0 reloads=0 stance=standing t=34000"}
+{"at":585,"copy":"B","key":"world","value":"map=castle t=35150 running=1 coop=1 slots=4,2"}
+{"at":589,"copy":"A","key":"world","value":"map=castle t=39150 running=1 coop=1 slots=2,4"}
+{"at":589,"copy":"A","key":"p0","value":"here x=186 y=2802 z=49 yaw=137 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=2415 shots=0 reloads=0 stance=standing t=39000"}
+{"at":589,"copy":"A","key":"p1","value":"other PC x=198 y=2730 z=-8 yaw=172 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=869 shots=0 reloads=0 stance=standing t=39000"}
+{"at":589,"copy":"B","key":"p0","value":"other PC x=186 y=2802 z=49 yaw=137 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=2415 shots=0 reloads=0 stance=standing t=39000"}
+{"at":589,"copy":"B","key":"p1","value":"here x=198 y=2730 z=-8 yaw=172 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=869 shots=0 reloads=0 stance=standing t=39000"}
+{"at":591,"copy":"B","key":"world","value":"map=castle t=40150 running=1 coop=1 slots=4,2"}
+{"at":594,"copy":"A","key":"world","value":"map=castle t=43150 running=1 coop=1 slots=2,4"}
+{"at":594,"copy":"A","key":"p0","value":"here x=188 y=2803 z=18 yaw=136 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=26 ammo=436 walked=2986 shots=4 reloads=0 stance=standing t=43000"}
+{"at":594,"copy":"A","key":"p1","value":"other PC x=337 y=2559 z=-8 yaw=-179 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=1115 shots=0 reloads=0 stance=standing t=43000"}
+{"at":594,"copy":"B","key":"p0","value":"other PC x=188 y=2803 z=18 yaw=136 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=26 ammo=436 walked=2986 shots=4 reloads=0 stance=standing t=43000"}
+{"at":594,"copy":"B","key":"p1","value":"here x=337 y=2559 z=-8 yaw=-179 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=440 walked=1115 shots=0 reloads=0 stance=standing t=43000"}
+{"at":596,"copy":"B","key":"world","value":"map=castle t=45150 running=1 coop=1 slots=4,2"}
+{"at":599,"copy":"A","key":"world","value":"map=castle t=49150 running=1 coop=1 slots=2,4"}
+{"at":599,"copy":"A","key":"p0","value":"here x=198 y=2778 z=26 yaw=139 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=3684 shots=14 reloads=0 stance=standing t=49000"}
+{"at":599,"copy":"A","key":"p1","value":"other PC x=296 y=2677 z=-8 yaw=134 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=18 ammo=428 walked=1284 shots=12 reloads=0 stance=standing t=49000"}
+{"at":599,"copy":"B","key":"p0","value":"other PC x=198 y=2778 z=26 yaw=139 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=3684 shots=14 reloads=0 stance=standing t=49000"}
+{"at":599,"copy":"B","key":"p1","value":"here x=296 y=2677 z=-8 yaw=134 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=18 ammo=428 walked=1284 shots=12 reloads=0 stance=standing t=49000"}
+{"at":601,"copy":"B","key":"world","value":"map=castle t=50150 running=1 coop=1 slots=4,2"}
+{"at":604,"copy":"A","key":"world","value":"map=castle t=54150 running=1 coop=1 slots=2,4"}
+{"at":604,"copy":"A","key":"p0","value":"here x=136 y=2831 z=38 yaw=-10 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=4435 shots=14 reloads=0 stance=standing t=54000"}
+{"at":604,"copy":"A","key":"p1","value":"other PC x=287 y=2686 z=-8 yaw=130 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1296 shots=12 reloads=1 stance=standing t=54000"}
+{"at":604,"copy":"B","key":"p0","value":"other PC x=136 y=2831 z=38 yaw=-10 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=4435 shots=14 reloads=0 stance=standing t=54000"}
+{"at":604,"copy":"B","key":"p1","value":"here x=287 y=2686 z=-8 yaw=130 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1296 shots=12 reloads=1 stance=standing t=54000"}
+{"at":606,"copy":"B","key":"world","value":"map=castle t=56150 running=1 coop=1 slots=4,2"}
+{"at":609,"copy":"A","key":"world","value":"map=castle t=58150 running=1 coop=1 slots=2,4"}
+{"at":609,"copy":"A","key":"p0","value":"here x=135 y=2854 z=49 yaw=-135 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=4933 shots=14 reloads=0 stance=standing t=58000"}
+{"at":609,"copy":"A","key":"p1","value":"other PC x=227 y=2747 z=-8 yaw=132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1382 shots=12 reloads=1 stance=standing t=58000"}
+{"at":609,"copy":"B","key":"p0","value":"other PC x=135 y=2854 z=49 yaw=-135 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=16 ammo=426 walked=4933 shots=14 reloads=0 stance=standing t=58000"}
+{"at":609,"copy":"B","key":"p1","value":"here x=227 y=2747 z=-8 yaw=132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1382 shots=12 reloads=1 stance=standing t=58000"}
+{"at":611,"copy":"B","key":"world","value":"map=castle t=60100 running=1 coop=1 slots=4,2"}
+{"at":614,"copy":"A","key":"world","value":"map=castle t=63050 running=1 coop=1 slots=2,4"}
+{"at":614,"copy":"A","key":"p0","value":"here x=215 y=2755 z=-8 yaw=143 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=5543 shots=30 reloads=1 stance=standing t=63000"}
+{"at":614,"copy":"A","key":"p1","value":"other PC x=343 y=2616 z=-8 yaw=-48 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1557 shots=12 reloads=1 stance=standing t=63000"}
+{"at":614,"copy":"B","key":"p0","value":"other PC x=215 y=2755 z=-8 yaw=143 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=5543 shots=30 reloads=1 stance=standing t=63000"}
+{"at":614,"copy":"B","key":"p1","value":"here x=343 y=2616 z=-8 yaw=-48 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=428 walked=1557 shots=12 reloads=1 stance=standing t=63000"}
+{"at":616,"copy":"B","key":"world","value":"map=castle t=65100 running=1 coop=1 slots=4,2"}
+{"at":619,"copy":"A","key":"world","value":"map=castle t=69100 running=1 coop=1 slots=2,4"}
+{"at":619,"copy":"A","key":"p0","value":"here x=126 y=2784 z=32 yaw=87 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=6473 shots=30 reloads=1 stance=standing t=69000"}
+{"at":619,"copy":"A","key":"p1","value":"other PC x=233 y=2744 z=-8 yaw=42 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=19 ammo=417 walked=1884 shots=23 reloads=1 stance=standing t=69000"}
+{"at":619,"copy":"B","key":"p0","value":"other PC x=126 y=2784 z=32 yaw=87 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=6473 shots=30 reloads=1 stance=standing t=69000"}
+{"at":619,"copy":"B","key":"p1","value":"here x=233 y=2744 z=-8 yaw=42 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=19 ammo=417 walked=1884 shots=23 reloads=1 stance=standing t=69000"}
+{"at":621,"copy":"B","key":"world","value":"map=castle t=71100 running=1 coop=1 slots=4,2"}
+{"at":624,"copy":"A","key":"world","value":"map=castle t=73100 running=1 coop=1 slots=2,4"}
+{"at":624,"copy":"A","key":"p0","value":"here x=241 y=2709 z=25 yaw=143 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=6714 shots=30 reloads=1 stance=standing t=73000"}
+{"at":624,"copy":"A","key":"p1","value":"other PC x=233 y=2744 z=-8 yaw=-66 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=73000"}
+{"at":624,"copy":"B","key":"p0","value":"other PC x=241 y=2709 z=25 yaw=143 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=410 walked=6714 shots=30 reloads=1 stance=standing t=73000"}
+{"at":624,"copy":"B","key":"p1","value":"here x=233 y=2744 z=-8 yaw=-66 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=73000"}
+{"at":626,"copy":"B","key":"world","value":"map=castle t=75100 running=1 coop=1 slots=4,2"}
+{"at":629,"copy":"A","key":"world","value":"map=castle t=79100 running=1 coop=1 slots=2,4"}
+{"at":629,"copy":"A","key":"p0","value":"here x=186 y=2807 z=32 yaw=-46 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=15 ammo=395 walked=7361 shots=45 reloads=1 stance=standing t=79000"}
+{"at":629,"copy":"A","key":"p1","value":"other PC x=233 y=2744 z=-8 yaw=132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=79000"}
+{"at":629,"copy":"B","key":"p0","value":"other PC x=186 y=2807 z=32 yaw=-46 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=15 ammo=395 walked=7361 shots=45 reloads=1 stance=standing t=79000"}
+{"at":629,"copy":"B","key":"p1","value":"here x=233 y=2744 z=-8 yaw=132 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=79000"}
+{"at":631,"copy":"B","key":"world","value":"map=castle t=81100 running=1 coop=1 slots=4,2"}
+{"at":635,"copy":"A","key":"world","value":"map=castle t=84100 running=1 coop=1 slots=2,4"}
+{"at":635,"copy":"A","key":"p0","value":"here x=123 y=2843 z=32 yaw=-42 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=15 ammo=395 walked=7752 shots=45 reloads=1 stance=standing t=84000"}
+{"at":635,"copy":"A","key":"p1","value":"other PC x=233 y=2744 z=-8 yaw=138 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=84000"}
+{"at":635,"copy":"B","key":"p0","value":"other PC x=123 y=2843 z=32 yaw=-42 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=15 ammo=395 walked=7752 shots=45 reloads=1 stance=standing t=84000"}
+{"at":635,"copy":"B","key":"p1","value":"here x=233 y=2744 z=-8 yaw=138 health=100 alive=1 weapon=mp5_silencer_reflex_castle clip=30 ammo=416 walked=1884 shots=24 reloads=2 stance=standing t=84000"}
+{"at":636,"copy":"A","key":"launch","value":"ended castle"}
+{"at":636,"copy":"B","key":"launch","value":"ended castle"}
+{"at":636,"copy":"B","key":"world","value":"map=castle t=84950 running=0 coop=1 slots=4,2"}
+{"at":641,"copy":"B","key":"launch","value":"menu"}
+{"at":641,"copy":"A","key":"launch","value":"menu"}
+{"at":642,"copy":"A","key":"launch","value":"lobby 2 of 2 sp_ny_harbor"}
+{"at":642,"copy":"A","key":"world","value":"map=castle t=84950 running=0 coop=1 slots=2,0"}
+{"at":642,"copy":"B","key":"launch","value":"lobby 2 of 2 sp_ny_harbor"}
+{"at":643,"copy":"B","key":"world","value":"map=castle t=84950 running=0 coop=1 slots=4,2"}
+{"at":644,"copy":"A","key":"launch","value":"loading sp_ny_harbor"}
+{"at":644,"copy":"B","key":"launch","value":"loading sp_ny_harbor"}
+{"at":664,"copy":"A","key":"world","value":"map=sp_ny_harbor t=300 running=0 coop=1 slots=2,4"}
+{"at":664,"copy":"B","key":"world","value":"map=sp_ny_harbor t=300 running=0 coop=1 slots=4,2"}
+{"at":665,"copy":"A","key":"launch","value":"inlevel sp_ny_harbor"}
+{"at":665,"copy":"A","key":"sync","value":"waiting for the joiner's numbers"}
+{"at":665,"copy":"A","key":"p0","value":"here x=-36174 y=-24041 z=-307 yaw=0 health=100 alive=1 weapon=none clip=-1 ammo=482 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":665,"copy":"A","key":"p1","value":"other PC x=-16124 y=-24525 z=-1540 yaw=-25 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=400"}
+{"at":665,"copy":"B","key":"launch","value":"inlevel sp_ny_harbor"}
+{"at":665,"copy":"B","key":"p0","value":"other PC x=-36174 y=-24041 z=-307 yaw=0 health=100 alive=1 weapon=none clip=-1 ammo=482 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":665,"copy":"B","key":"p1","value":"here x=-16124 y=-24525 z=-1540 yaw=-25 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350"}
+{"at":666,"copy":"A","key":"sync","value":"ok"}
+{"at":669,"copy":"A","key":"world","value":"map=sp_ny_harbor t=4150 running=1 coop=1 slots=2,4"}
+{"at":669,"copy":"B","key":"world","value":"map=sp_ny_harbor t=4100 running=1 coop=1 slots=4,2"}
+{"at":670,"copy":"A","key":"p0","value":"here x=-36076 y=-24042 z=-324 yaw=6 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=139 shots=0 reloads=0 stance=standing t=5000"}
+{"at":670,"copy":"A","key":"p1","value":"other PC x=-36216 y=-24016 z=-324 yaw=35 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=0 shots=0 reloads=0 stance=standing t=5000"}
+{"at":670,"copy":"B","key":"p0","value":"other PC x=-36076 y=-24042 z=-324 yaw=6 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=139 shots=0 reloads=0 stance=standing t=5000"}
+{"at":670,"copy":"B","key":"p1","value":"here x=-36216 y=-24016 z=-324 yaw=35 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=0 shots=0 reloads=0 stance=standing t=5000"}
+{"at":674,"copy":"A","key":"world","value":"map=sp_ny_harbor t=9150 running=1 coop=1 slots=2,4"}
+{"at":674,"copy":"B","key":"world","value":"map=sp_ny_harbor t=9100 running=1 coop=1 slots=4,2"}
+{"at":675,"copy":"A","key":"p0","value":"here x=-36041 y=-24028 z=-324 yaw=96 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=184 shots=0 reloads=0 stance=standing t=10000"}
+{"at":675,"copy":"A","key":"p1","value":"other PC x=-36248 y=-24029 z=-324 yaw=125 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=92 shots=0 reloads=0 stance=standing t=10000"}
+{"at":675,"copy":"B","key":"p0","value":"other PC x=-36041 y=-24028 z=-324 yaw=96 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=184 shots=0 reloads=0 stance=standing t=10000"}
+{"at":675,"copy":"B","key":"p1","value":"here x=-36248 y=-24029 z=-324 yaw=125 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=482 walked=92 shots=0 reloads=0 stance=standing t=10000"}
+{"at":679,"copy":"B","key":"world","value":"map=sp_ny_harbor t=14100 running=1 coop=1 slots=4,2"}
+{"at":679,"copy":"A","key":"world","value":"map=sp_ny_harbor t=14200 running=1 coop=1 slots=2,4"}
+{"at":680,"copy":"A","key":"p0","value":"here x=-36197 y=-24060 z=-324 yaw=-84 health=100 alive=1 weapon=mp5_silencer_reflex clip=21 ammo=473 walked=357 shots=9 reloads=0 stance=standing t=15000"}
+{"at":680,"copy":"A","key":"p1","value":"other PC x=-36231 y=-23928 z=-324 yaw=-55 health=100 alive=1 weapon=mp5_silencer_reflex clip=21 ammo=473 walked=556 shots=9 reloads=0 stance=standing t=15000"}
+{"at":680,"copy":"B","key":"p0","value":"other PC x=-36197 y=-24060 z=-324 yaw=-84 health=100 alive=1 weapon=mp5_silencer_reflex clip=21 ammo=473 walked=357 shots=9 reloads=0 stance=standing t=15000"}
+{"at":680,"copy":"B","key":"p1","value":"here x=-36231 y=-23928 z=-324 yaw=-55 health=100 alive=1 weapon=mp5_silencer_reflex clip=21 ammo=473 walked=556 shots=9 reloads=0 stance=standing t=15000"}
+{"at":684,"copy":"A","key":"world","value":"map=sp_ny_harbor t=19200 running=1 coop=1 slots=2,4"}
+{"at":684,"copy":"B","key":"world","value":"map=sp_ny_harbor t=19150 running=1 coop=1 slots=4,2"}
+{"at":685,"copy":"A","key":"p0","value":"here x=-36197 y=-24060 z=-324 yaw=105 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=357 shots=12 reloads=1 stance=standing t=20000"}
+{"at":685,"copy":"A","key":"p1","value":"other PC x=-36231 y=-23928 z=-324 yaw=-75 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=556 shots=12 reloads=1 stance=standing t=20000"}
+{"at":685,"copy":"B","key":"p0","value":"other PC x=-36197 y=-24060 z=-324 yaw=105 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=357 shots=12 reloads=1 stance=standing t=20000"}
+{"at":685,"copy":"B","key":"p1","value":"here x=-36231 y=-23928 z=-324 yaw=-75 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=556 shots=12 reloads=1 stance=standing t=20000"}
+{"at":689,"copy":"A","key":"world","value":"map=sp_ny_harbor t=24200 running=1 coop=1 slots=2,4"}
+{"at":689,"copy":"B","key":"world","value":"map=sp_ny_harbor t=24200 running=1 coop=1 slots=4,2"}
+{"at":690,"copy":"B","key":"p0","value":"other PC x=-36197 y=-24060 z=-324 yaw=105 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=357 shots=12 reloads=1 stance=standing t=25000"}
+{"at":690,"copy":"B","key":"p1","value":"here x=-36231 y=-23928 z=-324 yaw=-75 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=556 shots=12 reloads=1 stance=standing t=25000"}
+{"at":690,"copy":"A","key":"p0","value":"here x=-36197 y=-24060 z=-324 yaw=105 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=357 shots=12 reloads=1 stance=standing t=25000"}
+{"at":690,"copy":"A","key":"p1","value":"other PC x=-36231 y=-23928 z=-324 yaw=-75 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=556 shots=12 reloads=1 stance=standing t=25000"}
+{"at":694,"copy":"A","key":"world","value":"map=sp_ny_harbor t=29200 running=1 coop=1 slots=2,4"}
+{"at":694,"copy":"B","key":"world","value":"map=sp_ny_harbor t=29200 running=1 coop=1 slots=4,2"}
+{"at":695,"copy":"A","key":"p0","value":"here x=-36040 y=-24039 z=-316 yaw=9 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=470 shots=12 reloads=1 stance=standing t=30000"}
+{"at":695,"copy":"A","key":"p1","value":"other PC x=-36040 y=-24039 z=-316 yaw=0 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=620 shots=12 reloads=1 stance=standing t=30000"}
+{"at":695,"copy":"B","key":"p0","value":"other PC x=-36040 y=-24039 z=-316 yaw=9 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=470 shots=12 reloads=1 stance=standing t=30000"}
+{"at":695,"copy":"B","key":"p1","value":"here x=-36040 y=-24039 z=-316 yaw=0 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=620 shots=12 reloads=1 stance=standing t=30000"}
+{"at":699,"copy":"A","key":"world","value":"map=sp_ny_harbor t=34200 running=1 coop=1 slots=2,4"}
+{"at":699,"copy":"B","key":"world","value":"map=sp_ny_harbor t=34200 running=1 coop=1 slots=4,2"}
+{"at":700,"copy":"A","key":"p0","value":"here x=-36046 y=-24092 z=-324 yaw=83 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=470 shots=12 reloads=1 stance=standing t=35000"}
+{"at":700,"copy":"A","key":"p1","value":"other PC x=-36046 y=-24092 z=-324 yaw=71 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=620 shots=12 reloads=1 stance=standing t=35000"}
+{"at":700,"copy":"B","key":"p0","value":"other PC x=-36046 y=-24092 z=-324 yaw=83 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=470 shots=12 reloads=1 stance=standing t=35000"}
+{"at":700,"copy":"B","key":"p1","value":"here x=-36046 y=-24092 z=-324 yaw=71 health=100 alive=1 weapon=none clip=-1 ammo=470 walked=620 shots=12 reloads=1 stance=standing t=35000"}
+{"at":704,"copy":"A","key":"world","value":"map=sp_ny_harbor t=36450 running=1 coop=1 slots=2,4"}
+{"at":704,"copy":"B","key":"world","value":"map=sp_ny_harbor t=36450 running=1 coop=1 slots=4,2"}
+{"at":706,"copy":"A","key":"p0","value":"here x=-36004 y=-24059 z=-324 yaw=19 health=100 alive=1 weapon=mp5_silencer_reflex clip=26 ammo=466 walked=553 shots=16 reloads=1 stance=standing t=37000"}
+{"at":706,"copy":"A","key":"p1","value":"other PC x=-36049 y=-24044 z=-324 yaw=13 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=630 shots=12 reloads=1 stance=standing t=37000"}
+{"at":706,"copy":"B","key":"p0","value":"other PC x=-36004 y=-24059 z=-324 yaw=19 health=100 alive=1 weapon=mp5_silencer_reflex clip=26 ammo=466 walked=553 shots=16 reloads=1 stance=standing t=37000"}
+{"at":706,"copy":"B","key":"p1","value":"here x=-36049 y=-24044 z=-324 yaw=13 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=630 shots=12 reloads=1 stance=standing t=37000"}
+{"at":709,"copy":"B","key":"world","value":"map=sp_ny_harbor t=37700 running=1 coop=1 slots=4,2"}
+{"at":709,"copy":"A","key":"world","value":"map=sp_ny_harbor t=37700 running=1 coop=1 slots=2,4"}
+{"at":714,"copy":"A","key":"world","value":"map=sp_ny_harbor t=38950 running=1 coop=1 slots=2,4"}
+{"at":714,"copy":"A","key":"p0","value":"here x=-36004 y=-24059 z=-324 yaw=16 health=100 alive=1 weapon=mp5_silencer_reflex clip=7 ammo=447 walked=553 shots=35 reloads=1 stance=standing t=39000"}
+{"at":714,"copy":"A","key":"p1","value":"other PC x=-36049 y=-24056 z=-324 yaw=14 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=642 shots=12 reloads=1 stance=standing t=39000"}
+{"at":714,"copy":"B","key":"world","value":"map=sp_ny_harbor t=38950 running=1 coop=1 slots=4,2"}
+{"at":714,"copy":"B","key":"p0","value":"other PC x=-36004 y=-24059 z=-324 yaw=16 health=100 alive=1 weapon=mp5_silencer_reflex clip=7 ammo=447 walked=553 shots=35 reloads=1 stance=standing t=39000"}
+{"at":714,"copy":"B","key":"p1","value":"here x=-36049 y=-24056 z=-324 yaw=14 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=642 shots=12 reloads=1 stance=standing t=39000"}
+{"at":719,"copy":"B","key":"p0","value":"other PC x=-35956 y=-23947 z=-324 yaw=70 health=90 alive=1 weapon=mp5_silencer_reflex clip=1 ammo=441 walked=682 shots=41 reloads=1 stance=standing t=43000"}
+{"at":719,"copy":"B","key":"p1","value":"here x=-36049 y=-24056 z=-324 yaw=-93 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=642 shots=12 reloads=1 stance=standing t=43000"}
+{"at":719,"copy":"A","key":"world","value":"map=sp_ny_harbor t=43700 running=1 coop=1 slots=2,4"}
+{"at":719,"copy":"A","key":"p0","value":"here x=-35988 y=-23894 z=-324 yaw=160 health=100 alive=1 weapon=mp5_silencer_reflex clip=1 ammo=441 walked=768 shots=41 reloads=1 stance=standing t=44000"}
+{"at":719,"copy":"A","key":"p1","value":"other PC x=-36122 y=-24123 z=-324 yaw=-127 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=749 shots=12 reloads=1 stance=standing t=44000"}
+{"at":719,"copy":"B","key":"world","value":"map=sp_ny_harbor t=43650 running=1 coop=1 slots=4,2"}
+{"at":724,"copy":"B","key":"world","value":"map=sp_ny_harbor t=48650 running=1 coop=1 slots=4,2"}
+{"at":724,"copy":"A","key":"world","value":"map=sp_ny_harbor t=48700 running=1 coop=1 slots=2,4"}
+{"at":724,"copy":"A","key":"p0","value":"here x=-35843 y=-24073 z=-324 yaw=-20 health=100 alive=1 weapon=mp5_silencer_reflex clip=0 ammo=440 walked=1104 shots=42 reloads=1 stance=standing t=49000"}
+{"at":724,"copy":"A","key":"p1","value":"other PC x=-36053 y=-24123 z=-324 yaw=-37 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=1103 shots=12 reloads=1 stance=standing t=49000"}
+{"at":724,"copy":"B","key":"p0","value":"other PC x=-35843 y=-24073 z=-324 yaw=-20 health=100 alive=1 weapon=mp5_silencer_reflex clip=0 ammo=440 walked=1104 shots=42 reloads=1 stance=standing t=49000"}
+{"at":724,"copy":"B","key":"p1","value":"here x=-36053 y=-24123 z=-324 yaw=-37 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=470 walked=1103 shots=12 reloads=1 stance=standing t=49000"}
+{"at":729,"copy":"A","key":"world","value":"map=sp_ny_harbor t=53750 running=1 coop=1 slots=2,4"}
+{"at":729,"copy":"B","key":"world","value":"map=sp_ny_harbor t=53700 running=1 coop=1 slots=4,2"}
+{"at":729,"copy":"A","key":"p0","value":"here x=-35843 y=-24073 z=-324 yaw=-166 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=440 walked=1104 shots=42 reloads=2 stance=standing t=54000"}
+{"at":729,"copy":"A","key":"p1","value":"other PC x=-36053 y=-24123 z=-324 yaw=14 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1103 shots=23 reloads=2 stance=standing t=54000"}
+{"at":729,"copy":"B","key":"p0","value":"other PC x=-35843 y=-24073 z=-324 yaw=-166 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=440 walked=1104 shots=42 reloads=2 stance=standing t=54000"}
+{"at":729,"copy":"B","key":"p1","value":"here x=-36053 y=-24123 z=-324 yaw=14 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1103 shots=23 reloads=2 stance=standing t=54000"}
+{"at":734,"copy":"A","key":"p0","value":"here x=-35804 y=-23963 z=-300 yaw=70 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=440 walked=1221 shots=42 reloads=2 stance=standing t=58000"}
+{"at":734,"copy":"A","key":"p1","value":"other PC x=-35924 y=-24029 z=-324 yaw=-1 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1338 shots=23 reloads=2 stance=standing t=58000"}
+{"at":734,"copy":"A","key":"world","value":"map=sp_ny_harbor t=58750 running=1 coop=1 slots=2,4"}
+{"at":734,"copy":"B","key":"world","value":"map=sp_ny_harbor t=58700 running=1 coop=1 slots=4,2"}
+{"at":734,"copy":"B","key":"p0","value":"other PC x=-35840 y=-23911 z=-300 yaw=160 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=440 walked=1309 shots=42 reloads=2 stance=standing t=59000"}
+{"at":734,"copy":"B","key":"p1","value":"here x=-35924 y=-24029 z=-324 yaw=-1 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1338 shots=23 reloads=2 stance=standing t=59000"}
+{"at":739,"copy":"A","key":"world","value":"map=sp_ny_harbor t=63700 running=1 coop=1 slots=2,4"}
+{"at":739,"copy":"A","key":"p0","value":"here x=-35842 y=-24073 z=-324 yaw=-20 health=100 alive=1 weapon=mp5_silencer_reflex clip=20 ammo=430 walked=1718 shots=52 reloads=2 stance=standing t=64000"}
+{"at":739,"copy":"A","key":"p1","value":"other PC x=-35924 y=-24029 z=-324 yaw=89 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1338 shots=23 reloads=2 stance=standing t=64000"}
+{"at":739,"copy":"B","key":"world","value":"map=sp_ny_harbor t=63700 running=1 coop=1 slots=4,2"}
+{"at":739,"copy":"B","key":"p0","value":"other PC x=-35842 y=-24073 z=-324 yaw=-20 health=100 alive=1 weapon=mp5_silencer_reflex clip=20 ammo=430 walked=1718 shots=52 reloads=2 stance=standing t=64000"}
+{"at":739,"copy":"B","key":"p1","value":"here x=-35924 y=-24029 z=-324 yaw=89 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1338 shots=23 reloads=2 stance=standing t=64000"}
+{"at":744,"copy":"A","key":"world","value":"map=sp_ny_harbor t=68750 running=1 coop=1 slots=2,4"}
+{"at":744,"copy":"B","key":"world","value":"map=sp_ny_harbor t=68700 running=1 coop=1 slots=4,2"}
+{"at":744,"copy":"A","key":"p0","value":"here x=-35842 y=-24073 z=-324 yaw=148 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=428 walked=1718 shots=54 reloads=3 stance=standing t=69000"}
+{"at":744,"copy":"A","key":"p1","value":"other PC x=-36055 y=-23938 z=-324 yaw=-1 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1611 shots=23 reloads=2 stance=standing t=69000"}
+{"at":744,"copy":"B","key":"p0","value":"other PC x=-35842 y=-24073 z=-324 yaw=148 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=428 walked=1718 shots=54 reloads=3 stance=standing t=69000"}
+{"at":744,"copy":"B","key":"p1","value":"here x=-36055 y=-23938 z=-324 yaw=-1 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=459 walked=1611 shots=23 reloads=2 stance=standing t=69000"}
+{"at":749,"copy":"A","key":"world","value":"map=sp_ny_harbor t=73750 running=1 coop=1 slots=2,4"}
+{"at":749,"copy":"A","key":"p0","value":"here x=-35842 y=-24073 z=-324 yaw=173 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=428 walked=1718 shots=54 reloads=3 stance=standing t=74000"}
+{"at":749,"copy":"A","key":"p1","value":"other PC x=-36081 y=-24044 z=-324 yaw=-7 health=100 alive=1 weapon=mp5_silencer_reflex clip=25 ammo=454 walked=1831 shots=28 reloads=2 stance=standing t=74000"}
+{"at":749,"copy":"B","key":"world","value":"map=sp_ny_harbor t=73700 running=1 coop=1 slots=4,2"}
+{"at":749,"copy":"B","key":"p0","value":"other PC x=-35842 y=-24073 z=-324 yaw=173 health=100 alive=1 weapon=mp5_silencer_reflex clip=30 ammo=428 walked=1718 shots=54 reloads=3 stance=standing t=74000"}
+{"at":749,"copy":"B","key":"p1","value":"here x=-36081 y=-24044 z=-324 yaw=-7 health=100 alive=1 weapon=mp5_silencer_reflex clip=25 ammo=454 walked=1831 shots=28 reloads=2 stance=standing t=74000"}
+{"at":750,"copy":"B","key":"launch","value":"ended sp_ny_harbor"}
+{"at":751,"copy":"A","key":"launch","value":"ended sp_ny_harbor"}
+{"at":756,"copy":"A","key":"launch","value":"menu"}
+{"at":756,"copy":"B","key":"launch","value":"menu"}

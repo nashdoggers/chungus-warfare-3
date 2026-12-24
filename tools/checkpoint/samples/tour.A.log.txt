@@ -1,0 +1,487 @@
+2026-12-23 21:03:23.141 [ 1112] command: cw3_host sp_ny_manhattan manhattan skip briefing
+2026-12-23 21:03:23.142 [32176] launch: host sp_ny_manhattan (Black Tuesday), start point "manhattan skip briefing"
+2026-12-23 21:03:23.146 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:03:23.713 [32176] launch: the partner is ready
+2026-12-23 21:03:25.212 [32176] launch: both players start sp_ny_manhattan, start point "manhattan skip briefing", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:03:33.576 [32176] script: player two: script 9e337ede runs in sp_ny_manhattan
+2026-12-23 21:03:33.577 [32176] script: player two: the file of this mission has run
+2026-12-23 21:04:07.550 [32176] script: player two: level loaded, start point manhattan skip briefing, 2 players
+2026-12-23 21:04:09.356 [32176] launch: sp_ny_manhattan runs after 44141 ms, specialops 0, gameMode so, start point "manhattan skip briefing", stats 7f 7f, slots 2 4
+2026-12-23 21:04:09.764 [32176] script: player two: has 3 guns, hands viewhands_delta_shg
+2026-12-23 21:04:09.953 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:05:41.568 [32176] script: player two: the helicopter over the street goes for player two
+2026-12-23 21:05:45.252 [ 1112] command: cw3_leave
+2026-12-23 21:05:45.311 [32176] game error, code 3, from 0x2302c1: COOP_HOST_END_GAME
+2026-12-23 21:05:47.259 [32176] launch: back at the main menu
+2026-12-23 21:05:51.467 [ 1112] command: cw3_host sp_payback s2_rappel
+2026-12-23 21:05:51.468 [32176] launch: host sp_payback (Return to Sender), start point "s2_rappel"
+2026-12-23 21:05:51.472 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:05:52.286 [32176] launch: the partner is ready
+2026-12-23 21:05:53.774 [32176] launch: both players start sp_payback, start point "s2_rappel", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:05:59.094 [32176] script: player two: script 9e337ede runs in sp_payback
+2026-12-23 21:05:59.095 [32176] script: player two: the file of this mission has run
+2026-12-23 21:06:29.548 [32176] script: player two: level loaded, start point s2_rappel, 2 players
+2026-12-23 21:06:31.308 [32176] launch: sp_payback runs after 37531 ms, specialops 0, gameMode so, start point "s2_rappel", stats 7f 7f, slots 2 4
+2026-12-23 21:06:31.815 [32176] script: player two: has 2 guns, hands viewhands_yuri
+2026-12-23 21:06:33.731 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:07:57.309 [ 1112] command: cw3_leave
+2026-12-23 21:07:59.321 [32176] launch: back at the main menu
+2026-12-23 21:08:03.523 [ 1112] command: cw3_host sp_berlin rappel
+2026-12-23 21:08:03.524 [32176] launch: host sp_berlin (Scorched Earth), start point "rappel"
+2026-12-23 21:08:03.527 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:08:04.396 [32176] launch: the partner is ready
+2026-12-23 21:08:05.882 [32176] launch: both players start sp_berlin, start point "rappel", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:08:12.501 [32176] script: player two: script 9e337ede runs in sp_berlin
+2026-12-23 21:08:12.501 [32176] script: player two: the file of this mission has run
+2026-12-23 21:08:24.916 [32176] script: player two: level loaded, start point rappel, 2 players
+2026-12-23 21:08:24.916 [32176] script: player two: a10_strike_controls can't be read, the strikes follow player one's view
+2026-12-23 21:08:26.718 [32176] launch: sp_berlin runs after 20828 ms, specialops 0, gameMode so, start point "rappel", stats 7f 7f, slots 2 4
+2026-12-23 21:08:26.926 [32176] script: player two: has 3 guns, hands viewhands_delta
+2026-12-23 21:08:27.015 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:08:36.398 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:36.803 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.000 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.146 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.344 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.498 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.646 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.794 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.899 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:37.996 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.095 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.194 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.293 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.396 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.495 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.592 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.697 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.795 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.894 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:38.996 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.098 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.192 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.244 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.349 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.446 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.541 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.641 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.739 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.838 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:39.942 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.036 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.144 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.191 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.241 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.339 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.394 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.489 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.543 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.590 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.640 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.692 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.739 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.790 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.842 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.894 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.940 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:40.991 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.041 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.089 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.139 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.192 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.236 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.292 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.339 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.386 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.436 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.488 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.539 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.592 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.639 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.686 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.742 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.787 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.840 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.891 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.951 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:41.972 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.071 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.121 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.173 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.221 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.275 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.325 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.369 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.423 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.471 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.520 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.574 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.621 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.673 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.725 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.773 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.824 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.871 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.924 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:42.968 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.021 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.066 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.122 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.166 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.217 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.271 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.316 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.366 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.416 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.469 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.519 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.570 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.621 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.670 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.718 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.765 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.823 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.867 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.917 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:43.965 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.017 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.067 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.113 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.163 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.215 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.261 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.313 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.363 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.413 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.463 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.518 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.566 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.616 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.668 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.717 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.764 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.822 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.868 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.917 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:44.969 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.016 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.072 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.123 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.170 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.217 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.269 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.324 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.371 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.419 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.468 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.516 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.567 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.622 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.671 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.723 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.775 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.822 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.873 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.924 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:45.966 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.024 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.070 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.119 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.173 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.221 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.272 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.318 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.372 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.423 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.470 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.518 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.566 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.617 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.672 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.722 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.770 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.819 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.865 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.913 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:46.963 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.012 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.117 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.167 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.218 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.263 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.310 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.363 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.413 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.464 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.516 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.569 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.620 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.667 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.716 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.767 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.817 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.871 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.921 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:47.971 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.019 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.078 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.128 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.170 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.219 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.268 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.317 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.367 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.418 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.471 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.520 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.571 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.622 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.671 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.723 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.773 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.826 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.872 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.923 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:48.973 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.024 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.076 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.127 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.173 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.229 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.276 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.327 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.373 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.422 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.484 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.529 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.583 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.625 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.677 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.725 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.826 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.881 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.930 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:49.983 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.030 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.084 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.137 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.180 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.230 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.283 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.329 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.379 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.430 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.482 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.530 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.580 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.631 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.681 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.731 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.778 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.831 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.886 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:50.932 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.029 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.079 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.135 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.184 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.235 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.282 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.333 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.384 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.432 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.481 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.532 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.576 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.679 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.731 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.777 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.827 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.878 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.931 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:51.976 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.034 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.089 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.134 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.179 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.232 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.281 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.329 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.380 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.434 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.479 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.531 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.581 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.629 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.677 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.731 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.781 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.831 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.879 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.930 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:52.985 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.036 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.085 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.133 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.187 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.235 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.286 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.333 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.381 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.431 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.483 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.530 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.579 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.632 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.680 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.730 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.782 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.833 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.882 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.932 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:53.979 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.030 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.096 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.125 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.234 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.282 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.333 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.380 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.429 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.484 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.524 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.580 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.622 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.677 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.727 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.775 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.827 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.880 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.929 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:54.980 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.027 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.076 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.125 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.180 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.228 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.275 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.325 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.381 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.433 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.480 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.526 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.583 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.632 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.680 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.727 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.780 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.831 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.881 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.931 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:55.981 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.026 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.081 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.130 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.178 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.228 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.276 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.333 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.382 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.434 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.483 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.534 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.586 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.640 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.683 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.728 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.785 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.834 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.881 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.932 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:56.980 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.033 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.082 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.132 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.182 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.233 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.285 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.332 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.379 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.438 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.481 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.533 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.586 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.638 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.686 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.737 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.789 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.834 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.885 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.935 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:57.986 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.033 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.084 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.137 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.186 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.233 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.285 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.337 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.386 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.433 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.487 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.533 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.587 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.631 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.682 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.739 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.782 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.832 [32176] script: player two: fell, back at the start of his turn
+2026-12-23 21:08:58.886 [32176] script: player two: own turn cut short: he did not come
+2026-12-23 21:09:51.323 [ 1112] command: cw3_leave
+2026-12-23 21:09:53.321 [32176] launch: back at the main menu
+2026-12-23 21:09:57.338 [ 1112] command: cw3_host rescue_2 cavern_top_rappel
+2026-12-23 21:09:57.339 [32176] launch: host rescue_2 (Down the Rabbit Hole), start point "cavern_top_rappel"
+2026-12-23 21:09:57.342 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:09:57.855 [32176] launch: the partner is ready
+2026-12-23 21:09:59.351 [32176] launch: both players start rescue_2, start point "cavern_top_rappel", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:10:03.084 [32176] script: player two: script 9e337ede runs in rescue_2
+2026-12-23 21:10:03.084 [32176] script: player two: the file of this mission has run
+2026-12-23 21:10:20.016 [32176] script: player two: level loaded, start point cavern_top_rappel, 2 players
+2026-12-23 21:10:21.802 [32176] script: player two: colours rescue_2
+2026-12-23 21:10:21.803 [32176] launch: rescue_2 runs after 22438 ms, specialops 0, gameMode so, start point "cavern_top_rappel", stats 7f 7f, slots 2 4
+2026-12-23 21:10:22.047 [32176] script: player two: has 2 guns, hands viewhands_yuri_europe
+2026-12-23 21:10:22.153 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:10:53.436 [32176] script: player two: his own turn begins
+2026-12-23 21:11:07.171 [32176] script: player two: did it himself, 64 units from player one
+2026-12-23 21:11:46.351 [ 1112] command: cw3_leave
+2026-12-23 21:11:48.353 [32176] launch: back at the main menu
+2026-12-23 21:11:52.565 [ 1112] command: cw3_host castle into_wet_wall
+2026-12-23 21:11:52.566 [32176] launch: host castle (Stronghold), start point "into_wet_wall"
+2026-12-23 21:11:52.569 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:11:53.384 [32176] launch: the partner is ready
+2026-12-23 21:11:54.882 [32176] launch: both players start castle, start point "into_wet_wall", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:11:59.014 [32176] script: player two: script 9e337ede runs in castle
+2026-12-23 21:11:59.015 [32176] script: player two: the file of this mission has run
+2026-12-23 21:12:18.198 [32176] script: player two: level loaded, start point into_wet_wall, 2 players
+2026-12-23 21:12:18.198 [32176] script: player two: sneaks like player one
+2026-12-23 21:12:20.033 [32176] launch: castle runs after 25141 ms, specialops 0, gameMode so, start point "into_wet_wall", stats 7f 7f, slots 2 4
+2026-12-23 21:12:20.290 [32176] script: player two: has 2 guns, hands viewhands_yuri_europe
+2026-12-23 21:12:23.202 [32176] script: player two: next to player one, 49 units away
+2026-12-23 21:13:44.584 [ 1112] command: cw3_leave
+2026-12-23 21:13:46.586 [32176] launch: back at the main menu
+2026-12-23 21:13:50.800 [ 1112] command: cw3_host sp_ny_harbor bridge_breach
+2026-12-23 21:13:50.800 [32176] launch: host sp_ny_harbor (Hunter Killer), start point "bridge_breach"
+2026-12-23 21:13:50.805 [32176] launch: waiting for the partner (players 1, co-op 1, client state 0, menu 1)
+2026-12-23 21:13:51.676 [32176] launch: the partner is ready
+2026-12-23 21:13:53.165 [32176] launch: both players start sp_ny_harbor, start point "bridge_breach", specialops 0, gameMode so, coop 1, difficulty 1, host
+2026-12-23 21:13:57.565 [32176] script: player two: script 9e337ede runs in sp_ny_harbor
+2026-12-23 21:13:57.566 [32176] script: player two: the file of this mission has run
+2026-12-23 21:14:12.685 [32176] script: player two: level loaded, start point bridge_breach, 2 players
+2026-12-23 21:14:14.464 [32176] launch: sp_ny_harbor runs after 21296 ms, specialops 0, gameMode so, start point "bridge_breach", stats 7f 7f, slots 2 4
+2026-12-23 21:14:14.668 [32176] script: player two: has 2 guns, hands viewhands_udt
+2026-12-23 21:14:14.686 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:14:43.533 [32176] script: player two: joined a scene
+2026-12-23 21:14:53.741 [32176] script: player two: end of a scene
+2026-12-23 21:14:53.741 [32176] script: player two: next to player one, 48 units away
+2026-12-23 21:15:39.208 [ 1112] command: cw3_leave
+2026-12-23 21:15:41.211 [32176] launch: back at the main menu

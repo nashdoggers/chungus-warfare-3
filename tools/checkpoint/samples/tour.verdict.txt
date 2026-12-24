@@ -1,0 +1,15 @@
++13s sp_ny_manhattan: manhattan skip briefing
++89s no picture "01-sp_ny_manhattan-manhattan-skip-briefing-begin": A: The specified path, file name, or both are too long. The fully qualified file name must be less than 260 characters, and the directory name must be less than 248 characters. / B: The specified path, file name, or both are too long. The fully qualified file name must be less than 260 characters, and the directory name must be less than 248 characters.
++156s no picture "01-sp_ny_manhattan-manhattan-skip-briefing-end": A: The specified path, file name, or both are too long. The fully qualified file name must be less than 260 characters, and the directory name must be less than 248 characters. / B: The specified path, file name, or both are too long. The fully qualified file name must be less than 260 characters, and the directory name must be less than 248 characters.
++162s sp_payback: s2_rappel
++294s sp_berlin: rappel
++408s rescue_2: cavern_top_rappel
++523s castle: into_wet_wall
++641s sp_ny_harbor: bridge_breach
+| stop | loaded | start | alive | moved | shot | script errors A/B | restarts | sync | first failure | picture |
+| sp_ny_manhattan: manhattan skip briefing | 62 s | manhattan skip briefing | yes | yes (6611/6246) | yes (242/127) | 0/0 | 0 | yes, 314/314 | - | 01-sp_ny_manhattan-manhattan-skip-briefing |
+| sp_payback: s2_rappel | 56 s | s2_rappel | yes | yes (9597/8782) | yes (296/151) | 0/0 | 0 | yes, 322/322 | - | 02-sp_payback-s2_rappel |
+| sp_berlin: rappel | 38 s | rappel | yes | yes (9912/13457) | yes (114/62) | 0/0 | 0 | yes, 320/320 | - | 03-sp_berlin-rappel |
+| rescue_2: cavern_top_rappel | 40 s | cavern_top_rappel | yes | yes (11203/14907) | yes (136/99) | 0/0 | 0 | yes, 319/319 | - | 04-rescue_2-cavern_top_rappel |
+| castle: into_wet_wall | 42 s | into_wet_wall | yes | yes (12029/5870) | yes (121/85) | 0/0 | 0 | yes, 338/338 | - | 05-castle-into_wet_wall |
+| sp_ny_harbor: bridge_breach | 39 s | bridge_breach | yes | yes (9470/3715) | yes (99/52) | 0/0 | 0 | yes, 296/296 | - | 06-sp_ny_harbor-bridge_breach |

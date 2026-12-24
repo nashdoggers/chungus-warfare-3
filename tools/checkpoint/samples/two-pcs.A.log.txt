@@ -1,0 +1,23 @@
+2026-12-23 20:33:06.356 [34084] status: sync = ok
+2026-12-23 20:33:49.356 [34084] checkpoint: saved at 39400 ms, 392 of 1024 KB, state b2f8100c
+2026-12-23 20:33:51.393 [34084] script: player two: next to player one, 48 units away
+2026-12-23 20:33:51.494 [34084] checkpoint: both PCs hold the one from 39400 ms
+2026-12-23 20:35:41.976 [34084] script: player two: over: player1 died
+2026-12-23 20:35:41.976 [34084] mission: the mission says so at 151900 ms, back at 154900 ms
+2026-12-23 20:35:44.969 [34084] mission: loading the last checkpoint at 154900 ms
+2026-12-23 20:35:44.974 [34084] checkpoint: loading the one from 39400 ms, both players
+2026-12-23 20:35:45.093 [34084] sync: level 16 waits for loading at level time 154900: 3092 steps, 2 stalls (4781 ms), no difference found
+2026-12-23 20:35:46.352 [34084] status: sync = waiting for the joiner's numbers
+2026-12-23 20:35:46.352 [34084] sync: level 17 starts at level time 39450 as host: check 0626cae3, random 14af63dd, settings 4601ca33, 1707 objects; host: health 100, weapon none (0), at 6586.854 -272.782 44.389; joiner: health 100, weapon none (0), at 6586.854 -272.782 44.389
+2026-12-23 20:35:46.778 [34084] status: sync = ok
+2026-12-23 20:35:48.362 [34084] script: player two: next to player one, 48 units away
+2026-12-23 20:36:33.801 [34084] script: player two: next to player one, 48 units away
+2026-12-23 20:37:57.225 [34084] status: sync = first-diff at frame 3407 (check number)
+2026-12-23 20:37:57.225 [34084] sync: FIRST DIFFERENCE in check number, seen at level time 170350 (frame 3407), so it happened in the step before
+2026-12-23 20:38:01.359 [34084] mission: loading the checkpoint from 39400 ms at 174500 ms, a player asked for it
+2026-12-23 20:38:01.360 [34084] checkpoint: loading the one from 39400 ms, both players
+2026-12-23 20:38:01.482 [34084] sync: level 17 waits for loading at level time 174500: 2702 steps, 0 stalls (0 ms), the copies DIFFER
+2026-12-23 20:38:02.751 [34084] status: sync = waiting for the joiner's numbers
+2026-12-23 20:38:02.751 [34084] sync: level 18 starts at level time 39450 as host: check ed26cae3, random 45af63dd, settings 4601ca33, 1707 objects; host: health 100, weapon none (0), at 6586.854 -272.782 44.389; joiner: health 100, weapon none (0), at 6586.854 -272.782 44.389
+2026-12-23 20:38:03.182 [34084] status: sync = ok
+2026-12-23 20:38:04.754 [34084] script: player two: next to player one, 48 units away

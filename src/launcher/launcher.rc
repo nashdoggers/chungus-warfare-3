@@ -1,0 +1,76 @@
+#include <windows.h>
+#include "resource.h"
+#include "../mod_version.h"
+
+1 RT_MANIFEST "launcher.manifest"
+
+1 VERSIONINFO
+FILEVERSION CW3_VERSION_NUMBERS
+PRODUCTVERSION CW3_VERSION_NUMBERS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "040904B0"
+        {
+            VALUE "FileDescription", "Chungus Warfare 3: MW3 campaign for two"
+            VALUE "ProductName", "Chungus Warfare 3 Co-op Mod"
+            VALUE "FileVersion", CW3_VERSION
+            VALUE "ProductVersion", CW3_VERSION
+            VALUE "OriginalFilename", "ChungusWarfare3.exe"
+        }
+    }
+    BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}
+
+// The picture of the group is not ours to give to everybody. The public version has our own mark instead: the same one look.c draws.
+#ifdef CW3_PUBLIC
+1 ICON "mark.ico"
+#else
+1 ICON "launcher.ico"
+PNG_LOGO RCDATA "logo.png"
+#endif
+
+// Only which controls there are, and their order for the Tab key. main.c says where they stand, look.c draws them.
+DLG_MAIN DIALOGEX 0, 0, 320, 200
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "Chungus Warfare 3"
+FONT 9, "Segoe UI", 400, 0, 1
+{
+    LTEXT           "", IDC_NUMBER, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+    LTEXT           "", IDC_TITLE, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+    LTEXT           "", IDC_ABOUT, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+    LTEXT           "", IDC_NOTE, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+
+    LTEXT           "&Missions", IDC_MISSION_LABEL, 0, 0, 0, 0, SS_OWNERDRAW | NOT WS_VISIBLE
+    LISTBOX         IDC_MISSION, 0, 0, 0, 0, LBS_OWNERDRAWVARIABLE | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT | WS_TABSTOP | NOT WS_BORDER | NOT WS_VISIBLE
+
+    LTEXT           "", IDC_STATE, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+    PUSHBUTTON      "&Install the mod", IDC_INSTALL, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+
+    LTEXT           "Host with this &difficulty", IDC_SKILL_LABEL, 0, 0, 0, 0, SS_OWNERDRAW | NOT WS_VISIBLE
+    LISTBOX         IDC_SKILL, 0, 0, 0, 0, LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT | LBS_MULTICOLUMN | WS_TABSTOP | NOT WS_BORDER | NOT WS_VISIBLE
+    PUSHBUTTON      "&Host this mission", IDC_HOST, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    LTEXT           "Your address", IDC_OWN_LABEL, 0, 0, 0, 0, SS_ENDELLIPSIS | SS_NOPREFIX | NOT WS_VISIBLE
+    EDITTEXT        IDC_ADDRESS, 0, 0, 0, 0, ES_READONLY | ES_AUTOHSCROLL | NOT WS_BORDER | NOT WS_VISIBLE
+    PUSHBUTTON      "Cop&y", IDC_COPY, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    LTEXT           "", IDC_OTHERS, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+    PUSHBUTTON      "Other &networks", IDC_NETWORK, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+
+    LTEXT           "Join &at this address", IDC_PEER_LABEL, 0, 0, 0, 0, SS_OWNERDRAW | NOT WS_VISIBLE
+    COMBOBOX        IDC_PEER, 0, 0, 0, 0, CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_TABSTOP | NOT WS_VISIBLE
+    PUSHBUTTON      "&Join", IDC_JOIN, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    PUSHBUTTON      "&Find games in my network", IDC_FIND, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    LTEXT           "", IDC_FOUND, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+
+    LTEXT           "", IDC_HELP_TEXT, 0, 0, 0, 0, SS_OWNERDRAW | SS_NOPREFIX | NOT WS_VISIBLE
+    LTEXT           "", IDC_NOW, 0, 0, 0, 0, SS_OWNERDRAW | SS_NOPREFIX | NOT WS_VISIBLE
+    PUSHBUTTON      "&Stop waiting", IDC_CANCEL, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+
+    LTEXT           "", IDC_FOLDER, 0, 0, 0, 0, SS_PATHELLIPSIS | SS_NOPREFIX | NOT WS_VISIBLE
+    PUSHBUTTON      "&Choose...", IDC_CHOOSE, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    PUSHBUTTON      "&Remove the mod", IDC_REMOVE, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    PUSHBUTTON      "Fire&wall and other help", IDC_FIREWALL, 0, 0, 0, 0, BS_OWNERDRAW | NOT WS_VISIBLE
+    LTEXT           "Main developer: nashdoggers.  Playtesting: nashdoggers, Scur", IDC_CREDIT, 0, 0, 0, 0, SS_NOPREFIX | NOT WS_VISIBLE
+}

@@ -1,0 +1,74 @@
+2026-12-23 19:30:38.305 [70212] status: sync = waiting for a level
+2026-12-23 19:30:55.176 [70212] checkpoint: saved (start of the level, not used) at 300 ms, 348 of 1024 KB, state 1c908f83
+2026-12-23 19:30:56.428 [70212] status: sync = ok
+2026-12-23 19:30:56.457 [70212] sync: level 16 starts at level time 350 as joiner: check 1790c297, random d16247e9, settings daa10c55, 1678 objects; host: health 100, weapon none (0), at -976.000 -232.000 7753.000; joiner: health 100, weapon none (0), at 6588.000 -268.000 53.125
+2026-12-23 19:30:56.462 [70212] status: p0 = other PC x=-976 y=-232 z=7753 yaw=90 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=350
+2026-12-23 19:30:56.462 [70212] status: p1 = here x=6588 y=-268 z=53 yaw=-130 health=100 alive=1 weapon=none clip=-1 ammo=0 walked=0 shots=0 reloads=0 stance=standing t=350
+2026-12-23 19:30:56.726 [70212] script: player two: next to player one, 52 units away
+2026-12-23 19:30:57.061 [70212] status: p0 = other PC x=-988 y=-242 z=7753 yaw=-171 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=20 shots=0 reloads=0 stance=standing t=1000
+2026-12-23 19:30:57.061 [70212] status: p1 = here x=-944 y=-218 z=7773 yaw=117 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=1000
+2026-12-23 19:30:58.072 [70212] status: p0 = other PC x=-988 y=-242 z=7753 yaw=9 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=20 shots=0 reloads=0 stance=standing t=2000
+2026-12-23 19:30:58.072 [70212] status: p1 = here x=-944 y=-218 z=7773 yaw=117 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=2000
+2026-12-23 19:30:59.068 [70212] status: p0 = other PC x=-988 y=-219 z=7753 yaw=90 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=43 shots=0 reloads=0 stance=standing t=3000
+2026-12-23 19:30:59.068 [70212] status: p1 = here x=-944 y=-218 z=7773 yaw=117 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=3000
+2026-12-23 19:31:00.072 [70212] status: p0 = other PC x=-981 y=-60 z=7776 yaw=88 health=100 alive=1 weapon=pecheneg_fastreload clip=100 ammo=1348 walked=218 shots=0 reloads=0 stance=standing t=4000
+2026-12-23 19:31:00.072 [70212] status: p1 = here x=-944 y=-218 z=7773 yaw=117 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=4000
+2026-12-23 19:31:01.065 [70212] status: p0 = other PC x=-988 y=-151 z=7713 yaw=86 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=5000
+2026-12-23 19:31:01.065 [70212] status: p1 = here x=-988 y=-151 z=7713 yaw=78 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=5000
+2026-12-23 19:31:02.066 [70212] status: p0 = other PC x=-990 y=-156 z=7718 yaw=117 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=6000
+2026-12-23 19:31:02.066 [70212] status: p1 = here x=-990 y=-156 z=7718 yaw=101 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=6000
+2026-12-23 19:31:03.066 [70212] status: p0 = other PC x=-990 y=-156 z=7717 yaw=110 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=7000
+2026-12-23 19:31:03.066 [70212] status: p1 = here x=-990 y=-156 z=7717 yaw=94 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=7000
+2026-12-23 19:31:04.067 [70212] status: p0 = other PC x=-991 y=-151 z=7710 yaw=124 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=8000
+2026-12-23 19:31:04.067 [70212] status: p1 = here x=-991 y=-151 z=7710 yaw=89 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=8000
+2026-12-23 19:31:05.061 [70212] status: p0 = other PC x=-996 y=-153 z=7719 yaw=143 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=9000
+2026-12-23 19:31:05.061 [70212] status: p1 = here x=-996 y=-153 z=7719 yaw=118 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=9000
+2026-12-23 19:31:06.069 [70212] status: p0 = other PC x=-1001 y=-153 z=7705 yaw=163 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=10000
+2026-12-23 19:31:06.069 [70212] status: p1 = here x=-1001 y=-153 z=7705 yaw=138 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=10000
+2026-12-23 19:31:07.680 [70212] checkpoint: saved at 10350 ms, 508 of 1024 KB, state ed09db34
+2026-12-23 19:31:08.279 [70212] status: p0 = other PC x=-999 y=-150 z=7704 yaw=144 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=11000
+2026-12-23 19:31:08.279 [70212] status: p1 = here x=-999 y=-150 z=7704 yaw=109 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=11000
+2026-12-23 19:31:09.276 [70212] status: p0 = other PC x=-947 y=-185 z=7685 yaw=142 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=12000
+2026-12-23 19:31:09.276 [70212] status: p1 = here x=-947 y=-185 z=7685 yaw=117 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=12000
+2026-12-23 19:31:09.828 [70212] checkpoint: both PCs hold the one from 10350 ms
+2026-12-23 19:31:10.283 [70212] status: p0 = other PC x=-942 y=-184 z=7644 yaw=103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=13000
+2026-12-23 19:31:10.283 [70212] status: p1 = here x=-942 y=-184 z=7644 yaw=80 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=13000
+2026-12-23 19:31:11.281 [70212] status: p0 = other PC x=-971 y=-139 z=7629 yaw=115 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=14000
+2026-12-23 19:31:11.281 [70212] status: p1 = here x=-971 y=-139 z=7629 yaw=106 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=14000
+2026-12-23 19:31:12.281 [70212] status: p0 = other PC x=-1018 y=-160 z=7610 yaw=155 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=15000
+2026-12-23 19:31:12.281 [70212] status: p1 = here x=-1018 y=-160 z=7610 yaw=141 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=15000
+2026-12-23 19:31:13.277 [70212] status: p0 = other PC x=-1097 y=-160 z=7574 yaw=160 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=16000
+2026-12-23 19:31:13.277 [70212] status: p1 = here x=-1097 y=-160 z=7574 yaw=138 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=16000
+2026-12-23 19:31:14.288 [70212] status: p0 = other PC x=-1159 y=-163 z=7538 yaw=129 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=17000
+2026-12-23 19:31:14.288 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-137 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=17000
+2026-12-23 19:31:15.281 [70212] status: p0 = other PC x=-1189 y=-163 z=7204 yaw=135 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=18000
+2026-12-23 19:31:15.281 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=18000
+2026-12-23 19:31:15.579 [70212] mission: the mission says so at 18300 ms, back at 21300 ms
+2026-12-23 19:31:15.579 [70212] script: player two: over: the mission failed
+2026-12-23 19:31:16.277 [70212] status: p0 = other PC x=-1214 y=-163 z=5634 yaw=31 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=19000
+2026-12-23 19:31:16.277 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=19000
+2026-12-23 19:31:17.280 [70212] status: p0 = other PC x=-1214 y=-163 z=3514 yaw=22 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=20000
+2026-12-23 19:31:17.280 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=20000
+2026-12-23 19:31:18.277 [70212] status: p0 = other PC x=-1214 y=-163 z=594 yaw=22 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=289 shots=0 reloads=0 stance=standing t=21000
+2026-12-23 19:31:18.277 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=21000
+2026-12-23 19:31:18.547 [70212] checkpoint: loading the one from 10350 ms, as the partner does
+2026-12-23 19:31:18.704 [70212] sync: level 16 waits for loading at level time 21250: 419 steps, 0 stalls (0 ms), no difference found
+2026-12-23 19:31:18.704 [70212] status: p0 = other PC x=-1000 y=-151 z=7704 yaw=158 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=10350
+2026-12-23 19:31:18.704 [70212] status: p1 = here x=-1000 y=-151 z=7704 yaw=133 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=10350
+2026-12-23 19:31:19.928 [70212] sync: level 17 starts at level time 10400 as joiner: check 7e12c58a, random b3da4d71, settings 10781d18, 1688 objects; host: health 100, weapon none (0), at -999.768 -150.556 7703.538; joiner: health 100, weapon none (0), at -999.768 -150.556 7703.538
+2026-12-23 19:31:20.488 [70212] status: p0 = other PC x=-999 y=-150 z=7704 yaw=146 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=11000
+2026-12-23 19:31:20.488 [70212] status: p1 = here x=-999 y=-150 z=7704 yaw=121 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=11000
+2026-12-23 19:31:21.490 [70212] status: p0 = other PC x=-947 y=-185 z=7685 yaw=142 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=12000
+2026-12-23 19:31:21.490 [70212] status: p1 = here x=-947 y=-185 z=7685 yaw=117 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=12000
+2026-12-23 19:31:22.498 [70212] status: p0 = other PC x=-942 y=-184 z=7644 yaw=103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=13000
+2026-12-23 19:31:22.498 [70212] status: p1 = here x=-942 y=-184 z=7644 yaw=80 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=13000
+2026-12-23 19:31:23.492 [70212] status: p0 = other PC x=-971 y=-139 z=7629 yaw=115 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=14000
+2026-12-23 19:31:23.492 [70212] status: p1 = here x=-971 y=-139 z=7629 yaw=111 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=14000
+2026-12-23 19:31:24.492 [70212] status: p0 = other PC x=-1018 y=-160 z=7610 yaw=155 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=15000
+2026-12-23 19:31:24.492 [70212] status: p1 = here x=-1018 y=-160 z=7610 yaw=136 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=15000
+2026-12-23 19:31:25.494 [70212] status: p0 = other PC x=-1097 y=-160 z=7574 yaw=160 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=16000
+2026-12-23 19:31:25.494 [70212] status: p1 = here x=-1097 y=-160 z=7574 yaw=137 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=16000
+2026-12-23 19:31:26.490 [70212] status: p0 = other PC x=-1159 y=-163 z=7538 yaw=129 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=17000
+2026-12-23 19:31:26.490 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-175 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=17000
+2026-12-23 19:31:27.485 [70212] status: p0 = other PC x=-1189 y=-163 z=7204 yaw=136 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=18000
+2026-12-23 19:31:27.485 [70212] status: p1 = here x=-1061 y=-75 z=7595 yaw=-103 health=100 alive=1 weapon=none clip=-1 ammo=1348 walked=0 shots=0 reloads=0 stance=standing t=18000

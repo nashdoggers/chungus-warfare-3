@@ -1,0 +1,21 @@
+{
+  "script": "maps/intro_maars",
+  "is": "the robot of Persona Non Grata. In every change: its picture is drawn on all screens, also for player two, who walks beside it with his own gun (OBSERVED by two people)",
+  "file": "intro.ff",
+  "original": "3fdebe6747975195b0b98449fc206c016dabb7e394743ce3ea1adaf9b70f527c",
+  "changes": [
+    { "function": "create_hud_vignette_overlay",  "times": 4, "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "cornerlinethread", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_vertical_meter_left", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_vertical_meter_right", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_static_overlay", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_logo", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_arrow", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_arrow_value", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_incoming_missile", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_data_value",  "times": 2, "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_m203_ammo",  "times": 2, "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_section", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] },
+    { "function": "create_hud_crosshair", "take": ["CallBuiltin0 newhudelem"], "put": ["EvalLevelFieldVariable player", "CallBuiltin1 newclienthudelem"] }
+  ]
+}

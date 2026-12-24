@@ -1,0 +1,19 @@
+2026-12-23 20:33:10.440 [ 4084] script: player two: next to player one, 48 units away
+2026-12-23 20:33:53.628 [ 4084] checkpoint: saved at 39400 ms, 393 of 1024 KB, state b2f8100c
+2026-12-23 20:33:55.658 [ 4084] script: player two: next to player one, 48 units away
+2026-12-23 20:33:55.757 [ 4084] checkpoint: both PCs hold the one from 39400 ms
+2026-12-23 20:35:46.251 [ 4084] script: player two: over: player1 died
+2026-12-23 20:35:46.251 [ 4084] mission: the mission says so at 151900 ms, back at 154900 ms
+2026-12-23 20:35:49.235 [ 4084] checkpoint: loading the one from 39400 ms, as the partner does
+2026-12-23 20:35:49.371 [ 4084] sync: level 16 waits for loading at level time 154850: 3091 steps, 2 stalls (5187 ms), no difference found
+2026-12-23 20:35:50.606 [ 4084] sync: level 17 starts at level time 39450 as joiner: check 0626cae3, random 14af63dd, settings 4601ca33, 1707 objects; host: health 100, weapon none (0), at 6586.854 -272.782 44.389; joiner: health 100, weapon none (0), at 6586.854 -272.782 44.389
+2026-12-23 20:35:52.620 [ 4084] script: player two: next to player one, 48 units away
+2026-12-23 20:36:38.083 [ 4084] script: player two: next to player one, 48 units away
+2026-12-23 20:38:01.458 [ 4084] status: sync = first-diff at frame 3407 (check number)
+2026-12-23 20:38:01.458 [ 4084] sync: FIRST DIFFERENCE in check number at level time 170350 (frame 3407), so it happened in the step before: host 7602916c, ours 75fe5a17
+2026-12-23 20:38:01.483 [ 4084] sync: FIRST DIFFERENCE in check number, seen at level time 170350 (frame 3407), so it happened in the step before
+2026-12-23 20:38:05.625 [ 4084] checkpoint: loading the one from 39400 ms, as the partner does
+2026-12-23 20:38:05.761 [ 4084] sync: level 17 waits for loading at level time 174500: 2702 steps, 0 stalls (0 ms), the copies DIFFER
+2026-12-23 20:38:07.002 [ 4084] status: sync = ok
+2026-12-23 20:38:07.002 [ 4084] sync: level 18 starts at level time 39450 as joiner: check ed26cae3, random 45af63dd, settings 4601ca33, 1707 objects; host: health 100, weapon none (0), at 6586.854 -272.782 44.389; joiner: health 100, weapon none (0), at 6586.854 -272.782 44.389
+2026-12-23 20:38:09.012 [ 4084] script: player two: next to player one, 48 units away

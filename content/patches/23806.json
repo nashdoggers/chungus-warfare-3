@@ -1,0 +1,10 @@
+{
+  "script": "23806",
+  "is": "vehicle_scripts/_ac130, the gunship of Iron Lady. It gives the crew's voices to player one's ears only; now it also tells our script which voice it is, and maps/_cw3_paris_ac130 plays it for player two (OBSERVED by two people: player two heard nobody)",
+  "file": "patch_paris_ac130.ff",
+  "original": "2d689a519accd2b6eaea46799b4965e814ae8196778c8a7246ea2327f22be76c",
+  "changes": [
+    { "function": "playaliasoverradio", "take": ["EvalLocalVariableCached0", "EvalLevelFieldVariable ac130player", "CallBuiltinMethod3 playlocalsound", "DecTop"],
+      "put": ["EvalLocalVariableCached0", "EvalLevelFieldVariable ac130player", "CallBuiltinMethod3 playlocalsound", "DecTop", "VoidCodepos", "EvalLocalVariableCached0", "GetString \"cw3_radio\"", "GetLevel", "Notify"] }
+  ]
+}

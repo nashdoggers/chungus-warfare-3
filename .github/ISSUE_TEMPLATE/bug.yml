@@ -1,0 +1,145 @@
+name: Bug report
+description: Something did not work while you installed or played the mod.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Please look into KNOWN-ISSUES.md first: your problem may be on the list.
+
+        This page is public. Do not write names, addresses or passwords into it.
+        **Found a security problem? Do not use this form.** The README says how to tell us in private.
+
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before you send this
+      options:
+        - label: I have read KNOWN-ISSUES.md.
+          required: true
+        - label: Both of us have the same version of the mod and our own copy of the game from Steam.
+          required: true
+        - label: I have looked through the log and my pictures for names and network addresses.
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of the mod
+      description: It is in the title of our program's window.
+      placeholder: "for example 0.6.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Install, Update or Remove
+        - Starting the game
+        - Finding or joining the other player
+        - The film before the mission
+        - Loading the mission
+        - In the mission
+        - At the end of the mission, or on the way to the next one
+        - After the game was closed
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mission
+    attributes:
+      label: Mission
+      options:
+        - No mission had started yet
+        - Prologue
+        - Black Tuesday
+        - Hunter Killer
+        - Persona Non Grata
+        - Turbulence
+        - Back on the Grid
+        - Mind the Gap
+        - Davis Family Vacation
+        - Goalpost
+        - Return to Sender
+        - Bag and Drag
+        - Bag and Drag part 2
+        - Iron Lady
+        - Eye of the Storm
+        - Blood Brothers
+        - Stronghold
+        - Scorched Earth
+        - Down the Rabbit Hole
+        - Dust to Dust
+    validations:
+      required: true
+
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Where in the mission were you, what did each of you do just before, and what did each of you see? If a message was on the screen, please copy it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who had the problem?
+      options:
+        - The one who pressed Host
+        - The one who pressed Join
+        - Both of us
+        - I do not know
+    validations:
+      required: true
+
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+        - I have not tried again
+
+  - type: dropdown
+    id: network
+    attributes:
+      label: How are the two PCs connected?
+      options:
+        - Same home network, by cable
+        - Same home network, by Wi-Fi
+        - A VPN program
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: pcs
+    attributes:
+      label: The two PCs
+      description: For each PC, if you know it. Leave out what you do not know.
+      value: |
+        Host: Windows version, processor, graphics card, language of the game
+        Joiner: Windows version, processor, graphics card, language of the game
+        Other mods in the game's folder:
+
+  - type: textarea
+    id: log
+    attributes:
+      label: The log file
+      description: |
+        Drag `cw3coop.log` into this field, from both PCs if you can. Say which one is from the host.
+        Where it is: in Steam, right-click the game, Manage, Browse local files, then open the folder `cw3coop`.
+        **Look through it with Notepad first.** Since version 0.5.0 it shows only the first number of a network address. In an older log, replace the addresses with x.
+        Please send no other file: not launcher.ini, not cw3-last.ini, no saved games and no files of the game.
+
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+      description: If you have some. Names and chats can be visible in them, so please look before you add them.

@@ -1,0 +1,50 @@
+{
+  "script": "270",
+  "is": "maps/_autosave, which decides when a checkpoint is made",
+  "file": "common.ff",
+  "original": "12a26e3f349ac6f3fb8cbd8a5b573017718deb35257a73803a83ac5f8a3607ba",
+  "changes": [
+    {
+      "function": "autosavecheck",
+      "why": "it does not know player two's own turn, the checkpoint would keep him tied to a rope. maps/_cw3 looks at that and at his health",
+      "take": ["ScriptLocalMethodCall autosavehealthcheck"],
+      "put": ["ScriptFarMethodCall \"maps/_cw3\"::\"may_be_saved\""]
+    },
+    {
+      "function": "autosavecheck",
+      "why": "where a mission decides by itself nobody looks at player two",
+      "take": ["EvalLevelFieldVariable autosave_check_override", "ScriptFunctionCallPointer"],
+      "put": ["ScriptFarFunctionCall \"maps/_cw3\"::\"the_mission_decides\""]
+    },
+    {
+      "function": "try_to_autosave_now",
+      "why": "the same for a checkpoint made at once; one that is refused is asked for again",
+      "take": ["ScriptLocalMethodCall autosavehealthcheck"],
+      "put": ["ScriptFarMethodCall \"maps/_cw3\"::\"may_be_saved_now\""]
+    },
+    {
+      "function": "_autosave_game_now_nochecks",
+      "why": "it saves whatever happens, also while player two lies on the ground",
+      "take": ["GetByte 1"],
+      "put": ["PreScriptCall", "GetByte 1"]
+    },
+    {
+      "function": "_autosave_game_now_nochecks",
+      "why": "the second half of it",
+      "take": ["CallBuiltin4 savegame"],
+      "put": ["ScriptFarFunctionCall \"maps/_cw3\"::\"save_at_once\""]
+    },
+    {
+      "function": "_autosave_game_now_notrestart",
+      "why": "as before",
+      "take": ["GetByte 1"],
+      "put": ["PreScriptCall", "GetByte 1"]
+    },
+    {
+      "function": "_autosave_game_now_notrestart",
+      "why": "the second half of it",
+      "take": ["CallBuiltin4 savegame"],
+      "put": ["ScriptFarFunctionCall \"maps/_cw3\"::\"save_at_once\""]
+    }
+  ]
+}

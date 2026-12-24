@@ -1,0 +1,65 @@
+2026-12-23 15:36:14.438 [61880] status: sync = waiting for a level
+2026-12-23 15:36:58.526 [61880] checkpoint: saved (start of the level, not used) at 300 ms, 320 of 1024 KB, state cc864432
+2026-12-23 15:37:18.787 [61880] status: sync = waiting for the joiner's numbers
+2026-12-23 15:37:19.014 [61880] sync: level 16 starts at level time 350 as host: check c7867746, random 2d73fc64, settings 89a72096, 1589 objects; host: health 100, weapon none (0), at -4192.000 -3600.000 -111.000; joiner: health 100, weapon none (0), at -4266.300 -3617.000 -14.456
+2026-12-23 15:37:19.512 [61880] status: p0 = here x=-4190 y=-3600 z=-120 yaw=113 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=600
+2026-12-23 15:37:19.512 [61880] status: p1 = other PC x=-4266 y=-3617 z=-14 yaw=82 health=100 alive=1 weapon=none clip=-1 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=600
+2026-12-23 15:37:19.513 [61880] script: player two: next to player one, 48 units away
+2026-12-23 15:37:19.903 [61880] status: sync = ok
+2026-12-23 15:37:19.985 [61880] status: p0 = here x=-4190 y=-3600 z=-120 yaw=158 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=1000
+2026-12-23 15:37:19.985 [61880] status: p1 = other PC x=-4146 y=-3581 z=-120 yaw=-13 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=1000
+2026-12-23 15:37:20.965 [61880] status: p0 = here x=-4190 y=-3600 z=-120 yaw=-22 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=2000
+2026-12-23 15:37:20.965 [61880] status: p1 = other PC x=-4146 y=-3581 z=-120 yaw=167 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=2000
+2026-12-23 15:37:21.972 [61880] status: p0 = here x=-4190 y=-3600 z=-120 yaw=79 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=0 shots=0 reloads=0 stance=standing t=3000
+2026-12-23 15:37:21.972 [61880] status: p1 = other PC x=-4138 y=-3601 z=-120 yaw=-67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=21 shots=0 reloads=0 stance=standing t=3000
+2026-12-23 15:37:22.970 [61880] status: p0 = here x=-4232 y=-3465 z=-120 yaw=113 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=143 shots=0 reloads=0 stance=standing t=4000
+2026-12-23 15:37:22.970 [61880] status: p1 = other PC x=-4120 y=-3745 z=-120 yaw=-67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=172 shots=0 reloads=0 stance=standing t=4000
+2026-12-23 15:37:23.966 [61880] status: p0 = here x=-4307 y=-3440 z=-120 yaw=-157 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=255 shots=0 reloads=0 stance=standing t=5000
+2026-12-23 15:37:23.966 [61880] status: p1 = other PC x=-4205 y=-3796 z=-120 yaw=-157 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=284 shots=0 reloads=0 stance=standing t=5000
+2026-12-23 15:37:24.966 [61880] status: p0 = here x=-4436 y=-3482 z=-112 yaw=-101 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=392 shots=0 reloads=0 stance=standing t=6000
+2026-12-23 15:37:24.966 [61880] status: p1 = other PC x=-4313 y=-3842 z=-120 yaw=124 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=401 shots=0 reloads=0 stance=standing t=6000
+2026-12-23 15:37:25.965 [61880] status: p0 = here x=-4380 y=-3544 z=-112 yaw=-67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=490 shots=0 reloads=0 stance=standing t=7000
+2026-12-23 15:37:25.965 [61880] status: p1 = other PC x=-4378 y=-3690 z=-112 yaw=113 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=566 shots=0 reloads=0 stance=standing t=7000
+2026-12-23 15:37:26.965 [61880] status: p0 = here x=-4308 y=-3549 z=-120 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=584 shots=0 reloads=0 stance=standing t=8000
+2026-12-23 15:37:26.965 [61880] status: p1 = other PC x=-4299 y=-3639 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=673 shots=0 reloads=0 stance=standing t=8000
+2026-12-23 15:37:27.968 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=596 shots=0 reloads=0 stance=standing t=9000
+2026-12-23 15:37:27.968 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=676 walked=676 shots=0 reloads=0 stance=standing t=9000
+2026-12-23 15:37:28.716 [61880] checkpoint: asked for at 9750 ms: 2
+2026-12-23 15:37:28.783 [61880] checkpoint: saved at 9750 ms, 392 of 1024 KB, state a48e9b94
+2026-12-23 15:37:28.870 [61880] checkpoint: both PCs hold the one from 9750 ms
+2026-12-23 15:37:28.968 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=670 walked=596 shots=6 reloads=0 stance=standing t=10000
+2026-12-23 15:37:28.968 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=23 ammo=669 walked=676 shots=7 reloads=0 stance=standing t=10000
+2026-12-23 15:37:29.966 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=22 ammo=668 walked=596 shots=8 reloads=0 stance=standing t=11000
+2026-12-23 15:37:29.966 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=23 ammo=669 walked=676 shots=7 reloads=0 stance=standing t=11000
+2026-12-23 15:37:30.974 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-85 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=12000
+2026-12-23 15:37:30.974 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=95 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=12000
+2026-12-23 15:37:31.976 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-85 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=13000
+2026-12-23 15:37:31.976 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=95 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=13000
+2026-12-23 15:37:32.978 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-85 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=14000
+2026-12-23 15:37:32.978 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=95 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=14000
+2026-12-23 15:37:33.983 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-85 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=15000
+2026-12-23 15:37:33.983 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=95 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=15000
+2026-12-23 15:37:34.982 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=158 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=16000
+2026-12-23 15:37:34.982 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=5 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=16000
+2026-12-23 15:37:35.964 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-22 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=17000
+2026-12-23 15:37:35.964 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=176 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=17000
+2026-12-23 15:37:36.956 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=79 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=596 shots=8 reloads=1 stance=standing t=18000
+2026-12-23 15:37:36.956 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=-56 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=676 shots=7 reloads=1 stance=standing t=18000
+2026-12-23 15:37:37.961 [61880] status: p0 = here x=-4363 y=-3405 z=-119 yaw=113 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=740 shots=8 reloads=1 stance=standing t=19000
+2026-12-23 15:37:37.961 [61880] status: p1 = other PC x=-4240 y=-3779 z=-120 yaw=-67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=825 shots=7 reloads=1 stance=standing t=19000
+2026-12-23 15:37:38.407 [61880] mission: cw3_fail at 19450 ms, back at 22450 ms
+2026-12-23 15:37:38.958 [61880] status: p0 = here x=-4432 y=-3378 z=-86 yaw=-157 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=844 shots=8 reloads=1 stance=standing t=20000
+2026-12-23 15:37:38.958 [61880] status: p1 = other PC x=-4279 y=-3848 z=-120 yaw=-157 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=937 shots=7 reloads=1 stance=standing t=20000
+2026-12-23 15:37:39.956 [61880] status: p0 = here x=-4564 y=-3423 z=-108 yaw=-101 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=984 shots=8 reloads=1 stance=standing t=21000
+2026-12-23 15:37:39.956 [61880] status: p1 = other PC x=-4381 y=-3891 z=-112 yaw=147 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=1047 shots=7 reloads=1 stance=standing t=21000
+2026-12-23 15:37:40.961 [61880] status: p0 = here x=-4507 y=-3557 z=-112 yaw=-67 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=668 walked=1129 shots=8 reloads=1 stance=standing t=22000
+2026-12-23 15:37:40.961 [61880] status: p1 = other PC x=-4446 y=-3738 z=-112 yaw=113 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=30 ammo=669 walked=1214 shots=7 reloads=1 stance=standing t=22000
+2026-12-23 15:37:41.411 [61880] mission: loading the last checkpoint at 22450 ms
+2026-12-23 15:37:41.414 [61880] checkpoint: loading the one from 9750 ms, both players
+2026-12-23 15:37:41.530 [61880] sync: level 16 waits for loading at level time 22450: 443 steps, 1 stalls (265 ms), no difference found
+2026-12-23 15:37:41.530 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=25 ammo=671 walked=0 shots=0 reloads=0 stance=standing t=9750
+2026-12-23 15:37:41.530 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=670 walked=0 shots=0 reloads=0 stance=standing t=9750
+2026-12-23 15:37:42.947 [61880] status: sync = waiting for the joiner's numbers
+2026-12-23 15:37:42.947 [61880] sync: level 17 starts at level time 9800 as host: check 0edbaf10, random 6acfeae5, settings 89a72096, 1603 objects; host: health 100, weapon m4_hybrid_grunt_optim (24), at -4306.934 -3537.896 -119.894; joiner: health 100, weapon m4_hybrid_grunt_optim (24), at -4298.096 -3640.992 -110.380
+2026-12-23 15:37:43.100 [61880] status: p0 = here x=-4307 y=-3538 z=-120 yaw=-13 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=25 ammo=671 walked=0 shots=0 reloads=0 stance=standing t=10000
+2026-12-23 15:37:43.100 [61880] status: p1 = other PC x=-4298 y=-3641 z=-110 yaw=23 health=100 alive=1 weapon=m4_hybrid_grunt_optim clip=24 ammo=670 walked=0 shots=0 reloads=0 stance=standing t=10000

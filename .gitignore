@@ -1,0 +1,12 @@
+# Game files and test copies: never commit
+*.exe
+*.dll
+*.ff
+*.iwd
+*.bik
+*.pak
+game/
+local/
+build/
+*.log
+*.dmp

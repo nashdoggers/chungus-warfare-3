@@ -1,0 +1,14 @@
+{
+  "script": "228",
+  "is": "maps/_laststand, the revive of Spec Ops. The updates patch_specialops.ff and patch_survival.ff carry the same code",
+  "file": "common.ff",
+  "original": "2308adc4e701c46ab6ad84f1ae4095c01c512bc167a2ea1b496fb6fb4cd22491",
+  "changes": [
+    {
+      "function": "main",
+      "why": "it asks for the pistol of Spec Ops, which campaign missions do not have: a script error at every start",
+      "take": ["GetString \"fnfiveseven\"", "CallBuiltin1 precacheitem"],
+      "put": ["PreScriptCall", "GetString \"fnfiveseven\"", "ScriptFarFunctionCall \"maps/_cw3\"::\"downed_pistol\""]
+    }
+  ]
+}

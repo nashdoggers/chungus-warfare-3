@@ -1,0 +1,14 @@
+{
+  "script": "224",
+  "is": "maps/_coop, called by the game in every co-op mission",
+  "file": "common.ff",
+  "original": "44b80f6d4bb8ad67df5ca977cd54fde02642122b8fc0c5cbe835b823a1f7806e",
+  "inserts": [
+    {
+      "function": "_id_0672",
+      "at": "start",
+      "source": "maps\\_cw3::main();   (_id_0672 is the game's number for the name main)",
+      "asm": ["ScriptFarFunctionCall2 \"maps/_cw3\"::_id_0672", "DecTop"]
+    }
+  ]
+}
