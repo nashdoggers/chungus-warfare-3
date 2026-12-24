@@ -174,5 +174,5 @@ there. The log goes too: if you want to send it, do that first. Then delete the 
 By hand: delete the folder `cw3coop` in the game's folder, and the file `winmm.dll` next to
 iw5sp.exe if there is one. If you use another mod with a file of that name, leave that file alone.
 
-Made by Chungus Warfare. Main developer: nashdoggers. Playtesting: nashdoggers and Scur.
+Main developer: nashdoggers. Playtesting: nashdoggers and Scur.
 Code from other projects: see LICENCES.txt.

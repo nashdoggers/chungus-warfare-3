@@ -149,3 +149,5 @@ The list with the bytes is in `src/game.h`. Each is compared with the running ga
 - `/GS` failures and `abort()` end a program without passing any handler, so they leave no `CRASH:` lines. The log then has no "the game ends" line either; the same is true when the game is ended from outside.
 - After `Com_Error` the game drops console text it has not run yet. Text still waiting in our core is kept.
 - `winmm.def`, `winmm_stubs.asm` and `winmm_names.h` come from `node src/gen_winmm.js`. Needed again only if a new Windows adds winmm functions.
+
+Some comments in the code name notes in docs/re and tools in tools/re. Those are our research on the game's program and not part of the public repository. `node tools/release.js --game <folder of the game>` makes the package; it also needs some text files of OpenAssetTools, see [FASTFILE-X64.md](FASTFILE-X64.md).

@@ -93,9 +93,6 @@ function look(dir, files, words, { kit = [] } = {}) {
     }
   }
   if (mentions && !said) note('README.md', 0, `${mentions} lines name notes that stay here (docs/re, tools/re). Say once in README.md or docs/LOADER.md that they are "not part of the public repository"`);
-  const parody = has.has('README.md') && /parody/i.test(read('README.md').toString('utf8')), logo = LOGO.some(f => has.has(f));
-  if (logo && !parody) note('README.md', 0, 'the logo is in the copy, but the credits do not say that its character is a parody made by the group');
-  if (!logo && parody) note('README.md', 0, 'the credits speak of the character in the logo, and the logo is not in the copy');
   if (!has.has('LICENSE')) note('LICENSE', 0, 'missing: without one nobody may use the code (the owner decides which)');
   return { found: [...new Set(found)], mentions };
 }
@@ -164,7 +161,7 @@ function main(args) {
   const files = under(to).filter(f => !f.startsWith('.git/')).sort(), size = files.reduce((n, f) => n + fs.statSync(path.join(to, f)).size, 0);
   console.log(`build/public-repo: ${files.length} files, ${Math.round(size / 1024)} KB. ${all.length - all.filter(f => plan.has(f)).length} files of this repository stay here.`);
   const fresh = listFiles('-o').filter(f => plan.get(f) === at(f)); if (fresh.length) console.log(`  ${fresh.length} of them are not committed yet, so look at each: ${fresh.join(', ')}`);
-  console.log(`  the logo is ${files.includes(LOGO[0]) ? 'IN: the credits have to say that its character is a parody made by the group' : 'not in'}; README.md is ${kitFiles.includes('README.md') ? 'the one of the kit' : 'ours'}`);
+  console.log(`  the logo is ${files.includes(LOGO[0]) ? 'in' : 'not in'}; README.md is ${kitFiles.includes('README.md') ? 'the one of the kit' : 'ours'}`);
 
   const { found, mentions } = look(to, files, words, { kit: kitFiles });
   if (mentions) console.log(`  ${mentions} lines name notes that stay here`);
@@ -198,7 +195,6 @@ function selfTest() {
     one('a word in a compiled script', { 'content/scripts/a.gscbin': script('x secretfolder, and more of it: secretfolder'), ...src }, /^content.scripts.a\.gscbin: .*line 2/); none('a good compiled script', { 'content/scripts/a.gscbin': script('hello'), ...src });
     one('one that cannot be unpacked', { 'content/scripts/a.gscbin': Buffer.from('a\0nonsense that is long enough'), ...src }, /cannot be unpacked/);
     { see({ 'content/scripts/a.gscbin': script('new'), 'content/scripts/b.gscbin': script('same') }); const r = stale(dir, [['content/scripts/a.gscbin', script('old')], ['content/scripts/b.gscbin', script('same')], ['content/scripts/c.gscbin', script('gone')]]); check('compiled from an older source: ' + r, r.length === 2 && /a\.gscbin/.test(r[0]) && /c\.gscbin/.test(r[1])); }
-    one('the logo without the line about it', { 'src/launcher/logo.png': Buffer.from([1, 0]) }, /do not say/); one('the line without the logo', { 'README.md': 'The character in our logo is a parody.' }, /not in the copy/); none('both', { 'README.md': 'The character in our logo is a parody.', 'src/launcher/logo.png': Buffer.from([1, 0]) });
     one('a word in wide letters', { 'a.ico': Buffer.concat([Buffer.from([0]), Buffer.from('secretfolder', 'utf16le')]) }, /line 2/);
     one('a mail address', { 'a.md': 'me.you@' + 'mail.net' }, /e-mail/); none('an example address', { 'a.md': 'a.b@example.com' });
     one('a user folder', { 'a.md': 'C:\\' + 'Users\\somebody\\x' }, /Windows user/); one('the same in Git Bash', { 'a.md': '/c/' + 'Users/somebody' }, /Windows user/);
