@@ -6,6 +6,13 @@ Play the campaign of Call of Duty: Modern Warfare 3 (2011) with a friend.
 
 > **Early test version.** Five missions have been finished by two people. Nobody has played the whole campaign with it yet, so expect bugs.
 
+![Player two covers player one, who carries Soap through the streets](docs/pictures/blood-brothers.jpg)
+*Blood Brothers: player one carries Soap, player two keeps the enemies off them.*
+
+| Turbulence | Hunter Killer |
+|---|---|
+| ![Both players on the snow after the plane crash](docs/pictures/turbulence.jpg) | ![Player two on a diving sled under the submarine](docs/pictures/hunter-killer.jpg) |
+
 ## What player two gets to do
 
 Player two isn't just a second gun. Many missions give them their own part:

@@ -24,7 +24,7 @@ const FROM_KIT = ['README.md', 'LICENSE', 'KNOWN-ISSUES.md', '.github/'];
 
 // ---- what must not be in it ---------------------------------------------------------------------
 
-const KINDS = /(^|\/)(\.gitignore|LICENSE)$|\.(md|txt|js|json|jsonl|csv|yml|c|h|asm|def|rc|manifest|cmd|gsc|gscbin|png|ico)$/i;
+const KINDS = /(^|\/)(\.gitignore|LICENSE)$|\.(md|txt|js|json|jsonl|csv|yml|c|h|asm|def|rc|manifest|cmd|gsc|gscbin|png|jpg|ico)$/i;
 const GAME = [[/^MZ/, 'a program or DLL'], [/^IWff/, 'a level file of the game'], [/^PK\x03\x04/, 'an archive (zip, iwd)'], [/^BIK|^KB2/, 'a film'], [/^IWi/, 'a picture of the game'], [/^(OggS|RIFF|ID3)/, 'a sound'], [/^PAK/, 'an archive']];
 const home = a => a[0] === 10 || a[0] === 127 || a[0] === 0 || a[0] >= 224 || (a[0] === 192 && a[1] === 168) || (a[0] === 172 && a[1] > 15 && a[1] < 32) || (a[0] === 169 && a[1] === 254);
 const example = a => ['192.0.2', '198.51.100', '203.0.113'].includes(a.slice(0, 3).join('.')) || /^1\.2\.3\.4$|\.1\.2\.3$/.test(a.join('.')); // for documents and tests
