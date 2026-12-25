@@ -6,6 +6,11 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "start_infiltration", "end_river_big_moment" );
+    maps\_cw3::can_begin_at( "start_advance", "warlord_advance" );
+    maps\_cw3::can_begin_at( "start_player_mortar", "warlord_player_mortar" );
+    maps\_cw3::can_begin_at( "start_confrontation", "warlord_player_breach" );
+
     // Yuri has no body in the mission's files. Soap's is a whole one with its head.
     level.player maps\_cw3::body( "fullbody_soap_africa_assault_a" );
     level.player2 maps\_cw3::body( "fullbody_soap_africa_assault_a" );

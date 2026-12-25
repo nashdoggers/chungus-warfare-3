@@ -3,6 +3,8 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "chase", "flag_ai_boiler_room_exit" );
+
     // the game's own pairs of body and head for this mission, without the gas mask
     level.player maps\_cw3::body( "body_delta_elite_assault_bb", "head_hero_grinch_delta" );
     level.player2 maps\_cw3::body( "body_hero_sandman_delta", "head_hero_sandman_noglasses" );

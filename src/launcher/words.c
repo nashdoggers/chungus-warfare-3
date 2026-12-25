@@ -75,16 +75,21 @@ static const wchar_t *playing(const char *map)
 
 static const wchar_t *headline(const Status *s, int hosting)
 {
-    const int joined = !strcmp(s->lan, "joined");
+    const int joined = !strcmp(s->lan, "joined"), waits = !strcmp(s->lan, "listening") || !strcmp(s->lan, "connecting");
+    const int won = begins(s->launch, "lobby") && strstr(s->launch, " won"); // src/launch.c. A guest who has started his game anew since then does not know it
     if (begins(s->launch, "failed")) return L"The mission could not be started.";
     if (begins(s->launch, "loading")) return loading(s->film);
     if (joined && begins(s->launch, "inlevel")) return playing(s->launch + 7 + strspn(s->launch + 7, " "));
-    if (joined) return L"You are connected. The mission starts by itself.";
+    if (joined && won) return hosting ? L"You have won this mission. Pick the next one in the list and press Switch." : L"You have won this mission. Your friend picks the next one.";
+    if (joined) return hosting ? L"You are connected. The mission starts by itself." : L"You are connected. The mission starts by itself, or when your friend has picked one.";
     if (!strcmp(s->lan, "lost")) return L"The connection to your friend is gone.";
-    if (hosting && (!strcmp(s->lan, "listening") || !strcmp(s->lan, "connecting"))) return
+    if (hosting && waits && won) return
+        L"You have won this mission. Your friend has left: he starts this program and presses Join.\n"
+        L"Pick the next mission in the list and press Switch. It starts when he is in.";
+    if (hosting && waits) return
         L"Your game is open. Your friend starts this program and presses Join. In the same home he can leave the address empty, else he types in yours.\n"
         L"The mission starts by itself when he is in. Until then you can still pick another one in the list.";
-    if (!strcmp(s->lan, "connecting")) return L"Looking for your friend's game. He has to press Host first.";
+    if (!strcmp(s->lan, "connecting")) return L"Looking for your friend's game. He has to start his first.";
     return L"The game is starting.";
 }
 
@@ -106,7 +111,7 @@ int words_going(const wchar_t *folder, const Going *g, Say *say)
         return 1;
     }
     if (!*s.role && g->ran > 60000) {
-        more(say, L"The mod says nothing. The game runs, but the mod may be off in it. Close the game and press %s again.", g->hosting ? L"Host" : L"Join");
+        more(say, L"The mod says nothing. The game runs, but the mod may be off in it. Close the game and start it again from here.");
         return 1;
     }
     const int different = begins(s.sync, "first-diff") && !strstr(s.sync, "nothing else differs"); // (then only something harmless does)

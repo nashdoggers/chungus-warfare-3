@@ -352,7 +352,7 @@ static const char *const unmarked[] = {
     "useTagFlashSilenced",
 };
 // Marked, but the launch or the session itself writes them.
-static const char *const left_alone[] = {"coop", "gameMode", "gamedate", "requirestats", "so_survival", "specialops", "survival_chaos", "useonlinestats"};
+static const char *const left_alone[] = {"coop", "gameMode", "gamedate", "prologue_select", "requirestats", "so_survival", "specialops", "survival_chaos", "useonlinestats"};
 
 static uint32_t name_number(const char *s)
 {

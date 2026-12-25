@@ -9,6 +9,9 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "yard_one", "start_yard_one" );
+    maps\_cw3::can_begin_at( "cavern_breach", "cavern_drop_down" );
+
     level.cw3_both_fly = 1; // 0: only player one steers the drone, as in the campaign
     level.player maps\_cw3::body( "body_delta_elite_snow_assault_ab", "head_delta_elite_b" );
     level.player2 maps\_cw3::body( "body_delta_elite_snow_assault_aa", "head_delta_elite_d" );
@@ -46,6 +49,31 @@ run()
     level thread no_way_back();
     level thread floor_breach();
     level thread close_enough();
+    level thread mark_on_price();
+}
+
+// Begun in the yard nobody has come down with the lift, and at its end the mission gives its objective and the mark on Price. The word
+// for that would start the lift's own work as well, so here only the objective, as objectives() in maps/rescue_2_code does it.
+// The mission's cavern_setup looks whether it is there already.
+mark_on_price()
+{
+    while ( !isdefined( level.start_point ) )
+        wait 0.05;
+
+    if ( level.start_point != "yard_one" )
+        return;
+
+    while ( !isdefined( level.price ) )
+        wait 0.05;
+
+    wait 1;
+
+    if ( isdefined( level.obj_array ) && isdefined( level.obj_array["open"] ) )
+        return;
+
+    objective_add( maps\_utility::obj( "open" ), "active", &"RESCUE_2_OBJ_110" );
+    objective_current( maps\_utility::obj( "open" ) );
+    objective_onentity( maps\_utility::obj( "open" ), level.price, ( 0, 0, 35 ) );
 }
 
 say( text )

@@ -43,7 +43,7 @@ Why not lie on the floor and watch the fight from there: from outside Price is o
 
 | Mission | Scene for one (seconds) | Now | Better |
 |---|---|---|---|
-| Prologue | the whole opening on the stretcher (65) | both watch through one camera (seen in the game) | fine |
+| Prologue | the whole opening on the stretcher (65) | player one is Soap, player two sees it as Price beside him and can look round (seen in the game) | fine |
 | Black Tuesday | waking up in the Humvee (46) | sits in the driver's seat and looks round, both can skip it (0.5.9, seen in the game) | fine |
 | | the helicopter's gun at the end | sits with him, own gun | fine |
 | Hunter Killer | **diving sled (34 and the ride, minutes)** | the tunnel: watch; the ride: own sled behind him | fine |

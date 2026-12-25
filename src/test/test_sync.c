@@ -18,7 +18,7 @@ typedef struct { // a game setting, 60h bytes
     union { int32_t i[4]; float f[4]; } value, latched, standard;
     union { int32_t i[8]; float f[8]; } limits;
 } Setting_;
-enum { FRICTION, KNOCKBACK, GRAVITY, SKILL, SKILL_1, SKILL_2, WIDE, SPECIALOPS, RANGE, HIDDEN, CORPSES, VIEW, DISPLAY, SETTINGS };
+enum { FRICTION, KNOCKBACK, GRAVITY, SKILL, SKILL_1, SKILL_2, WIDE, SPECIALOPS, RANGE, HIDDEN, CORPSES, VIEW, DISPLAY, PROLOGUE, SETTINGS };
 
 typedef struct {
     Entry ring[20];
@@ -297,7 +297,7 @@ static void default_settings(World *w)
         [WIDE] = {"wideScreen", 0x2000, 0, .standard.i = {1}}, [SPECIALOPS] = {"specialops", 0x80, 0, .standard.i = {0}},
         [RANGE] = {"missileRemoteSpeedTargetRange", 0x84, 2, .standard.f = {3000, 6000}}, [HIDDEN] = {"r_gamma", 1, 1, .standard.f = {0.8f}},
         [CORPSES] = {"ai_corpseCount", 0x81, 5, .standard.i = {16}}, [VIEW] = {"cg_fov", 0x40, 1, .standard.f = {65}},
-        [DISPLAY] = {"r_displayMode", 1, 6, .standard.i = {2}}};
+        [DISPLAY] = {"r_displayMode", 1, 6, .standard.i = {2}}, [PROLOGUE] = {"prologue_select", 0x180, 0, .standard.i = {0}}};
     static const char *const displays[] = {"fullscreen", "windowed (no border)", "windowed"}, *const *list = displays;
     for (int i = 0; i < SETTINGS; i++) {
         w->pool[i] = standard[i], w->pool[i].value = standard[i].standard;
@@ -768,6 +768,7 @@ int main(int argc, char **argv)
     VALUE(0, RANGE).f[1] = 7000.1f; VALUE(0, SPECIALOPS).i[0] = 1;
     VALUE(1, CORPSES).i[0] = 4; VALUE(0, CORPSES).i[0] = 20;
     VALUE(1, KNOCKBACK).f[0] = 7; VALUE(1, SKILL_2).i[0] = 0; VALUE(1, HIDDEN).f[0] = 2;
+    VALUE(0, PROLOGUE).i[0] = VALUE(1, PROLOGUE).i[0] = 1; // the launch writes it on both PCs, from its own message
     for (int s = 0; s < 2; s++) world[s].running.value = 0; // back in the lobby
     loss = 70; wait_ms(20000); loss = 0;
     check(!strcmp(status(1, "settings"), "3 from the host") && !strcmp(status(0, "settings"), "3 sent to the partner"), "the host's three changed settings arrive");
@@ -777,6 +778,7 @@ int main(int argc, char **argv)
     check(VALUE(0, SKILL_2).i[0] == 2 && VALUE(1, SKILL_2).i[0] == 2 && VALUE(1, SKILL).i[0] == 2, "the host's difficulty for both players on both PCs");
     check(VALUE(1, CORPSES).i[0] == 20, "the host's number of bodies");
     check(VALUE(1, SPECIALOPS).i[0] == 0 && VALUE(1, HIDDEN).f[0] == 2, "the launch's settings and his own are left alone");
+    check(VALUE(0, PROLOGUE).i[0] == 1 && VALUE(1, PROLOGUE).i[0] == 1, "and the Prologue stays the Prologue");
     check(BOTH("ok"), "equal");
     static const struct { uint32_t with; float friction, range; int corpses; const char *what; } foul[] = { // a host whose program is broken or means harm
         {0x49F42400, 1, 3000, 16, "2000000: outside the limits of all three"}, {0xC9F42400, 1, 3000, 16, "-2000000"}, {0x7FC00000, 1, 3000, 16, "not a number"}, {0xFFFFFFFF, 1, 3000, 16, "-1, and not a number"},

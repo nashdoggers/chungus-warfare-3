@@ -5,6 +5,9 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "into_wet_wall", "wet_wall_start" );
+    maps\_cw3::can_begin_at( "courtyard_battle", "bridge_detonated" );
+
     // Price's body is the only friendly one in the files of this mission; Yuri has none
     level.player maps\_cw3::body( "body_price_europe_assault_a", "head_russian_naval_a" );
     level.player2 maps\_cw3::body( "body_price_europe_assault_a", "head_russian_naval_b" );

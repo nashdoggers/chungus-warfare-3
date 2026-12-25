@@ -4,6 +4,8 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "s2_rappel", "chopper_final_ride" );
+
     // the game's own pairs of body and head for this mission: the hired soldiers on our side
     level.player maps\_cw3::body( "body_pmc_africa_assault_a", "head_pmc_africa_a" );
     level.player2 maps\_cw3::body( "body_pmc_africa_assault_a", "head_pmc_africa_c" );

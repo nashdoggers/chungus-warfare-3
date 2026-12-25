@@ -53,3 +53,7 @@ void status_set(const char *key, const char *format, ...);
 const char *scripts_fingerprint(void); // scripts.c: the same text on both PCs = the same scripts and script settings
 void gates_stay_offline(void);         // gates.c: blocks the log-on although role = off; for tests
 void lan_stay_out(void);               // lan.c: the player at this PC left by himself, don't bring him back
+void parts_over(const char *map);      // parts.c: the two have won this mission
+void parts_begin(void);                // parts.c: a mission starts, nothing is reached in it yet
+const char *parts_again(const char *map); // parts.c: where to start it again when the partner is back: a start point, "" when no part is reached, NULL when it is won
+int launch_is_prologue(void);          // launch.c: the running mission is the Prologue. The game's own setting says so only until it is won

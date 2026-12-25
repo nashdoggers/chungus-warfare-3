@@ -48,7 +48,7 @@ ml64 /nologo /W3 /WX /c /Fobuild\obj\winmm_stubs.obj src\winmm_stubs.asm || exit
 %CC% /c %CORE% || exit /b
 
 echo [2/4] the parts of the mod, and winmm.dll
-set PARTLIST="gates GATES" "lan LAN" "launch LAUNCH" "briefing BRIEFING" "films FILMS" "scripts SCRIPTS" "sight SIGHT" "bodies BODIES" "sync SYNC" "input INPUT" "saves SAVES" "pilot PILOT"
+set PARTLIST="gates GATES" "lan LAN" "launch LAUNCH" "briefing BRIEFING" "films FILMS" "scripts SCRIPTS" "sight SIGHT" "bodies BODIES" "sync SYNC" "input INPUT" "saves SAVES" "parts PARTS" "pilot PILOT"
 set "WITHOUT="
 set "BROKEN="
 for %%p in (%PARTLIST%) do call :missing %%~p
@@ -81,6 +81,7 @@ ml64 /nologo /W3 /WX /c /Fobuild\obj\test_targets.obj src\test\test_targets.asm 
 %CC% src\test\test_pilot.c /Febuild\test\test_pilot.exe %LD% || exit /b
 %CC% src\test\test_sight.c /Febuild\test\test_sight.exe %LD% || exit /b
 %CC% src\test\test_launch.c /Febuild\test\test_launch.exe %LD% || exit /b
+%CC% src\test\test_parts.c /Febuild\test\test_parts.exe %LD% || exit /b
 %CC% src\test\test_setup.c /Febuild\test\test_setup.exe %LD% || exit /b
 %CC% src\test\test_change.c /Febuild\test\test_change.exe %LD% || exit /b
 rem These play both PCs: the file is compiled once for each, and once as the test itself.
@@ -98,6 +99,7 @@ build\test\test_setup.exe || exit /b
 build\test\test_input.exe || exit /b
 build\test\test_pilot.exe || exit /b
 build\test\test_sight.exe || exit /b
+build\test\test_parts.exe || exit /b
 build\test\test_log.exe || exit /b
 rd /s /q build\test\cw3coop
 build\test\test_scripts.exe || exit /b

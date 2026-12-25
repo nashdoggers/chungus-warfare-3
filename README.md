@@ -29,6 +29,7 @@ Player two isn't just a second gun. Many missions give them their own part:
 | | Mission | What player two does | Status |
 |---|---|---|---|
 | <img src="docs/pictures/icon-eyes.png" width="48" height="48" alt=""> | **Dust to Dust** | Plays as **Yuri** for the whole mission, next to Price, right up to the showdown with Makarov | 🟢&nbsp;Fully&nbsp;working |
+| <img src="docs/pictures/icon-eyes.png" width="48" height="48" alt=""> | **Prologue** | Sees it all as **Captain Price**, at the side of the wounded Soap | ⚪&nbsp;Not&nbsp;tested |
 | <img src="docs/pictures/icon-gunner.png" width="48" height="48" alt=""> | **Iron Lady** | Second gunner in the **AC-130**, with their own guns, zoom and targeting screen | 🟡&nbsp;Partially&nbsp;tested |
 | <img src="docs/pictures/icon-keys.png" width="48" height="48" alt=""> | **Hunter Killer** | Rides their own diving sled, and you turn the two missile keys together | 🟢&nbsp;Fully&nbsp;working |
 | <img src="docs/pictures/icon-floating.png" width="48" height="48" alt=""> | **Turbulence** | Floats through the zero gravity fight on the plane with you | 🟢&nbsp;Fully&nbsp;working |
@@ -38,8 +39,9 @@ Player two isn't just a second gun. Many missions give them their own part:
 
 What player two sees, from our test runs:
 
-![Dust to Dust: player two is Yuri, aiming at Makarov](docs/pictures/dust-to-dust.jpg)
-*Dust to Dust: player two is Yuri.*
+| Dust to Dust: you're Yuri | Prologue: you're Captain Price |
+|---|---|
+| ![Player two is Yuri, aiming at Makarov](docs/pictures/dust-to-dust.jpg) | ![Player two looks down at Soap on the stretcher](docs/pictures/prologue.jpg) |
 
 | Iron Lady: the AC-130 | Goalpost: the tank |
 |---|---|
@@ -53,6 +55,8 @@ In every mission:
 
 - Revive each other when one of you goes down.
 - Share checkpoints.
+- Close the game and go on later: **Continue** in the launcher starts at the last big part you reached.
+- If one of you drops out, that player can join again and you go on together.
 - In many cutscenes, player two can run around while player one is stuck in the scene.
 - If you get stuck, hold use and melee for three seconds to jump to your partner.
 

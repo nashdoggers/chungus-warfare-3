@@ -6,6 +6,9 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "hamburg_garage", "tanks_entered_garage" );
+    maps\_cw3::can_begin_at( "hamburg_garage_pre_ramp", "garage_rpgers_flanked" );
+
     level.cw3_big_gun = 1; // on the tank player two fires its big gun. 0: he keeps his own gun there, as before
     level.player maps\_cw3::body( "body_rangers_bdu_assault_a", "head_rangers_a" );
     level.player2 maps\_cw3::body( "body_rangers_bdu_assault_a", "head_rangers_b" );

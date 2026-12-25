@@ -252,7 +252,7 @@ The lift's speed (`scr_elevator_speed`) and the length of the clock (`makarov_es
 - his place for the shots: is the view of Makarov free all the time (the status line `pilot` of the test player says "nothing in between" or "something in between"), and does the mission's Yuri begin his scene without a jump
 - a start before the crash: does Makarov lie in the right place when player two watches from the roof. The line "is in Yuri's place for the last scene" gives his distance, it has to be about 270
 - the last fight with two people, each at his own keys
-- the end: after the last picture the mission asks for `sp_intro`, the first mission. DERIVED: `src/saves.c` would start it for both instead of ending the session. That is not mended yet
+- the end: after the last picture the mission asks for `sp_intro`, the first mission. `src/saves.c` drops that, and the session ends for both (STAND-IN: `src/test/test_saves.c`); not yet seen in the game
 - both PCs at the same step through the whole finale, with its two melee prompts
 
 Offline: `content/tests/play-dubai-yuri.js` (player two as Yuri from the van to the restaurant: the mission's own functions, with the lengths, marks, places and head turns of the animations), `content/tests/play-dubai.js` (the street, the lifts, the checkpoints, the restaurant, the last picture), `content/tests/dubai-rescue.js` (all the rest). In the game: `restaurant_destruction`, `top_floor`, `elevator`, `restaurant_entrance`, `finale_chopper_sequence`, then `default`.

@@ -125,4 +125,28 @@ for (const [where, at] of [['at the helicopter', FIELD], ['half the way', [-8000
   check('he is beside the desk before player one is', in_the_room(w), place(w)); w.lose(); w.tick(1); check('both are there, free, seen, can go down', d(w.org(w.p1), w.org(w.p2)) < 130 && d(w.org(w.p1), w.org(w.p2)) > 30 && free(w.p1) && free(w.p2) && w.p1.visible && w.p2.visible && !w.p2.f.get('saved_by_armor') && !w.p1.f.get('is_controlling_uav'), `${text(w.org(w.p1))} ${place(w)}`);
   w.tick(12); check('and he is not moved again', w.says('player two is put beside the desk') === 1); clean(w);
 });
+// ---- the Prologue -----------------------------------------------------------------------------------------
+// Player one is Soap on the stretcher, tied to his arms (player_rig). Price stands and walks beside it; between two shots he is suddenly somewhere else.
+function prologue(start = 'intro') {
+  const w = level(start); Object.assign(w.engine, { gettagangles: s => s.f.get('angles'), anglestoup: () => V(0, 0, 1), angleclamp180: (_, a) => a - 360 * Math.round(a / 360) }); const thing = (name, at) => { const o = new Obj('script_model'); o.f.set('origin', V(...at)); o.f.set('angles', V(0, 0, 0)); o.mask = 0; w.level.f.set(name, o); return o; };
+  Object.assign(w, { price: thing('price', [-9000, 600, -640]), body: thing('playerbody', [-9000, 640, -660]), rig: thing('player_rig', [-9000, 645, -650]) });
+  w.engine.vectortoangles = (_, a) => V(-Math.atan2(a.v[2], Math.hypot(a.v[0], a.v[1])) * 57.29578, Math.atan2(a.v[1], a.v[0]) * 57.29578, 0);
+  w.soap = at => { w.body.f.set('origin', V(...at)); const h = w.spawned.find(o => o.model === 'head_hero_soap'); if (h) h.f.set('origin', V(...at)); };
+  w.p1.link = w.rig; w.put(w.p1, [-9000, 645, -650]); w.tick(0.2);
+  w.eyes = () => { const v = w.org(w.p2).v; return [v[0], v[1], v[2] + 60]; }; w.off = () => d(V(...w.eyes()), w.org(w.price)); return w;
+}
+const YAW = w => w.p2.link && w.p2.link.f.get('angles').v[1], PITCH = w => w.p2.link && w.p2.link.f.get('angles').v[0];
+scene('The Prologue: player two sees it as Price', () => {
+  const w = prologue(); check('he is where Price has his eyes', w.off() < 16, w.off()); check('tied, without a gun, and he can look around', w.p2.link && w.p2.link !== w.rig && !w.p2.frozen && !w.p2.armed, [w.p2.frozen, w.p2.armed]);
+  check('nothing is written on the black screen', !w.p2.f.get('cw3_line')); check('it is said once', w.says('is Price beside the stretcher') === 1);
+  const head = w.spawned.find(o => o.model === 'head_hero_soap'); check("Soap has a head, and player one doesn't see it before his eyes", head && !head.gone && head.link === w.body && head.mask === w.p1.n, head && head.mask);
+  check("Price doesn't see the hands of player one's picture", w.rig.mask === w.p2.n, w.rig.mask); check('nor either of them the other player', !w.p1.visible && !w.p2.visible);
+  let worst = 0; for (let i = 0; i < 60; i++) { const v = w.org(w.price).v; w.price.f.set('origin', V(v[0] + 10, v[1], v[2])); w.soap([v[0] + 10 + Math.min(30, i), v[1] + 40, v[2] - 20]); w.tick(0.05); worst = Math.max(worst, w.off()); }
+  check('he goes along when Price walks', worst < 30, worst); check('and his picture stays on Soap, down there', YAW(w) > 45 && YAW(w) < 66 && PITCH(w) > 25 && PITCH(w) < 50, [YAW(w), PITCH(w)].join());
+  w.price.f.set('origin', V(-750, 2840, 300)); w.soap([-780, 2800, 250]); w.tick(0.1); check('the next shot: he is there at once', w.off() < 16, w.off()); check('and looks at Soap', Math.abs(YAW(w) + 127) < 2 && PITCH(w) === 50, [YAW(w), PITCH(w)].join());
+  w.tick(3); check('with the first picture he is told who he is', w.p2.f.get('cw3_says') === 'You are Captain Price.' && w.p2.f.get('cw3_line').f.get('foreground') === 1 && !w.p1.f.get('cw3_line'), w.p2.f.get('cw3_says'));
+  w.tick(4.5); check('the words are gone', !w.p2.f.get('cw3_line')); w.body.gone = 1; w.level.f.delete('playerbody'); w.tick(0.2); check('the head goes with the body', head.gone);
+  clean(w);
+});
+scene('Persona Non Grata from its beginning: nobody is Price', () => { const w = prologue('intro transition'); check('player two shares the scene as before', !w.p2.f.get('cw3_own_way') && w.says('is Price') === 0); clean(w); });
 done();

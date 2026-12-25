@@ -517,7 +517,7 @@ int setup_remove(const wchar_t *folder, Say *say)
 {
     // What our DLL writes while the game runs (docs/LOADER.md), and this program.
     static const wchar_t *const written[] = {L"cw3coop.log", L"cw3coop.log.old", L"status.json", L"status.json.new", L"cw3.ini", L"cw3.ini.new", L"cw3-last.ini",
-                                             L"commands.txt", L"script-checksums.txt", L"sync-steps.csv", L"sync-objects.csv", L"sync-changes.csv", L"sync-settings.csv", L"sync-state.bin", L"pilot.csv", L"installed.txt.new"};
+                                             L"commands.txt", L"script-checksums.txt", PARTS_FILE, L"sync-steps.csv", L"sync-objects.csv", L"sync-changes.csv", L"sync-settings.csv", L"sync-state.bin", L"pilot.csv", L"installed.txt.new"};
     List was;
     wchar_t path[PATH_ROOM], half[PATH_ROOM], name[260], left[600] = L"";
     int count = 0, other = 0; // ours that have to stay; a winmm.dll of another mod
@@ -577,6 +577,17 @@ int setup_disarm(const wchar_t *folder)
     return MoveFileExW(active, parked, MOVEFILE_REPLACE_EXISTING) || !setup_is_armed(folder);
 }
 
+const Part *setup_part(const wchar_t *folder, const char *map)
+{
+    wchar_t path[PATH_ROOM], key[64], value[80];
+    char start[80] = "";
+    if (!join(path, folder, L"cw3coop\\" PARTS_FILE)) return NULL;
+    swprintf_s(key, ARRAYSIZE(key), L"%.40S", map);
+    GetPrivateProfileStringW(L"parts", key, L"", value, ARRAYSIZE(value), path);
+    for (int i = 0; value[i]; i++) start[i] = value[i] < 128 ? (char)value[i] : '?', start[i + 1] = 0;
+    return part_named(map, start);
+}
+
 static int plain(const char *s, const char *allowed) { return *s && strspn(s, allowed) == strlen(s); } // nothing that could start a new line in cw3.ini
 
 int setup_arm(const wchar_t *folder, const Play *play, Say *say)
@@ -589,11 +600,13 @@ int setup_arm(const wchar_t *folder, const Play *play, Say *say)
     if (setup_dll_gone(folder)) return tell(say, 0, TAKEN_AWAY);
     if (!is_file(folder, PARKED)) return tell(say, 0, L"The mod is not installed yet.");
     if (play->host && !plain(play->map, "abcdefghijklmnopqrstuvwxyz0123456789_")) return tell(say, 0, L"Choose a mission first.");
+    if (play->host && play->start && *play->start && !part_named(play->map, play->start)) return tell(say, 0, L"This mission cannot go on there. Start over instead.");
     if (play->host && !setup_has_mission(folder, play->map)) return tell(say, 0, L"Your game does not have the files of this mission. In Steam, right-click the game, Properties, Installed Files, and let Steam verify them.");
     if (!play->host && strcmp(play->peer, "search") && !plain(play->peer, "0123456789.:")) return tell(say, 0, L"Type the address your friend sees in this program, for example 192.168.1.20.");
     int n = sprintf_s(ini, sizeof(ini), "# Written by the launcher for one start of the game. The mod renames this file to cw3-last.ini when it uses it.\r\nonce = 1\r\nauto = 1\r\nrole = %s\r\n", play->host ? "host" : "join");
     if (play->host) n += sprintf_s(ini + n, sizeof(ini) - n, "map = %s\r\nskill = %d\r\n", play->map, play->skill & 3);
     else n += sprintf_s(ini + n, sizeof(ini) - n, "peer = %s\r\n", play->peer);
+    if (play->host && play->start && *play->start) n += sprintf_s(ini + n, sizeof(ini) - n, "start = %s\r\n", play->start);
     if (play->port) n += sprintf_s(ini + n, sizeof(ini) - n, "port = %d\r\n", play->port);
     if (play->extra) n += _snprintf_s(ini + n, sizeof(ini) - n, _TRUNCATE, "%s\r\n", play->extra);
     if (n < 0) return tell(say, 0, L"The settings are too long.");

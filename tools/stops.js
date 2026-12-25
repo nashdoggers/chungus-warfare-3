@@ -45,6 +45,7 @@ function pictureName(i, stop, room = 34) {
 // tied: both are held in a scene, so nobody has to walk or shoot (OBSERVED, run 20-52-01: 0 units each).
 const TURN = ['his own turn begins', 'did it himself'], HIND = ['sits in the helicopter', 'the last helicopter is hit', 'is in the last scene'];
 const NAMED = 'the test player shoots at a helicopter only when a test script names it (cw3_pilot_shoot)', KNOWN = {
+  'prologue': { expect: ['is Price beside the stretcher'], minutes: 1.1, tied: true }, // one film of 70 seconds
   'sp_payback: s2_rappel': { expect: TURN, minutes: 3 },
   'sp_berlin: rappel': { expect: TURN, minutes: 2, how: 'he has to press use at the rope, the test player does not do that by himself' },
   'rescue_2: cavern_top_rappel': { expect: TURN, minutes: 1.5 },

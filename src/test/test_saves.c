@@ -17,7 +17,7 @@ typedef struct { int time, server_id; char message[40]; } Entry;
 
 typedef struct { // one PC
     uint8_t coop, host, asked;
-    char slots[2 * 0x2670], profile[PROFILE], stats[STATS], guest[PROFILE], next_map[64], map[64];
+    char slots[2 * 0x2670], profile[PROFILE], stats[STATS], guest[PROFILE], next_map[64], map[64], won[64];
     int health[2 * 0x2A0 / 4], client_state, server_id, newest, time, exit_requested, exit_success, exit_failed, exit_time, exit_fade, reload_time;
     uint32_t seed, hash;
     Entry ring[20];
@@ -52,6 +52,7 @@ void test_log(int side, const char *text);
 #define saves_back_to_checkpoint N(saves_back_to_checkpoint_)
 #define sync_differs_since N(sync_differs_since_)
 #define sync_note_text N(sync_note_text_)
+#define parts_over N(parts_over_)
 #define game_at N(game_at_)
 #define game_data_at N(game_data_at_)
 #define hook_install N(hook_install_)
@@ -74,6 +75,7 @@ void test_log(int side, const char *text);
 int cfg_int(const char *key, int fallback) { return !strcmp(key, "dev") ? ME->dev : fallback; }
 int sync_differs_since(void) { return ME->differs_since; }
 void sync_note_text(int client, const char *text) { (void)client, (void)text; ME->texts_noted++; }
+void parts_over(const char *map) { strcpy_s(ME->won, 64, map); }
 int con_argc(void) { return ME->argc; }
 const char *con_argv(int i) { return i < ME->argc ? ME->argv[i] : ""; }
 void con_exec(const char *text) { if (ME->queued == 16) { printf("too many commands\n"); exit(2); } strcpy_s(ME->queue[ME->queued++], 160, text); }
@@ -905,6 +907,7 @@ static void test_next_mission(void)
     wait_ms(3000);
     CHECK(world[0].launches == 1 && world[1].launches == 1 && !strcmp(world[0].map, "sp_ny_harbor") && !strcmp(world[1].map, "sp_ny_harbor") && SAME(server_id), "both go on together");
     CHECK(!*setting(0, "coop_start") && !*setting(1, "coop_start"), "from the start of it");
+    CHECK(!strcmp(world[0].won, "sp_ny_manhattan") && !strcmp(world[1].won, "sp_ny_manhattan"), "and both PCs know that this one is won");
 
     both_in("sp_ny_manhattan", 1);
     lose_last_step = 1;
@@ -914,16 +917,19 @@ static void test_next_mission(void)
     wait_ms(2500);
     CHECK(world[1].launches == 1 && !strcmp(world[1].map, "rescue_2") && !strcmp(world[0].map, "rescue_2"), "but he follows 3 seconds later");
     CHECK(!strcmp(setting(1, "coop_start"), "yard_one") && !strcmp(setting(0, "coop_start"), "yard_one"), "to the same place in it");
+    CHECK(!*world[0].won && !*world[1].won, "the mission that they left is not won");
 
     both_in("sp_dubai", 1);
     for (int s = 0; s < 2; s++) world[s].exit_requested = 1, world[s].exit_fade = 1000;
     wait_ms(3000);
     CHECK(!world[0].launches && !world[0].exit_success && !world[1].exit_success, "after the last mission: no next one, no victory screen");
+    CHECK(!strcmp(world[0].won, "sp_dubai") && !strcmp(world[1].won, "sp_dubai"), "it is won");
 
     both_in("sp_dubai", 1);
     for (int s = 0; s < 2; s++) strcpy_s(world[s].next_map, 64, "sp_intro"), world[s].exit_requested = 1, world[s].exit_fade = 1000; // the game's own wish after the credits
     wait_ms(3000);
     CHECK(!world[0].launches && !world[1].launches && !world[0].exit_success && !world[1].exit_success, "nor the first mission, though the game asks for it");
+    CHECK(!strcmp(world[0].won, "sp_dubai") && !strcmp(world[1].won, "sp_dubai"), "won all the same");
 
     both_in("sp_dubai", 1);
     type_in(1, "cw3_next 2");

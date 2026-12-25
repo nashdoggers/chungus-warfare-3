@@ -7,10 +7,23 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "courtyard", "start_courtyard" );
+
     level.player maps\_cw3::body( "body_price_europe_assault_cc", "head_prague_civ_hero_male_a" );
     level.player2 maps\_cw3::body( "body_hero_kamarov_lmg_a", "head_prague_civ_hero_male_c" );
     level.coop_incap_weapon = "usp_silencer"; // a downed player's pistol; the usual one is not loaded here
     level thread run();
+}
+
+// Begun at the courtyard nobody has met the resistance in the sewers. Only there the mission gives this word, and without it Soap, the
+// rocket launcher and the way through the flats have no mark for the rest of the mission. Nothing else waits for it.
+marks_after_the_sewers()
+{
+    while ( !isdefined( level.start_point ) || !common_scripts\utility::flag_exist( "start_follow_soap_icon" ) )
+        wait 0.05;
+
+    if ( level.start_point == "courtyard" )
+        common_scripts\utility::flag_set( "start_follow_soap_icon" );
 }
 
 run()
@@ -25,6 +38,7 @@ run()
     level thread sewer_gate();
     level thread rooftop_sniper();
     level thread square_behind_us();
+    level thread marks_after_the_sewers();
     wait 0.05;
     level.player2 thread maps\_stealth_utility::stealth_default(); // the mission starts it for player one only
 }

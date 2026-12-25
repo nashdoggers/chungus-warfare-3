@@ -3,6 +3,12 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "pre_zero_g", "move_pres" );
+    maps\_cw3::can_begin_at( "lower_level_combat", "zero_g_done" );
+    maps\_cw3::can_begin_at( "crash", "find_daughter_moment_finished" );
+    maps\_cw3::can_begin_at( "post_tarmac", "start_tarmacend_combat" );
+    maps\_cw3::can_begin_at( "end_scene", "player_approaching_end_guys" );
+
     // two of the president's guards, as the others on the plane
     level.player maps\_cw3::body( "body_fso_vest_a", "head_fso_a" );
     level.player2 maps\_cw3::body( "body_fso_vest_c", "head_fso_c" );

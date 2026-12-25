@@ -28,6 +28,13 @@ part( name )
 
 main()
 {
+    maps\_cw3::can_begin_at( "lobby", "update_obj_pos_lobby_upper_floor" );
+    maps\_cw3::can_begin_at( "elevator", "lobby_yuri_to_elevator" );
+    maps\_cw3::can_begin_at( "top_floor", "player_at_top_floor" );
+    maps\_cw3::can_begin_at( "restaurant_entrance", "update_obj_pos_restaurant_entrance" );
+    maps\_cw3::can_begin_at( "restaurant_destruction", "update_obj_pos_restaurant_makarov_escaped" );
+    maps\_cw3::can_begin_at( "finale_crash_site", "finale_chopper_crash_complete" );
+
     parts();
 
     // Both wear the armour until the lift is hit. fullbody_juggernaut has its own head.

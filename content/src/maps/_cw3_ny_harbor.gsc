@@ -4,6 +4,11 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "plant_mine_on_sub", "tunnel_exit" );
+    maps\_cw3::can_begin_at( "capture_sub", "get_onto_sub" );
+    maps\_cw3::can_begin_at( "bridge_breach", "sub_breach_sandman_to_postion" );
+    maps\_cw3::can_begin_at( "escape_on_zodiacs", "obj_capturesub_complete" );
+
     // the divers of this mission. Sandman's own head stays Sandman's.
     level.player maps\_cw3::body( "body_hero_sandman_seal_udt_b", "head_seal_udt_e_iw5" );
     level.player2 maps\_cw3::body( "body_hero_sandman_seal_udt", "head_seal_udt_e_iw5" );

@@ -47,6 +47,7 @@ run()
 {
     level waittill( "load_finished" );
     say( "level loaded, start point " + level.start_point + ", " + level.players.size + " players" );
+    follow_parts();
 
     if ( getdvar( "cw3_checkpoints" ) != "1" )
         common_scripts\utility::flag_set( "disable_autosaves" ); // this build can't load a checkpoint on both PCs
@@ -1014,6 +1015,7 @@ stand_still( seconds )
 }
 
 // With the cameras in one spot each would see the inside of the other one's body, and the arrow to the partner would hang in the picture.
+// level.cw3_no_bodies = 1: a mission's file says that both are somebody else now, wherever they are.
 see_each_other()
 {
     level endon( "cw3_over" );
@@ -1022,7 +1024,7 @@ see_each_other()
     for ( ;; )
     {
         wait 0.05;
-        close = isdefined( level.player2.cw3_ride ) || distance( level.player geteye(), level.player2 geteye() ) < 30;
+        close = isdefined( level.cw3_no_bodies ) || isdefined( level.player2.cw3_ride ) || distance( level.player geteye(), level.player2 geteye() ) < 30;
 
         if ( close == hidden )
             continue;
@@ -1335,6 +1337,69 @@ watch_friendly_fire()
 is_set( flag )
 {
     return common_scripts\utility::flag_exist( flag ) && common_scripts\utility::flag( flag );
+}
+
+// ---- how far they are ---------------------------------------------------------------------------
+
+// The game can begin a mission at several of its parts. The main() of a mission's own file names those where two can go on the next time,
+// in their order, each with the flag that the mission raises when it gets there. The DLL writes the last one down (src/parts.c), and the
+// launcher offers it. src/parts.h has the same list.
+can_begin_at( start, flag )
+{
+    part = spawnstruct();
+    part.start = start;
+    part.flag = flag;
+
+    if ( !isdefined( level.cw3.parts ) )
+        level.cw3.parts = [];
+
+    level.cw3.parts[level.cw3.parts.size] = part;
+}
+
+follow_parts()
+{
+    if ( !isdefined( level.cw3.parts ) )
+        return;
+
+    level.cw3.part_reached = -1;
+
+    for ( i = 0; i < level.cw3.parts.size; i++ )
+        if ( level.cw3.parts[i].start == level.start_point )
+            comes_to_part( i );
+
+    for ( i = level.cw3.part_reached + 1; i < level.cw3.parts.size; i++ )
+        level thread waits_for_part( i );
+
+    level thread waits_for_the_win();
+}
+
+// The game says this as soon as a mission is won. Its end comes later, in Dust to Dust after minutes of credits, and nobody waits for that.
+waits_for_the_win()
+{
+    level waittill( "nextmission" );
+    level.cw3.part_reached = level.cw3.parts.size; // whatever is raised from now on is no part
+    setdvar( "cw3_part", level.script + " won" );
+}
+
+waits_for_part( number )
+{
+    level endon( "cw3_over" ); // while the screen goes black a flag means nothing any more
+    flag = level.cw3.parts[number].flag;
+
+    while ( !is_set( flag ) )
+        level waittill( flag );
+
+    comes_to_part( number );
+}
+
+// Never back: a flag of an earlier part can come late.
+comes_to_part( number )
+{
+    if ( number <= level.cw3.part_reached )
+        return;
+
+    level.cw3.part_reached = number;
+    setdvar( "cw3_part", level.script + " " + level.cw3.parts[number].start );
 }
 
 // ---- why it failed ------------------------------------------------------------------------------

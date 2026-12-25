@@ -6,6 +6,9 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "docks_assault", "warehouse_exit" );
+    maps\_cw3::can_begin_at( "train_start_ride", "player_mount_car_complete" );
+
     level.player maps\_cw3::body( "body_sas_urban_assault", "head_sas_a" );
     level.player2 maps\_cw3::body( "body_sas_urban_smg", "head_sas_b" );
     level.player2.is_flying_missile = 1; // maps\_cw3 waits with him until the drone's picture is over

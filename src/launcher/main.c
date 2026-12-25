@@ -90,11 +90,12 @@ static const Offer *chosen(void) { const int i = chosen_mission(); return i >= 0
 
 // Is the chosen mission on the map that runs? Then there is no Switch: the game would only restart the map, and the two PCs would no
 // longer be the same (docs/re/SAVES-MISSIONS.md). Prologue and Persona Non Grata are one map.
-static int is_here(void)
+static int is_at(const Offer *o, const char *map) // the Prologue is played on the map of Persona Non Grata
 {
-    const Offer *o = chosen();
-    return o && *here && !strcmp(strcmp(o->map, "prologue") ? o->map : "sp_intro", here);
+    return o && *map && !strcmp(strcmp(o->map, "prologue") ? o->map : "sp_intro", map);
 }
+
+static int is_here(void) { return is_at(chosen(), here); }
 
 // ---- where everything stands
 // As in the menus of the game: the missions at the left, the film of the chosen one as large as it can be, and below it panels with what to
@@ -264,12 +265,18 @@ static void put_own_address(int x, int baseline, int below) // while it does not
     if (net_count > 1) put_link(IDC_NETWORK, x, below);
 }
 
+static const Part *got_to; // the part of the chosen mission where they can go on, or NULL
+
 static void put_host(int x)
 {
+    enum { ROOM = HOST_W - 2 * PAD, HALF = (ROOM - 8) / 2 };
     panel_named_by(IDC_SKILL_LABEL, x, HOST_W);
     use_font(IDC_SKILL, FONT_TEXT);
     put_px(IDC_SKILL, px(x + PAD), px(CHOICE), px(HOST_W - 2 * PAD), px(CHOICE_H));
-    put_button(IDC_HOST, BUTTON_NEXT, FONT_BIG, x + PAD, PLAY, HOST_W - 2 * PAD, PLAY_H);
+    if (got_to) {
+        put_button(IDC_CONTINUE, BUTTON_NEXT, FONT_LEAD, x + PAD, PLAY, HALF, PLAY_H);
+        put_button(IDC_HOST, BUTTON_SLATE, FONT_LEAD, x + PAD + ROOM - HALF, PLAY, HALF, PLAY_H);
+    } else put_button(IDC_HOST, BUTTON_NEXT, FONT_BIG, x + PAD, PLAY, ROOM, PLAY_H);
     put_own_address(x + PAD, LESS, LEAST);
 }
 
@@ -583,7 +590,7 @@ static int next_step(void) // the button for the next thing to do
     case GUEST: return phase == STARTING ? IDC_CANCEL : IDC_FIREWALL;
     case TOGETHER: return loading || is_here() ? IDC_MISSION : IDC_HOST;
     case STUCK: case HELP: return IDC_FIREWALL; // (it says "Back" in the help)
-    default: return IDC_HOST;
+    default: return got_to ? IDC_CONTINUE : IDC_HOST;
     }
 }
 
@@ -630,6 +637,7 @@ static void refresh(void) // after anything has changed
     wchar_t text[128], waiting[200];
     const Offer *o = chosen();
     const View v = view();
+    got_to = v == READY && o ? setup_part(folder, o->map) : NULL;
     const wchar_t *title = o ? o->name : L"Choose a mission", *note = L"", *about = o && (v == READY || v == TOGETHER) ? missions_about(o->map) : L"";
     switch (v) {
     case NO_GAME:
@@ -640,7 +648,10 @@ static void refresh(void) // after anything has changed
         title = dll_gone ? L"A file of the mod is missing" : mod_state == MOD_OTHER_VERSION ? L"Update the mod first" : L"Install the mod first";
         note = dll_gone ? L"Install brings it back. Your friend has nothing to do." : L"You and your friend both need it, in the same version.";
         break;
-    case READY: if (o) note = missions_note(o->tried); break;
+    case READY:
+        if (got_to) swprintf_s(waiting, ARRAYSIZE(waiting), L"Last time you got to %S. One of you presses Continue, the other one Join.", got_to->words), note = waiting;
+        else if (o) note = missions_note(o->tried);
+        break;
     case WAITING:
         if (!net_count) note = L"This PC is in no network: your friend cannot reach it.";
         else {
@@ -671,7 +682,7 @@ static void refresh(void) // after anything has changed
     set_text(IDC_CHOOSE, v == NO_GAME ? L"&Choose the folder of the game" : L"&Choose another folder");
     set_text(IDC_FIREWALL, v == HELP ? L"&Back" : L"Fire&wall and other help");
     if (phase == PLAYING && hosting) swprintf_s(text, ARRAYSIZE(text), L"&Switch to %s", o ? o->name : L"this mission");
-    set_text(IDC_HOST, phase == PLAYING && hosting ? text : L"&Host this mission");
+    set_text(IDC_HOST, phase == PLAYING && hosting ? text : got_to ? L"Start o&ver" : L"&Host this mission");
     say_address(v);
     arrange();
     place_film();
@@ -703,6 +714,7 @@ static void show_buttons(void)
     enable(IDC_INSTALL, idle && game_good && !mod_good);
     enable(IDC_REMOVE, idle && mod_state != MOD_NOT_THERE); // also in a game that has been updated
     enable(IDC_HOST, (idle && mod_good) || (phase == PLAYING && hosting));
+    enable(IDC_CONTINUE, idle && mod_good);
     enable(IDC_JOIN, idle && mod_good);
     refresh();
 }
@@ -790,7 +802,7 @@ static void set_phase(Phase p)
     show_buttons();
 }
 
-static void play(int host)
+static void play(int host, const Part *part) // part: go on there, NULL: from the beginning
 {
     wchar_t text[128];
     char peer[32] = "";
@@ -812,7 +824,7 @@ static void play(int host)
         swprintf_s(text, ARRAYSIZE(text), L"%d", skill);
         remember(L"difficulty", text);
     }
-    const Play p = {.host = host, .map = o ? o->map : "", .skill = max(0, skill), .peer = peer};
+    const Play p = {.host = host, .map = o ? o->map : "", .skill = max(0, skill), .start = part ? part->start : NULL, .peer = peer};
     no_film(); // the game wants its files, and the PC, for itself
     if (!setup_arm(folder, &p, &say) || !setup_start_game(folder, &say)) { setup_disarm(folder); look_at_game(); say_trouble(say.text); return; }
     hosting = host;
@@ -929,7 +941,7 @@ static void while_starting(int runs)
         stuck = L"The mod is not in the game";
         if (now >= notice_until) say_trouble(L"The game runs without the mod. Close it and try once more.\nIf it happens again, send the file cw3coop.log from the folder cw3coop to the people who make the mod.");
         return;
-    case START_MULTIPLAYER: wcscpy_s(say.text, TEXT_ROOM, L"Multiplayer was started, not the campaign. The mod never runs with it. Close it, then press Host or Join again."); break;
+    case START_MULTIPLAYER: wcscpy_s(say.text, TEXT_ROOM, L"Multiplayer was started, not the campaign. The mod never runs with it. Close it, then start again from here."); break;
     case START_TAKEN: wcscpy_s(say.text, TEXT_ROOM, AGAIN_HELP); break;
     }
     if (!setup_disarm(folder)) wcscat_s(say.text, TEXT_ROOM, L"\nBut winmm.dll of the mod is still next to the game, something holds it. Close the game, then close this window and open it again.");
@@ -954,8 +966,11 @@ static void follow(void) // the list goes along when another mission begins, unl
 {
     const Offer *o = chosen();
     if (!*here || !strcmp(here, followed)) return;
-    const int along = !hosting || (o && !strcmp(o->map, followed));
+    const int along = !hosting || is_at(o, followed);
     strcpy_s(followed, sizeof(followed), here);
+    wchar_t played[64];
+    swprintf_s(played, ARRAYSIZE(played), L"%S", is_here() ? o->map : here);
+    remember(L"mission", played); // the next time the window opens with it, and with what Continue would go on with
     if (along && !is_here()) for (int i = 0; i < offer_count; i++) if (!strcmp(offers[i].map, here)) SendDlgItemMessageW(window, IDC_MISSION, LB_SETCURSEL, i, 0);
 }
 
@@ -1053,7 +1068,7 @@ static void fill_help(void) // (the text itself is for programs that read a wind
 
 static void dress_controls(void)
 {
-    static const int buttons[] = {IDC_CHOOSE, IDC_INSTALL, IDC_REMOVE, IDC_HOST, IDC_COPY, IDC_JOIN, IDC_FIND, IDC_CANCEL, IDC_FIREWALL, IDC_NETWORK};
+    static const int buttons[] = {IDC_CHOOSE, IDC_INSTALL, IDC_REMOVE, IDC_HOST, IDC_CONTINUE, IDC_COPY, IDC_JOIN, IDC_FIND, IDC_CANCEL, IDC_FIREWALL, IDC_NETWORK};
     for (int i = 0; i < ARRAYSIZE(buttons); i++) look_button(GetDlgItem(window, buttons[i]));
     look_list(GetDlgItem(window, IDC_MISSION));
     look_list(GetDlgItem(window, IDC_SKILL));
@@ -1094,8 +1109,9 @@ static void press(int id) // a button, or Enter somewhere else (IDOK)
     case IDC_CHOOSE: choose_folder(); break;
     case IDC_INSTALL: no_film(); good = setup_install(folder, package, &say); look_at_game(); say_as(say.text, !good); break;
     case IDC_REMOVE: no_film(); good = setup_remove(folder, &say); look_at_game(); say_as(say.text, !good); break;
-    case IDC_HOST: if (phase == PLAYING) switch_mission(); else play(1); break;
-    case IDC_JOIN: play(0); break;
+    case IDC_HOST: if (phase == PLAYING) switch_mission(); else play(1, NULL); break;
+    case IDC_CONTINUE: play(1, got_to); break;
+    case IDC_JOIN: play(0, NULL); break;
     case IDC_FIND: run_find(); break;
     case IDC_COPY: copy_address(); break;
     case IDC_NETWORK: next_network(); break;
@@ -1105,7 +1121,7 @@ static void press(int id) // a button, or Enter somewhere else (IDOK)
         else say_now(L"The game is just starting. Wait a moment.");
         break;
     case IDOK: // in the lists and the address field; with the game running nothing should happen by accident
-        if (view() == READY) press(IsChild(GetDlgItem(window, IDC_PEER), GetFocus()) ? IDC_JOIN : IDC_HOST);
+        if (view() == READY) press(IsChild(GetDlgItem(window, IDC_PEER), GetFocus()) ? IDC_JOIN : got_to ? IDC_CONTINUE : IDC_HOST);
         break;
     }
 }

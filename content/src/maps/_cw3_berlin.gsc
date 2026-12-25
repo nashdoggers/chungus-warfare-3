@@ -4,6 +4,12 @@
 main()
 {
     level.cw3_pilot = 1; // 0: player two is not asked to fly the plane
+
+    maps\_cw3::can_begin_at( "sniper", "player_on_roof" );
+    maps\_cw3::can_begin_at( "rappel", "sniper_complete" );
+    maps\_cw3::can_begin_at( "clear_bridge", "rappel_complete" );
+    maps\_cw3::can_begin_at( "last_stand", "emerge_hotel_in_view" );
+
     level.player maps\_cw3::body( "body_delta_elite_assault_aa", "head_delta_elite_a" );
     level.player2 maps\_cw3::body( "body_delta_elite_assault_bb", "head_delta_elite_c" );
     level.coop_incap_weapon = "usp"; // a downed player's pistol; the usual one is not loaded here
@@ -390,7 +396,7 @@ only_for_player_one( name, picture, layer, alpha )
 
 // Player one marks a tank and calls the strike as the mission has it. Player two is asked then, and with his key he flies it: for about 4.5
 // seconds his picture comes from the nose of the plane, he looks around a little and shoots. Without the key he stays in his fight. His
-// bullets harm nobody: the strike of the mission hits the tank, whatever he does. Nobody moves him: as with the drone in Black Tuesday his
+// bullets kill only enemies on foot near where they hit (mows_down); the strike of the mission hits the tank, whatever he does. Nobody moves him: as with the drone in Black Tuesday his
 // body stands where it stood. The plane is there 2.2 seconds after the call and gone after 7 more; the times below are those of its three
 // ways, see the doc. level.cw3_pilot in main() switches it off.
 pilot()
@@ -504,6 +510,8 @@ flies( plane, came )
     self setplayerangles( seat.angles );
     sight = self gunsight();
     shots = 0;
+    kills = 0;
+    red_until = 0;
 
     while ( !isdefined( ride.cut ) && isdefined( plane ) && gettime() - came < 5200 && !maps\_cw3::is_down( self ) && player_one_stays() )
     {
@@ -519,9 +527,18 @@ flies( plane, came )
 
         if ( self attackbuttonpressed() )
         {
-            self fires( seat, shots );
+            killed = self fires( seat, shots );
             shots += 1;
+            kills += killed;
+
+            if ( killed > 0 )
+                red_until = gettime() + 200;
         }
+
+        if ( gettime() < red_until )
+            sight.color = ( 1, 0.2, 0.2 );
+        else
+            sight.color = ( 1, 1, 1 );
 
         wait 0.05;
     }
@@ -558,7 +575,7 @@ flies( plane, came )
             self maps\_cw3::move_beside( level.player );
     }
 
-    say( "is back from the plane, " + shots + " shots" );
+    say( "is back from the plane, " + shots + " shots, " + kills + " kills" );
     ride notify( "done" );
 }
 
@@ -583,7 +600,7 @@ goes_with( plane )
     self.angles += ( angleclamp180( nose[0] - self.angles[0] ), angleclamp180( nose[1] - self.angles[1] ), angleclamp180( roll - self.angles[2] ) ) * 0.5;
 }
 
-// self: player two. Tracers, sound, shaking, and dust where he aims. No damage.
+// self: player two. Tracers, sound, shaking, dust where he aims, and nobody of the enemy lives through it. How many died.
 fires( seat, shots )
 {
     if ( shots % 9 == 0 )
@@ -602,6 +619,32 @@ fires( seat, shots )
         shake = -0.4;
 
     seat.angles += ( shake, 0, shake * 2 );
+
+    if ( hit["fraction"] < 1 )
+        return self mows_down( hit["position"] );
+
+    return 0;
+}
+
+// self: player two. One by one and only the enemy: a blast would hit our own men and the tank as well, and the tank is the strike's.
+// Who has a roof or a wall between him and the spot is safe, and so is whoever the mission keeps alive.
+mows_down( spot )
+{
+    killed = 0;
+
+    foreach ( enemy in getaiarray( "axis" ) )
+    {
+        if ( !isalive( enemy ) || isdefined( enemy.magic_bullet_shield ) || distance( enemy.origin, spot ) > 160 )
+            continue;
+
+        if ( !bullettracepassed( spot + ( 0, 0, 32 ), enemy.origin + ( 0, 0, 40 ), 0, undefined ) )
+            continue;
+
+        enemy dodamage( enemy.health + 100, spot, self );
+        killed += 1;
+    }
+
+    return killed;
 }
 
 gunsight()

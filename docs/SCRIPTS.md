@@ -137,6 +137,18 @@ This only asks how things are and changes no setting. So nothing has to be put b
 
 All of it STAND-IN: `content/tests/checkpoints.js` with the game's own script, and the foot of the slope in `content/tests/turn-payback.js` with the mission's.
 
+## Going on after the game was closed
+A checkpoint lives in the memory of the running game. For the next evening there are the game's own start points. The `main()` of each mission's own file names those where two can go on, each with the flag that the mission raises when it gets there: `maps\_cw3::can_begin_at( "elevator", "lobby_yuri_to_elevator" )`.
+
+- `follow_parts` in `_cw3.gsc` waits for these flags and writes map and start point into `cw3_part`, never back to an earlier part. Begun at a part, that one counts at once. The flags come from the mission and not from the game's list of start points (`maps/_load`), because in many missions the function behind a start point ends at once and would say nothing.
+- `src/parts.c` reads that twice a second and writes it into `cw3coop/parts.ini`, on both PCs, so either of them can host the next time.
+- A mission that is won is taken out as soon as the game says so (`waits_for_the_win`, the game's own `nextmission`), and again when its end has come (`src/saves.c`). The Prologue has the map of Persona Non Grata and must not touch its part; `launch_is_prologue` says which one runs, because the game's own setting is 0 again in the step of the win. In Dust to Dust there are more than four minutes of credits between the two, and who closed the game in them was offered the last scene again (OBSERVED 2026-12-25; since then gone 1.3 seconds after the win, run 2026-12-25-18-42-00).
+- The launcher offers it (`setup_part`) and gives `start = …` to `cw3.ini`. Only what stands in `src/parts.h` is ever offered or written.
+- Only start points that two copies have really played on from are in the list, for a minute or more or to the end of the mission, with both of them moving. (The bank of Eye of the Storm was in it until 2026-12-25 although player one cannot move there.) The flag has to come where the start point begins: raised earlier, Continue skips what lies between; raised later, it sends the two back.
+- `src/launch.c` asks `parts_again` when the line has dropped and the partner is back: the mission begins at the last part of this run, where it was begun when no part was reached, and not at all when it is won. The start point in `cw3.ini` (Continue) counts for the first start only: who picks that mission again gets its beginning. To add one: a line in the mission's file, a line in `src/parts.h`; `content/tests/parts.js` checks that both agree and that the game has the start point and the flag.
+
+STAND-IN: `content/tests/parts.js`, `src/test/test_parts.c`, `test_saves.c`, `test_setup.c`. OBSERVED 2026-12-25 with two test copies: the real launcher, Host, both to the top floor of Dust to Dust, both games closed, Continue and Join: both began at the top floor, no difference between the games (28 checks). And played from the top floor to the credits, both copies wrote down the restaurant, the falling restaurant and the last scene within a second of getting there.
+
 A change to one of the game's scripts goes into `content/patches/<number>.json`: `inserts` puts new instructions at the start of a function, `changes` puts some in place of a few that are there. `take` is written as `node tools/gsc/gsc.js disasm` shows it, has to be there exactly once, and may name a function of the same script.
 
 ## What the game refuses

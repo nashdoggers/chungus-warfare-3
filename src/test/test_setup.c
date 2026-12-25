@@ -202,6 +202,29 @@ static void test_install(void)
     CHECK(ini && strstr(ini, "once = 1\r\n") && strstr(ini, "role = host\r\n") && strstr(ini, "map = some_map\r\n") && strstr(ini, "skill = 2\r\n") && !strstr(ini, "peer"));
     free(ini);
     CHECK(setup_disarm(game) && !setup_is_armed(game) && same(at(L"game\\cw3coop\\winmm.dll"), DLL "new") && !is_file(game, L"cw3coop\\cw3.ini"));
+
+    // go on where they left off
+    put(at(L"game\\zone\\german\\sp_dubai.ff"), "level");
+    CHECK(!setup_part(game, "sp_dubai"));
+    put(at(L"game\\cw3coop\\parts.ini"), "[parts]\r\nsp_dubai=elevator\r\nsp_ny_manhattan=15 broad\r\nhijack=nowhere\r\nlondon=docks_assault\nrole = join\r\ncastle=\xC3\xA4\xE2\x82\xAC\r\n");
+    const Part *part = setup_part(game, "sp_dubai");
+    CHECK(part && !strcmp(part->start, "elevator") && !strcmp(part->words, "the elevator"));
+    CHECK((part = setup_part(game, "sp_ny_manhattan")) != NULL && !strcmp(part->start, "15 broad"));
+    CHECK(!setup_part(game, "hijack") && !setup_part(game, "castle") && !setup_part(game, "sp_berlin") && !setup_part(game, "prologue") && !setup_part(game, "") && !setup_part(at(L"nothing"), "sp_dubai"));
+    p = (Play){.host = 1, .map = "sp_dubai", .skill = 1, .start = "elevator"};
+    CHECK(setup_arm(game, &p, &say));
+    ini = read_file(at(L"game\\cw3coop\\cw3.ini"), NULL);
+    CHECK(ini && strstr(ini, "map = sp_dubai\r\n") && strstr(ini, "start = elevator\r\n"));
+    free(ini);
+    p.start = "";
+    CHECK(setup_arm(game, &p, &say));
+    ini = read_file(at(L"game\\cw3coop\\cw3.ini"), NULL);
+    CHECK(ini && !strstr(ini, "start =") && !strstr(ini, "peer"));
+    free(ini);
+    CHECK(setup_disarm(game));
+    p.start = "elevator\r\nrole = join";
+    CHECK(!setup_arm(game, &p, &say) && wcsstr(say.text, L"Start over") && !setup_is_armed(game));
+
     p = (Play){.host = 0, .peer = "1.2.3.4\nrole = host"};
     CHECK(!setup_arm(game, &p, &say));
     p.peer = "192.168.1.20:28960", p.port = 28970;
@@ -420,13 +443,22 @@ static void test_words(void)
     CHECK(!words_going(game, &host, &say) && SAYS(L"Your friend is not done yet") && !SAYS(L"Space"));
     status("\"role\": \"host\", \"lan\": \"joined\", \"launch\": \"loading sp_dubai\", \"briefing\": \"off\"");
     CHECK(!words_going(game, &host, &say) && !SAYS(L"film") && SAYS(L"loading on both"));
+    // both are back in the lobby: the mission is won, or it begins again
+    status("\"role\": \"host\", \"lan\": \"joined\", \"launch\": \"lobby 2 of 2 sp_dubai won\"");
+    CHECK(!words_going(game, &host, &say) && SAYS(L"You have won") && SAYS(L"press Switch") && !SAYS(L"by itself"));
+    status("\"role\": \"join\", \"lan\": \"joined\", \"launch\": \"lobby 2 of 2 sp_dubai won\"");
+    CHECK(!words_going(game, &guest, &say) && SAYS(L"You have won") && SAYS(L"Your friend picks"));
+    status("\"role\": \"join\", \"lan\": \"joined\", \"launch\": \"lobby 2 of 2 sp_dubai\"");
+    CHECK(!words_going(game, &guest, &say) && SAYS(L"starts by itself") && SAYS(L"your friend has picked one")); // his game may be a new one that knows of no win
+    status("\"role\": \"host\", \"lan\": \"listening\", \"launch\": \"lobby 1 of 2 sp_dubai won\""); // the friend left in the credits
+    CHECK(!words_going(game, &host, &say) && SAYS(L"You have won") && SAYS(L"press Switch") && SAYS(L"presses Join") && !SAYS(L"by itself"));
     // a harmless difference is none for the player
     status("\"role\": \"join\", \"lan\": \"joined\", \"launch\": \"inlevel sp_dubai\", \"sync\": \"first-diff 9 script, nothing else differs\"");
     CHECK(!words_going(game, &guest, &say) && !wcscmp(say.text, L"You are playing Dust to Dust together."));
     status("\"role\": \"join\", \"lan\": \"joined\", \"launch\": \"inlevel sp_dubai\", \"sync\": \"first-diff 9 entities\"");
     CHECK(words_going(game, &guest, &say) && SAYS(L"F9") && !SAYS(L"You are playing"));
     status("\"role\": \"join\", \"lan\": \"connecting\", \"lan_detail\": \"refused: other version\"");
-    CHECK(words_going(game, &guest, &say) && SAYS(L"do not fit together") && SAYS(L"other version") && !SAYS(L"press Host first"));
+    CHECK(words_going(game, &guest, &say) && SAYS(L"do not fit together") && SAYS(L"other version") && !SAYS(L"start his first"));
     status("\"role\": \"join\", \"lan\": \"joined\", \"launch\": \"inlevel sp_dubai\", \"script_patch\": \"maps/a differs\"");
     CHECK(words_going(game, &guest, &say) && SAYS(L"another language than English") && SAYS(L"maps/a differs"));
     status("\"role\": \"host\", \"offline\": \"NO gate 3\", \"lan\": \"joined\"");

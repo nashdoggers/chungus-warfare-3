@@ -48,7 +48,7 @@ const wchar_t *missions_note(int tried)
 
 // Our own words, one line each (ABOUT_ROOM letters fit), and nothing that gives away how it ends.
 static const struct { const char *map; const wchar_t *text; } about[] = {
-    {"prologue", L"Northern India. Soap is badly wounded, and Price needs everybody who can hold a rifle."},
+    {"prologue", L"Northern India. Player one is Soap, badly wounded on a stretcher. Player two is Price at his side."},
     {"sp_ny_manhattan", L"New York under attack. Fight through Wall Street and take out the jammer on the roof of the exchange."},
     {"sp_ny_harbor", L"New York harbor. Dive to a Russian submarine, take its bridge and turn its missiles on its own fleet."},
     {"sp_intro", L"Northern India. Makarov's men have found the safe house. Get Soap out, with an armed robot in front."},

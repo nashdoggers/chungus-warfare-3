@@ -10,6 +10,9 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "west_ending", "reached_station_exit" );
+    maps\_cw3::can_begin_at( "innocent", "do_innocent" );
+
     // for the video; registered now, put on later
     level.player maps\_cw3::body( "body_london_male_b", "head_london_male_a" );
     level.player2 maps\_cw3::body( "body_london_male_c", "head_london_male_b" );

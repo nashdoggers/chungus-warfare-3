@@ -116,6 +116,12 @@ HookResult hook_install(const char *name, void *target, void *mine, void **origi
 HookResult hook_call_site(const char *name, void *site, void *mine, void **original) { (void)name, (void)site, (void)mine, (void)original; return HOOK_OK; }
 const char *hook_result_text(HookResult r) { (void)r; return ""; }
 
+// what parts.c would say
+static const char *again_at = "";
+static int begun;
+const char *parts_again(const char *name) { return strcmp(name, "sp_ny_manhattan") ? "" : again_at; }
+void parts_begin(void) { begun++; }
+
 static void begin(const char *role, int automatic, const char *mission_name, const char *from) // the program starts; the menu is not there yet
 {
     memset(&g, 0, sizeof(g)), memset(keys, 0, sizeof(keys)), memset(texts, 0, sizeof(texts));
@@ -123,7 +129,7 @@ static void begin(const char *role, int automatic, const char *mission_name, con
     g.automatic = automatic, g.map = mission_name, g.start = from, g.lobby_works = 1, g.client = 1;
     g.session_at = g.session, g.running_at = g.running, g.so_at = g.so;
     works = joiner = launches = relaunched_after = auto_done = held = level_prologue = gave_up = 0;
-    want = WANT_NOTHING, phase = AT_START, phase_since = 0, *map = *start = *level = *refusal = 0, init_player_states = NULL;
+    want = WANT_NOTHING, phase = AT_START, phase_since = 0, *map = *start = *level = *began = *refusal = 0, init_player_states = NULL;
     set_wanted(WANT_NOTHING);
     mod_launch.install();
 }
@@ -182,6 +188,43 @@ static void test_host(void)
     CHECK(!strncmp(status_of("last_level"), "sp_ny_manhattan", 15) && g.commands == 2);
     partner(1); wait_ms(6000);
     CHECK(g.commands == 3 && strstr(g.command, "coopLaunch") && IS("coop_mapName", "sp_ny_manhattan"));
+    CHECK(IS("coop_start", "intro")); // no part was reached: as it was started
+
+    // Once more, and this time they had got to a part: there, and not where the settings say.
+    load_level(); level_runs(); wait_ms(1000);
+    CHECK(begun == 2); // each start of a mission forgets what was reached before
+    again_at = "15 broad";
+    g.client = 0, g.running[DVAR_VALUE] = 0, g.party = 1, g.menu = 1; partner(0); wait_ms(10000);
+    partner(1); wait_ms(6000);
+    CHECK(g.commands == 4 && strstr(g.command, "coopLaunch") && IS("coop_start", "15 broad"));
+
+    // And a mission that is won is not begun again by itself. The host can still pick one.
+    load_level(); level_runs(); wait_ms(1000);
+    again_at = NULL;
+    g.client = 0, g.running[DVAR_VALUE] = 0, g.party = 1, g.menu = 1; partner(0); wait_ms(10000);
+    partner(1); wait_ms(30000);
+    CHECK(g.commands == 4 && !strcmp(status_of("launch"), "lobby 2 of 2 sp_ny_manhattan won"));
+    type_in("cw3_host sp_ny_harbor"); wait_ms(6000);
+    CHECK(g.commands == 5 && IS("coop_mapName", "sp_ny_harbor") && IS("coop_start", ""));
+    again_at = "";
+
+    // Continue: the start point in the settings is for the first start. The partner leaves before the next part is reached: there again.
+    begin("host", 1, "sp_dubai", "elevator");
+    menu_up(); wait_ms(3000); partner(1); wait_ms(6000);
+    CHECK(g.commands == 2 && IS("coop_mapName", "sp_dubai") && IS("coop_start", "elevator"));
+    load_level(); level_runs(); wait_ms(1000);
+    g.client = 0, g.running[DVAR_VALUE] = 0, g.party = 1, g.menu = 1; partner(0); wait_ms(10000);
+    partner(1); wait_ms(6000);
+    CHECK(g.commands == 3 && IS("coop_mapName", "sp_dubai") && IS("coop_start", "elevator"));
+    // They go to another mission and pick the first one once more: from its beginning, also when the partner leaves then.
+    load_level(); level_runs(); wait_ms(1000);
+    g.client = 0, g.running[DVAR_VALUE] = 0, g.party = 1, g.menu = 1; partner(0); wait_ms(10000);
+    type_in("cw3_host sp_dubai"); partner(1); wait_ms(6000);
+    CHECK(g.commands == 4 && IS("coop_mapName", "sp_dubai") && IS("coop_start", ""));
+    load_level(); level_runs(); wait_ms(1000);
+    g.client = 0, g.running[DVAR_VALUE] = 0, g.party = 1, g.menu = 1; partner(0); wait_ms(10000);
+    partner(1); wait_ms(6000);
+    CHECK(g.commands == 5 && IS("coop_mapName", "sp_dubai") && IS("coop_start", ""));
 }
 
 static void test_failures(void)

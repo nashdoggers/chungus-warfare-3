@@ -3,6 +3,12 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "courtyard", "courtyard_drones_start" );
+    maps\_cw3::can_begin_at( "regroup", "regroup_dialog_intro_complete" );
+    maps\_cw3::can_begin_at( "maars shed", "regroup_player_moving_down_alleyway" );
+    maps\_cw3::can_begin_at( "maars control", "player_to_maars_control" );
+    maps\_cw3::can_begin_at( "slide", "obj_clear_helicopter_area_complete" );
+
     // the game's own pairs of body and head for this mission: Yuri as the others see him, and one of the loyalists
     level.player maps\_cw3::body( "body_sp_russian_loyalist_d", "head_sp_loyalist_tom_hat_body_d" );
     level.player2 maps\_cw3::body( "body_pmc_africa_assault_a", "head_pmc_africa_c" );
@@ -16,6 +22,7 @@ main()
 after_load()
 {
     level waittill( "load_finished" );
+    level thread the_prologue();
     level thread keep_revive();
     level thread up_for_scenes();
     level thread copy_fades( "black" ); // the opening, before Yuri can see
@@ -25,6 +32,155 @@ after_load()
     level thread robot();
     level thread slide();
 }
+
+// ---- the Prologue, on the same map: player one is Soap on the stretcher, player two is Price beside him ------------------------------
+
+// Seventy seconds without a step or a shot, so player two would only see player one's picture a second time. Price is with Soap in all
+// five shots. The film between two shots covers the whole screen, and in that time the mission puts Price into the next place.
+the_prologue()
+{
+    level endon( "cw3_over" );
+    level endon( "nextmission" );
+
+    if ( !isdefined( level.start_point ) || level.start_point != "intro" )
+        return;
+
+    while ( !isdefined( level.price ) || !isdefined( level.playerbody ) || !isdefined( level.player_rig ) )
+        wait 0.05;
+
+    two = level.player2;
+    two.cw3_own_way = 1; // only this function moves him
+
+    if ( isdefined( two.cw3_ride ) )
+        two maps\_cw3::leave_ride();
+
+    two maps\_cw3::hold();
+    two hideviewmodel();
+    two get_up_and_stay();
+    level.cw3_no_bodies = 1; // the two players' own bodies stand in the middle of it, and an arrow would point from Price to Soap
+    level.cw3_quick_fades = 1; // the white between a film and the next shot is gone in a quarter of a second
+    level thread soaps_head();
+    two thread told_who_he_is();
+    maps\_cw3::say( "is Price beside the stretcher" );
+    eyes = common_scripts\utility::spawn_tag_origin();
+    eyes.angles = ( 0, 0, 0 );
+    picture = undefined;
+
+    for ( ;; )
+    {
+        man = level.price;
+
+        if ( isdefined( man ) )
+        {
+            to = before_his_eyes( man, eyes.angles );
+
+            if ( !isdefined( picture ) || distance( to, picture ) > 60 ) // the next shot, far away
+            {
+                eyes.angles = soap_seen_from( man gettagorigin( "tag_eye" ), eyes.angles );
+                picture = before_his_eyes( man, eyes.angles );
+                eyes.angles = soap_seen_from( picture, eyes.angles );
+                eyes.origin = picture - anglestoup( eyes.angles ) * 60; // his picture is taken 60 units over his feet
+                two unlink();
+                two maps\_cw3::set_down( eyes.origin );
+                two setplayerangles( eyes.angles );
+                two playerlinktodelta( eyes, "tag_origin", 1, 60, 60, 35, 40 );
+                two freezecontrols( 0 ); // he can look around
+            }
+            else
+            {
+                look = soap_seen_from( to, eyes.angles );
+                eyes.angles = ( follows( eyes.angles[0], look[0], 1 ), follows( eyes.angles[1], look[1], 0 ), 0 );
+                picture = before_his_eyes( man, eyes.angles );
+                eyes.origin = picture - anglestoup( eyes.angles ) * 60;
+            }
+        }
+
+        wait 0.05;
+    }
+}
+
+get_up_and_stay()
+{
+    self setstance( "stand" );
+    self allowcrouch( 0 );
+    self allowprone( 0 );
+}
+
+// Price's own head points down the street most of the time, and then Soap is only at the edge of the picture (OBSERVED, run
+// 2026-12-25-19-35-35). So the picture is on Soap's face, and from there the player can look around. Seen from the picture, not from Price's
+// head behind it: so near, that is 20 degrees (OBSERVED, run 2026-12-25-19-43-17). last: the direction when there is no Soap any more.
+soap_seen_from( spot, last )
+{
+    if ( !isdefined( level.cw3_soaps_head ) )
+        return last;
+
+    way = vectortoangles( level.cw3_soaps_head gettagorigin( "j_head" ) - spot );
+    return ( min( 50, max( -20, angleclamp180( way[0] ) ) ), way[1], 0 ); // down there follows() stops 8 degrees short: so Nikolai and the room stay in it
+}
+
+// In front of the eyes in the direction of the picture, or he would look into his own head. He leans over the stretcher and turns his head
+// away from it: 9 units as with Yuri, and his own collar stands in the picture (OBSERVED, run 2026-12-25-19-38-43).
+before_his_eyes( man, angles )
+{
+    return man gettagorigin( "tag_eye" ) + anglestoforward( ( 0, angles[1], 0 ) ) * 15 + ( 0, 0, 3 );
+}
+
+// A head jerks about, and whoever sees through its eyes gets sick: the first 8 degrees are left out, the rest takes its time.
+// The same as in Yuri's head, turned() in maps/_cw3_dubai. tilts: up it goes sooner and faster, because there is less picture above than
+// beside, and when Price straightens up Soap's face was out of it for a second (OBSERVED, run 2026-12-25-20-05-18).
+follows( from, to, tilts )
+{
+    way = angleclamp180( to - from );
+    step = min( 6, ( abs( way ) - 8 ) * 0.15 );
+
+    if ( tilts && way < 0 )
+        step = min( 6, ( abs( way ) - 3 ) * 0.3 );
+
+    if ( step <= 0 )
+        return from;
+
+    if ( way < 0 )
+        return from - step;
+
+    return from + step;
+}
+
+// The body on the stretcher is Soap's own, but nobody but him was ever meant to see it: it has no head, and his hands are the ones that
+// player one sees before his face. Price gets the head to see and not those hands; player one's picture stays as it is.
+soaps_head()
+{
+    level endon( "cw3_over" );
+    body = level.playerbody;
+    head = spawn( "script_model", body gettagorigin( "j_spine4" ) );
+    head setmodel( "head_hero_soap" ); // the map has it for the Soap of Persona Non Grata
+    head linkto( body, "j_spine4", ( 0, 0, 0 ), ( 0, 0, 0 ) );
+    level.cw3_soaps_head = head;
+
+    while ( isdefined( body ) )
+    {
+        head hideonclient( level.player );
+
+        if ( isdefined( level.player_rig ) )
+            level.player_rig hideonclient( level.player2 );
+
+        wait 0.05;
+    }
+
+    head delete();
+}
+
+told_who_he_is()
+{
+    level endon( "cw3_over" );
+    level endon( "nextmission" );
+    wait 5.7; // the mission's black and white screens lie over the first shot so long, counted from when the stretcher is there
+    self maps\_cw3::words( "You are Captain Price." );
+    self.cw3_line.foreground = 1; // over whatever else is drawn
+    wait 4.5;
+    self maps\_cw3::no_words();
+}
+
+// ---- Persona Non Grata -----------------------------------------------------------------------------
 
 // The helicopter over the last street kills player one if he is not in that street a second after it came, and also as soon as
 // anybody walks through the way in behind it. That is meant for a player who runs back. With two it is mostly the other one, who
@@ -414,7 +570,9 @@ copy_fades( color )
 
         time = 0.1;
 
-        if ( his.alpha < seen || isdefined( level.cw3_slow_fades ) )
+        if ( isdefined( level.cw3_quick_fades ) )
+            time = 0.25;
+        else if ( his.alpha < seen || isdefined( level.cw3_slow_fades ) )
             time = 2;
 
         seen = his.alpha;

@@ -10,6 +10,8 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "medic", "soap_on_table" );
+
     level.player maps\_cw3::body( "body_price_europe_assault_cc", "head_prague_civ_hero_male_a" );
     level.player2 maps\_cw3::body( "body_tf141_assault_a", "head_prague_civ_hero_male_c" );
     level.coop_incap_weapon = "p99"; // a downed player's pistol; the usual one is not loaded here

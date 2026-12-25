@@ -10,6 +10,8 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "start_ac130", "FLAG_start_ac130" );
+
     level.player maps\_cw3::body( "body_delta_elite_assault_aa", "head_delta_elite_a" );
     level.player2 maps\_cw3::body( "body_delta_elite_assault_bb", "head_delta_elite_c" );
     level.coop_incap_weapon = "usp_no_knife"; // a downed player's pistol; the usual one is not loaded here

@@ -74,6 +74,7 @@ static Phase phase;
 static ULONGLONG phase_since, next_try, ready_since, told_at, resend_at;
 static int tries, launches, launch_sent, relaunched_after;
 static char map[64], start[80], level[64]; // what to host; level: the map that runs or ran last
+static char began[80];                     // the start point that map was begun at
 static int level_prologue;                 // that map was the prologue
 static ULONGLONG level_since;
 static int auto_done, held;
@@ -158,17 +159,20 @@ static void launch_map_hook(int client)
     // Without god it stays as it is: with dev = 1 on one PC only, "0" here and "" there would count as a difference.
     if (cfg_int("dev", 0) && *client_state == 0 && (cfg_int("god", 0) || *dvar_get("cw3_god"))) dvar_set("cw3_god", cfg_int("god", 0) ? "1" : "0");
     level_prologue = 0;
+    *began = 0;
     if (!so) {
         // Campaign maps don't use coop_start, so the host sends the start point in it: it is in the message that is repeated
         // until it arrives, while the heartbeat with "start" may get lost.
         const char *from = dvar_get("coop_start");
         level_prologue = !_strnicmp(from, PROLOGUE, sizeof(PROLOGUE) - 1);
         if (level_prologue) from += sizeof(PROLOGUE) - 1;
-        dvar_set("start", _strnicmp(from, "so_", 3) ? from : "");
+        if (_strnicmp(from, "so_", 3)) strncpy_s(began, sizeof(began), from, _TRUNCATE);
+        dvar_set("start", began);
         dvar_set("prologue_select", level_prologue ? "1" : "0");
         make_readable("start");
         make_readable("prologue_select");
     }
+    parts_begin();
     strncpy_s(level, sizeof(level), name, _TRUNCATE);
     phase = AT_LOADING;
     phase_since = level_since = resend_at = GetTickCount64();
@@ -262,11 +266,15 @@ static void begin_host(const char *name, int prologue, const char *from)
     log_printf("launch: host %s (%s), start point \"%s\"", map, m ? m->title : "not from the campaign", from);
 }
 
-// The start point in cw3.ini belongs to the mission in cw3.ini.
+int launch_is_prologue(void) { return level_prologue; }
+
+// The start point in cw3.ini belongs to the mission in cw3.ini, and only to the first start: it is where Continue goes on. Whoever picks that
+// mission again later in the same evening wants its beginning.
 static const char *start_for(const char *name, int prologue)
 {
     const char *own = cfg_str("map", DEFAULT_MAP), *usual = _stricmp(name, DEFAULT_MAP) ? "" : cfg_int("opening", OPENING) ? OPENING_START : DEFAULT_START;
     const Mission *m = mission_named(own);
+    if (launches) return usual;
     return !_stricmp(m ? m->map : own, name) && (m ? m->prologue : 0) == prologue ? cfg_str("start", usual) : usual;
 }
 
@@ -454,13 +462,16 @@ static void skip_opening(void)
     con_exec("fast_restart");
 }
 
+// Both are back in the lobby and the mission it stands for is won: nothing begins by itself (see the partner who is back, above).
+static int stays_won(void) { return launches && *level && !_stricmp(dvar_get("coop_mapName"), level) && !parts_again(level); }
+
 static void frame(void)
 {
     if (!works) return;
     const ULONGLONG now = GetTickCount64();
     const Phase next = look(now);
     if (next != phase) enter(next, now);
-    if (phase == AT_LOBBY && !gave_up && !*refusal) status_set("launch", "lobby %d of 2 %s", members(), dvar_get("coop_mapName"));
+    if (phase == AT_LOBBY && !gave_up && !*refusal) status_set("launch", "lobby %d of 2 %s%s", members(), dvar_get("coop_mapName"), stays_won() ? " won" : "");
     if (phase == AT_LOADING) while_loading(now);
     if (phase == AT_LEVEL && *coop_active && *specialops && !is_so(level) && (*specialops)[DVAR_VALUE]) { // MW2's partner had this happen
         (*specialops)[DVAR_VALUE] = 0;
@@ -477,14 +488,16 @@ static void frame(void)
         log_printf("launch: the host has closed the lobby");
         set_wanted(WANT_LEAVE);
     }
-    // The partner was gone and is back in the lobby: play the last mission again. A launch that failed is not tried again.
+    // The partner was gone and is back in the lobby: play the last mission again, from the part the two were in. A launch that failed is not
+    // tried again, and a mission that is won is not played once more: the host picks another one.
     if (!joiner && want == WANT_NOTHING && phase == AT_LOBBY && launches && launches != relaunched_after && now - phase_since > 3000
         && cfg_int("auto", 0) == 1 && *level && !*refusal && Party_IsReadyToLaunch()) {
         char again[64];
         relaunched_after = launches;
         strcpy_s(again, sizeof(again), level);
-        log_printf("launch: the partner is back");
-        begin_host(again, level_prologue, start_for(again, level_prologue));
+        const char *part = parts_again(again);
+        log_printf("launch: the partner is back%s", part ? "" : ", but this mission is won");
+        if (part) begin_host(again, level_prologue, *part ? part : began);
     }
     if (phase == AT_ENDED && want != WANT_LEAVE) return;
     switch (want) {

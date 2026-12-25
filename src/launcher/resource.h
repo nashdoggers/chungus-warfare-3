@@ -28,6 +28,7 @@
 #define IDC_NETWORK 127
 #define IDC_HELP_TEXT 128
 #define IDC_ABOUT 129
+#define IDC_CONTINUE 130
 #define IDC_FIRST IDC_FOLDER // (all of them in a row)
-#define IDC_LAST IDC_ABOUT
+#define IDC_LAST IDC_CONTINUE
 #define PNG_LOGO 200

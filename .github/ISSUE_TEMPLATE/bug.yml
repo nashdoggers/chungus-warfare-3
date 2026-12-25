@@ -28,7 +28,7 @@ body:
     attributes:
       label: Version of the mod
       description: It is in the title of our program's window.
-      placeholder: "for example 0.6.1"
+      placeholder: "for example 0.7.0"
     validations:
       required: true
 

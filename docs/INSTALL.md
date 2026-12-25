@@ -105,9 +105,11 @@ Our program never asks for a password or for administrator rights.
 - **Another mission:** the first player goes to our program with Alt+Tab, picks the mission and
   presses **Switch**. It takes both of you there.
 - **The same mission from its beginning, or Switch does nothing:** both close the game. Then start
-  with Host and Join as before.
-- **You want to stop:** close the game. Checkpoints last only as long as the game runs. Next time the
-  mission starts at its beginning.
+  with Host and Join as before. If the button is called **Continue**, press **Start over** beside it.
+- **You want to stop, or the game crashed:** close the game. Next time the first player picks the same
+  mission and presses **Continue**. The line below its title says where you begin: at the last large
+  part you reached, not at the last checkpoint. The friend joins as always. If you had not come that
+  far, there is only **Host this mission**, and it starts at the beginning.
 
 ## What works
 State of 24 December 2026.
@@ -132,7 +134,7 @@ badly, stop halfway or crash.
 ## If something goes wrong
 - **"This is another version of the game":** the mod knows only one version of the game. Let Steam
   update it and check its files. If that does not help, the mod needs a new version too.
-- **The second player finds nobody:** has the first one pressed Host first? Is it the right address?
+- **The second player finds nobody:** has the first one started the game with Host or Continue? Is it the right address?
   Did Windows ask about the network, on either PC? To allow it later: Windows Security, Firewall &
   network protection, Allow an app through firewall, Change settings. The game is in that list as
   "iw5sp" or as "Call of Duty: Modern Warfare 3 (2011)", perhaps as both. Tick it under Private, and
@@ -143,8 +145,9 @@ badly, stop halfway or crash.
   when one of you switches to another window with Alt+Tab while the game is in full screen. Both
   choose **Windowed (no border)** in the video settings of the game.
 - **You are stuck:** hold use and melee for three seconds to jump to your partner. If the mission
-  still does not go on, both close the game, then Host and Join again.
-- **The game crashed:** both close the game, then Host and Join again.
+  still does not go on, do the same as after a crash.
+- **The game crashed:** both close the game. The first player presses **Continue**, or **Host this
+  mission** if there is no Continue. The second one presses **Join**.
 - **Something else, or it happens again:** send the file `cw3coop.log` to the people who
   make the mod, best from both PCs, and say which mission it was and where. To find it, in Steam:
   right-click the game, Manage, Browse local files, folder `cw3coop`.

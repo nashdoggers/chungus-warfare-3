@@ -5,6 +5,7 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <stdint.h>
+#include "../parts.h"
 
 #define PATH_ROOM 1024
 #define TEXT_ROOM 1600
@@ -33,12 +34,14 @@ typedef struct {
     int host;            // else join
     const char *map;     // host
     int skill;           // host, 0 to 3
+    const char *start;   // host, the start point to go on at; NULL or "" for the beginning
     const char *peer;    // join, ip or ip:port
     int port;            // our own UDP port, 0 = the usual one
     const char *extra;   // more lines for cw3.ini, for tests; may be NULL
 } Play;
 
 int setup_has_mission(const wchar_t *folder, const char *map);
+const Part *setup_part(const wchar_t *folder, const char *map); // how far the two got there the last time, NULL: go on at the beginning
 int setup_arm(const wchar_t *folder, const Play *play, Say *say); // writes cw3.ini and puts the DLL next to the game
 int setup_is_armed(const wchar_t *folder);                        // the DLL is still next to the game
 int setup_switch(const wchar_t *folder, const char *map, Say *say); // the running game takes both players to this mission

@@ -24,6 +24,7 @@ These need no Steam, no window and little memory. Run them after every change.
 | `src/test/test_scripts.c` | which script a mission gets: whole ones, patches, damaged ones, no room, the wrong game version; a game that writes into every script it loads |
 | `src/test/test_delta.c` | the patches themselves |
 | `src/test/test_log.c` | 36,000 lines from six threads at once: none lost, none out of order, also when the program ends right after |
+| `src/test/test_parts.c` | how far the two got: written down once for each part, taken out when the mission is won, nothing the launcher could not offer |
 | `src/test/test_setup.c` | the launcher's install, update and remove in a throwaway folder |
 | `src/test/test_launch.c` | the way from the menu into a mission, once as the host and once as the joiner; a typed name; the partner gone and back |
 | `content/tests/rules.js` | rules for all scripts: no question that only one PC can answer, every mission has its script |
@@ -31,6 +32,7 @@ These need no Steam, no window and little memory. Run them after every change.
 | `content/tests/strict.js` | the stand-in refuses what the game refuses (`docs/SCRIPTS.md`, "What the game refuses") and goes on afterwards as the game does |
 | `content/tests/types.js` | reads all our scripts without running them and finds the same mistakes, also in lines that no test reaches |
 | `content/tests/names.js` | every body, head and weapon our scripts name is loaded with that mission |
+| `content/tests/parts.js` | the parts where two can go on: the same in the scripts, the launcher and the game, and said at the right moment |
 | the other files in `content/tests` | the missions, scene by scene |
 
 The tests of the scripts need the table of script names: make a folder `local`, then once `node tools/gsc/make-names.js`. `content/test.js` also reads the game's own scripts, from copy A in `local/game.json` ([Settings](#settings)) or from a folder of the game that you name behind it.
@@ -198,7 +200,7 @@ Other commands: `shot`, `cmd`, `log`, `status`, `stop`.
 Exit codes: 1 the test failed or a message box is open, 3 nothing was started because it is busy (try later), 4 nothing was started because the game would not find Steam.
 
 ## "Steam must be running to play this game."
-Steam has to be running and signed in. OBSERVED 2026-12-23: an unmodified copy that is started from its own folder can still end with this text, because newer Steam clients no longer leave the note in Windows that old games look for. `start` reads that note and changes nothing: when it is missing, the copy is not started (exit code 4). A game started through Steam is not concerned.
+Steam has to be running and signed in. OBSERVED 2026-12-23: an unmodified copy that is started from its own folder can still end with this text, because newer Steam clients no longer leave the note in Windows that old games look for. `start` reads that note and changes nothing: when it is missing, or when it names a Steam that has ended (each start of Steam gets another number), the copy is not started (exit code 4). Putting the right number there is a change outside of the two copies: the owner of the PC is asked each time, and the old number is kept. A game started through Steam is not concerned.
 
 ## What it takes care of
 - **One test at a time.** The lock is `local/gametests/slots/game.lock` (`name/test pid=... since=...`). A lock is only cleared when its process is dead.

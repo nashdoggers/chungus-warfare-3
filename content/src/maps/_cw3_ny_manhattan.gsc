@@ -9,6 +9,11 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "15 broad", "obj_follow_through_buildings_given" );
+    maps\_cw3::can_begin_at( "stock exchange", "obj_follow_to_roof_given" );
+    maps\_cw3::can_begin_at( "jammer", "obj_jammer_given" );
+    maps\_cw3::can_begin_at( "hind ride", "entering_hind" );
+
     level.no_friendly_fire_penalty = 1; // the mission counts hits on friends for player one only; Spec Ops switches it off too
     remove_backtrack_zones();
     take_zone( "backtrack_warn" ); // "turn around": the mission tells player one, also when the other one has run ahead. Nobody is told now; nothing happens to who goes there

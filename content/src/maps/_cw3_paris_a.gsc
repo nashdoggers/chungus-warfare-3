@@ -3,6 +3,8 @@
 
 main()
 {
+    maps\_cw3::can_begin_at( "restaurant_approach", "flag_bookstore_exit_start" );
+
     // the game's own pairs of body and head for this mission, both with the gas mask
     level.player maps\_cw3::body( "body_delta_elite_shotgun_a", "head_hero_grinch_gasmask_delta" );
     level.player2 maps\_cw3::body( "body_hero_sandman_delta", "head_hero_sandman_gasmask" );

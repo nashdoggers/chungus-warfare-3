@@ -1,6 +1,6 @@
 # Known issues
 
-For version 0.6.1, state of 25 December 2026.
+For version 0.7.0, state of 25 December 2026.
 
 "Seen" means that somebody saw it in the running game. "Test program" means two copies of the game on one PC, steered by a program, mostly with players who cannot die.
 
@@ -14,13 +14,14 @@ For version 0.6.1, state of 25 December 2026.
 - **Some scenes are made for one player.** In most of them player two walks about freely. In others he looks through player one's eyes for a while.
 - **Hunter Killer:** player one steers the diving sled, player two follows him on his own. If player one gets stuck or stays behind, the mission fails for both.
 - **Return to Sender:** near the end of the way up, both have to jump to a rope below a helicopter. The test program caught it in one run and missed it in another. Run at it and jump.
-- **Scorched Earth:** when player two flies the plane, his gun does no damage. The air strike itself destroys the tank.
+- **Scorched Earth:** when player two flies the plane, his gun kills soldiers on foot. It does not hurt the tank; the air strike itself destroys that.
+- **The prologue** is one film of about 70 seconds. Nobody walks or shoots in it. Player one sees it as Soap, player two as Captain Price.
 - Davis Family Vacation has a disturbing scene. Alone the game lets you skip it. For two players it always plays.
 - A mission can take up to two minutes to load, longer on a slow disk. The slower PC decides.
 
 ## Checkpoints and progress
 
-- **Checkpoints last only while the game runs.** When you close it, the mission starts from its beginning next time.
+- **Checkpoints last only while the game runs.** When you close it, the launcher offers **Continue** next time: it begins at the last large part of the mission that you reached. Short of the first such part, the mission starts from its beginning. The prologue has no such parts.
 - Nothing from a co-op game counts for your own campaign: no saved game, no progress, no achievement.
 - If you fail again within seconds after a checkpoint, three times in a row, the mission starts from its beginning.
 

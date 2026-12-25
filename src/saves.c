@@ -602,8 +602,11 @@ static void check_exit_hook(void)
     if (!level.asked_next && *next_map && !strcmp(current_map(), "sp_dubai") && !strcmp(next_map, "sp_intro")) *next_map = 0;
     if (*exit_time && now > *exit_time) {
         if (*exit_failed) *exit_time = *exit_success = 0, fail("the mission says so");
-        else if (*next_map) { go_to_next(); return; }
-        else *exit_success = 0; // after the last mission: no victory screen, the game ends the session for both
+        else {
+            if (!level.asked_next) parts_over(current_map()); // (else somebody went to another mission in the middle of this one)
+            if (*next_map) { go_to_next(); return; }
+            *exit_success = 0; // after the last mission: no victory screen, the game ends the session for both
+        }
     }
     if (level.fail_at) {
         *exit_failed = *exit_requested = 0;
