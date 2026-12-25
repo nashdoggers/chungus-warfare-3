@@ -1,6 +1,6 @@
 # Known issues
 
-For version 0.6.0, state of 24 December 2026.
+For version 0.6.1, state of 25 December 2026.
 
 "Seen" means that somebody saw it in the running game. "Test program" means two copies of the game on one PC, steered by a program, mostly with players who cannot die.
 
@@ -9,7 +9,7 @@ For version 0.6.0, state of 24 December 2026.
 - **Only five missions were finished by two people:** Hunter Killer, Persona Non Grata, Turbulence, Blood Brothers and Dust to Dust. They are marked "fully working". They played them with version 0.5.2, one time each. Faults they met there are mended since, but nobody has played these missions again with this version.
 - Black Tuesday, Iron Lady, Back on the Grid and Stronghold were begun by two people, but not finished. In the launcher they are marked "partially tested".
 - **In all other missions there was only the test program,** a few minutes in each. They are marked "not tested". They may start badly, stop halfway or crash. Nobody has played the whole campaign with the mod.
-- **Short pauses:** the picture can stand still for a second or two, on both PCs at once. In one run through Dust to Dust there were nine such pauses, 15 seconds in all.
+- **Short pauses:** the picture can stand still for a second or two, on both PCs at once. In one run through Dust to Dust there were nine such pauses, 15 seconds in all. Switching windows with Alt+Tab in full screen causes some of them, so both of you should choose "Windowed (no border)" in the game's video settings.
 - **Your bullets can hurt your partner.** In a few places where you share a seat or a path they don't.
 - **Some scenes are made for one player.** In most of them player two walks about freely. In others he looks through player one's eyes for a while.
 - **Hunter Killer:** player one steers the diving sled, player two follows him on his own. If player one gets stuck or stays behind, the mission fails for both.

@@ -2,8 +2,9 @@
 smaller headings than ##, and lines under 100 characters: some versions of Notepad do not wrap them. -->
 # Play the MW3 campaign together
 
-Chungus Warfare 3 is a free, unofficial fan mod. Two players play the campaign of
-Call of Duty: Modern Warfare 3 (2011) together, on two PCs.
+This is the Modern Warfare 3 Campaign Co-op Mod, a free, unofficial fan mod. Two players play the
+campaign of Call of Duty: Modern Warfare 3 (2011) together, on two PCs. The program you start is
+called Chungus Warfare 3.
 
 It is an early test version. Two people have finished five missions together so far.
 **Nobody has played the whole campaign with it yet.** What was tried: see "What works".
@@ -19,7 +20,8 @@ It is not connected to Activision, to the studios that made the game, or to Valv
 - A friend you trust. See "Safety".
 - If you live in different homes: a VPN program. See the part about it below.
 
-Get the mod only from the people who make it or from their own page, not from a copy elsewhere.
+Get the mod only from its own page, not from a copy elsewhere:
+https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod
 
 ## Install, on both PCs
 1. Start the campaign once from Steam, without the mod, until you see its main menu. Then close it.
@@ -123,7 +125,9 @@ State of 24 December 2026.
   players it always plays. It comes by itself after Mind the Gap.
 - **Not seen in the game yet:** the jump to your partner.
 
-Every mission except Black Tuesday is an experiment. It may start badly, stop halfway or crash.
+In the list of our program each mission has a tag. "Fully working" are the five that two people have
+finished, "Partially tested" the four they have begun. All others are "Not tested": they may start
+badly, stop halfway or crash.
 
 ## If something goes wrong
 - **"This is another version of the game":** the mod knows only one version of the game. Let Steam
@@ -135,6 +139,9 @@ Every mission except Black Tuesday is an experiment. It may start badly, stop ha
   with a VPN under Public too.
 - **"The two PCs do not fit together":** most likely one of you has an older version. Both close the
   game and install from the same zip file. See "Update from an older version".
+- **The picture stands still for a second or two:** the two games wait for each other. It happens
+  when one of you switches to another window with Alt+Tab while the game is in full screen. Both
+  choose **Windowed (no border)** in the video settings of the game.
 - **You are stuck:** hold use and melee for three seconds to jump to your partner. If the mission
   still does not go on, both close the game, then Host and Join again.
 - **The game crashed:** both close the game, then Host and Join again.

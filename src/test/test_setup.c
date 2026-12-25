@@ -104,6 +104,48 @@ static void test_find(void)
 static const char *const first[] = {"winmm.dll", DLL, "scripts/maps/a.gscbin", "script a", "scripts/224.cw3patch", "patch 224", "licences.txt", "words", NULL};
 static const char *const second[] = {"winmm.dll", DLL "new", "scripts/maps/b.gscbin", "script b", "scripts/224.cw3patch", "patch 224 new", "licences.txt", "words", NULL};
 
+// Another program has a file open, as a virus scanner has it for a moment.
+typedef struct { HANDLE file; DWORD ms; } Held;
+static DWORD WINAPI let_go_later(void *p) { Held *h = p; Sleep(h->ms); CloseHandle(h->file); return 0; }
+static HANDLE hold(Held *h, const wchar_t *path, DWORD ms)
+{
+    *h = (Held){CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL), ms};
+    CHECK(h->file != INVALID_HANDLE_VALUE);
+    return CreateThread(NULL, 0, let_go_later, h, 0, NULL);
+}
+
+static void test_held_files(void)
+{
+    static char build[65];
+    Say say = {L""};
+    Held h;
+    HANDLE t;
+    Play p = {.host = 1, .map = "some_map"};
+    wchar_t game[PATH_ROOM], one[PATH_ROOM];
+    wcscpy_s(game, PATH_ROOM, at(L"held")), wcscpy_s(one, PATH_ROOM, at(L"held one"));
+    package(L"held one", "1.0", first);
+    put(at(L"held\\iw5sp.exe"), "the game");
+    put(at(L"held\\zone\\english\\some_map.ff"), "level");
+    hash_data("the game", 8, build);
+    setup_build = build, setup_build_size = 8;
+    CHECK(setup_install(game, one, &say));
+    t = hold(&h, at(L"held\\cw3coop\\winmm.dll"), 400);
+    CHECK(setup_install(game, one, &say) && same(at(L"held\\cw3coop\\winmm.dll"), DLL));
+    WaitForSingleObject(t, INFINITE), CloseHandle(t);
+    t = hold(&h, at(L"held\\cw3coop\\winmm.dll"), 400);
+    CHECK(setup_arm(game, &p, &say) && setup_is_armed(game));
+    WaitForSingleObject(t, INFINITE), CloseHandle(t);
+    CHECK(setup_disarm(game));
+    t = hold(&h, at(L"held\\cw3coop\\scripts\\maps\\a.gscbin"), 400);
+    CHECK(setup_remove(game, &say) && !is_file(game, L"cw3coop\\scripts\\maps\\a.gscbin"));
+    WaitForSingleObject(t, INFINITE), CloseHandle(t);
+    CHECK(setup_install(game, one, &say));
+    t = hold(&h, at(L"held\\cw3coop\\winmm.dll"), 3500); // for good: it says so, and does not hang
+    const ULONGLONG since = GetTickCount64();
+    CHECK(!setup_install(game, one, &say) && wcsstr(say.text, L"winmm.dll cannot be written") && GetTickCount64() - since < 3000);
+    WaitForSingleObject(t, INFINITE), CloseHandle(t);
+}
+
 static void test_install(void)
 {
     static char build[65];
@@ -537,6 +579,7 @@ int wmain(void)
     if (!CreateDirectoryW(root, NULL)) { printf("no folder for the test\n"); return 2; }
     test_find();
     test_install();
+    test_held_files();
     test_network();
     test_search();
     test_start();

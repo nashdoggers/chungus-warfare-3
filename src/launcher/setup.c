@@ -76,16 +76,44 @@ static char *read_file(const wchar_t *path, size_t *size)
     return data;
 }
 
+// A virus scanner opens every file that was just written, for a moment, and so long nobody can replace or delete it. After a call that
+// failed: 1 when it is worth another try. The error stays as it is otherwise.
+static int once_more(ULONGLONG since)
+{
+    const DWORD error = GetLastError();
+    if ((error != ERROR_SHARING_VIOLATION && error != ERROR_ACCESS_DENIED && error != ERROR_LOCK_VIOLATION && error != ERROR_USER_MAPPED_FILE) || GetTickCount64() - since > 1500) return 0;
+    Sleep(50);
+    return 1;
+}
+
+static int move_file(const wchar_t *from, const wchar_t *to, DWORD how)
+{
+    const ULONGLONG since = GetTickCount64();
+    int ok;
+    while (!(ok = MoveFileExW(from, to, how) != 0) && once_more(since)) {}
+    return ok;
+}
+
+static int delete_file(const wchar_t *path)
+{
+    const ULONGLONG since = GetTickCount64();
+    int ok;
+    while (!(ok = DeleteFileW(path) != 0) && once_more(since)) {}
+    return ok;
+}
+
 static int write_file(const wchar_t *path, const char *data, size_t size) // next to it first, so there is never half a file
 {
     wchar_t fresh[PATH_ROOM];
     DWORD written = 0;
+    const ULONGLONG since = GetTickCount64();
     if (_snwprintf_s(fresh, PATH_ROOM, _TRUNCATE, L"%s.new", path) < 0) return 0;
-    HANDLE f = CreateFileW(fresh, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    HANDLE f;
+    while ((f = CreateFileW(fresh, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL)) == INVALID_HANDLE_VALUE && once_more(since)) {}
     if (f == INVALID_HANDLE_VALUE) return 0;
     const int ok = WriteFile(f, data, (DWORD)size, &written, NULL) && written == size;
     CloseHandle(f);
-    if (ok && MoveFileExW(fresh, path, MOVEFILE_REPLACE_EXISTING)) return 1;
+    if (ok && move_file(fresh, path, MOVEFILE_REPLACE_EXISTING)) return 1;
     const DWORD error = GetLastError();
     DeleteFileW(fresh);
     SetLastError(error);
@@ -459,7 +487,7 @@ int setup_install(const wchar_t *folder, const wchar_t *package, Say *say)
         // The list goes first, with the old files too: an installation that breaks off can still be removed.
         if (!error && !write_list(folder, &want, &was)) error = GetLastError();
         if (error) ok = tell(say, 0, L"The game's folder cannot be written to: %s", reason(error));
-        if (ok && is_file(folder, ACTIVE) && join(to, folder, ACTIVE) && !DeleteFileW(to)) ok = tell(say, 0, L"The old winmm.dll of the mod cannot be removed: %s", reason(GetLastError()));
+        if (ok && is_file(folder, ACTIVE) && join(to, folder, ACTIVE) && !delete_file(to)) ok = tell(say, 0, L"The old winmm.dll of the mod cannot be removed: %s", reason(GetLastError()));
         for (int i = 0; ok && i < want.count; i++) {
             error = make_folders(folder, want.file[i].path);
             if (!error && (!place(to, folder, want.file[i].path) || !write_file(to, data[i], size[i]))) error = GetLastError();
@@ -497,7 +525,7 @@ int setup_remove(const wchar_t *folder, Say *say)
     if (attributes(folder, L"cw3coop") == INVALID_FILE_ATTRIBUTES && !is_file(folder, ACTIVE)) return tell(say, 1, L"The mod is not installed there.");
     if (is_file(folder, ACTIVE) && join(path, folder, ACTIVE)) {
         if (!is_our_dll(path)) other = 1;
-        else if (!DeleteFileW(path)) return tell(say, 0, L"winmm.dll cannot be removed: %s", reason(GetLastError()));
+        else if (!delete_file(path)) return tell(say, 0, L"winmm.dll cannot be removed: %s", reason(GetLastError()));
     }
     const int listed = read_list(folder, LIST, &was);
     for (int i = 0; i < was.count; i++) {
@@ -507,7 +535,7 @@ int setup_remove(const wchar_t *folder, Say *say)
         if (!file_sum(path, sum)) continue; // already gone
         int same = 0; // (a broken-off update has two lines for one file)
         for (int k = 0; k < was.count && !same; k++) same = !_stricmp(was.file[k].path, was.file[i].path) && !strcmp(was.file[k].sum, sum);
-        if (same && DeleteFileW(path)) continue;
+        if (same && delete_file(path)) continue;
         count++;
         if (wcslen(left) < 450) { swprintf_s(name, ARRAYSIZE(name), same ? L"\n%S (in use)" : L"\n%S (somebody changed it)", was.file[i].path); wcscat_s(left, ARRAYSIZE(left), name); }
     }
@@ -572,7 +600,7 @@ int setup_arm(const wchar_t *folder, const Play *play, Say *say)
     // What an earlier game left would be shown as the state of the new one.
     if (join(path, folder, L"cw3coop\\status.json")) DeleteFileW(path);
     if (!join(path, folder, L"cw3coop\\cw3.ini") || !write_file(path, ini, n)) return tell(say, 0, L"cw3.ini cannot be written: %s", reason(GetLastError()));
-    if (!join(active, folder, ACTIVE) || !join(parked, folder, PARKED) || !MoveFileExW(parked, active, 0)) return tell(say, 0, L"The mod's winmm.dll cannot be put next to the game: %s", reason(GetLastError()));
+    if (!join(active, folder, ACTIVE) || !join(parked, folder, PARKED) || !move_file(parked, active, 0)) return tell(say, 0, L"The mod's winmm.dll cannot be put next to the game: %s", reason(GetLastError()));
     return 1;
 }
 

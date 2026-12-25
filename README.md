@@ -50,6 +50,8 @@ You both need Windows 11, your own copy of the game on Steam, and the same versi
 
 **Not in the same house?** The mod currently works over LAN connections only. We use [Radmin VPN](https://www.radmin-vpn.com/), which is free and makes your two PCs act as if they were on the same network. Type in the address that Radmin VPN shows for player one. Don't open a port on your router.
 
+**Getting short freezes?** Set the game to **Windowed (no border)** in its video settings, on both PCs. Alt+Tab in full screen makes both games pause.
+
 Step-by-step help is in the [full guide](docs/INSTALL.md).
 
 ## Which missions work
