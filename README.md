@@ -36,6 +36,19 @@ Player two isn't just a second gun. Many missions give them their own part:
 | <img src="docs/pictures/icon-drone.png" width="48" height="48" alt=""> | **Down the Rabbit Hole** | Steers the **drone** and fires its missiles | ⚪&nbsp;Not&nbsp;tested |
 | <img src="docs/pictures/icon-tank.png" width="48" height="48" alt=""> | **Goalpost** | Fires the **tank's** main gun | ⚪&nbsp;Not&nbsp;tested |
 
+What player two sees, from our test runs:
+
+![Dust to Dust: player two is Yuri, aiming at Makarov](docs/pictures/dust-to-dust.jpg)
+*Dust to Dust: player two is Yuri.*
+
+| Iron Lady: the AC-130 | Goalpost: the tank |
+|---|---|
+| ![The targeting screen of the AC-130 above Paris](docs/pictures/iron-lady.jpg) | ![On top of the tank, its main gun has just fired](docs/pictures/goalpost.jpg) |
+
+| Down the Rabbit Hole: the drone | Scorched Earth: the A-10 |
+|---|---|
+| ![The view of the drone above the mine, enemies marked in red](docs/pictures/rabbit-hole.jpg) | ![The gunsight of the A-10 above a street in Berlin](docs/pictures/scorched-earth.jpg) |
+
 In every mission:
 
 - Revive each other when one of you goes down.
