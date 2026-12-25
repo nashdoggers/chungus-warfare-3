@@ -1,8 +1,17 @@
-# Modern Warfare 3 Campaign Co-op Mod
+<h1 align="center"><img src="docs/pictures/banner.png" alt="Modern Warfare 3 Campaign Co-op Mod" width="100%"></h1>
 
-Play the campaign of Call of Duty: Modern Warfare 3 (2011) with a friend.
+<p align="center">
+  <a href="https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/releases/latest"><img src="https://img.shields.io/github/v/release/nashdoggers/modern-warfare-3-campaign-coop-mod?style=for-the-badge&label=download&labelColor=171c1b&color=537228" alt="Download the latest version"></a>
+  <img src="https://img.shields.io/badge/players-2-333d3b?style=for-the-badge&labelColor=171c1b" alt="Two players">
+  <img src="https://img.shields.io/badge/windows-11-333d3b?style=for-the-badge&labelColor=171c1b" alt="Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-333d3b?style=for-the-badge&labelColor=171c1b" alt="MIT licence"></a>
+</p>
 
-**[Download](https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/releases)** · [Known issues](KNOWN-ISSUES.md) · [Report a bug](https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/issues/new/choose)
+<p align="center">
+  <b><a href="#install">Install</a> · <a href="#play">Play</a> · <a href="#which-missions-work">Which missions work</a> · <a href="KNOWN-ISSUES.md">Known issues</a> · <a href="https://github.com/nashdoggers/modern-warfare-3-campaign-coop-mod/issues/new/choose">Report a bug</a></b>
+</p>
+
+Play the campaign of Call of Duty: Modern Warfare 3 (2011) with a friend, each on your own PC.
 
 > **Early test version.** Five missions have been finished by two people. Nobody has played the whole campaign with it yet, so expect bugs.
 
@@ -17,15 +26,15 @@ Play the campaign of Call of Duty: Modern Warfare 3 (2011) with a friend.
 
 Player two isn't just a second gun. Many missions give them their own part:
 
-| Mission | What player two does | Status |
-|---|---|---|
-| **Dust to Dust** | Plays as **Yuri** for the whole mission, next to Price, right up to the showdown with Makarov | Fully working |
-| **Iron Lady** | Second gunner in the **AC-130**, with their own guns, zoom and targeting screen | Partially tested |
-| **Hunter Killer** | Rides their own diving sled, and you turn the two missile keys together | Fully working |
-| **Turbulence** | Floats through the zero gravity fight on the plane with you | Fully working |
-| **Scorched Earth** | Flies the **A-10** strafing runs | Not tested |
-| **Down the Rabbit Hole** | Steers the **drone** and fires its missiles | Not tested |
-| **Goalpost** | Fires the **tank's** main gun | Not tested |
+| | Mission | What player two does | Status |
+|---|---|---|---|
+| <img src="docs/pictures/icon-eyes.png" width="48" height="48" alt=""> | **Dust to Dust** | Plays as **Yuri** for the whole mission, next to Price, right up to the showdown with Makarov | 🟢&nbsp;Fully&nbsp;working |
+| <img src="docs/pictures/icon-gunner.png" width="48" height="48" alt=""> | **Iron Lady** | Second gunner in the **AC-130**, with their own guns, zoom and targeting screen | 🟡&nbsp;Partially&nbsp;tested |
+| <img src="docs/pictures/icon-keys.png" width="48" height="48" alt=""> | **Hunter Killer** | Rides their own diving sled, and you turn the two missile keys together | 🟢&nbsp;Fully&nbsp;working |
+| <img src="docs/pictures/icon-floating.png" width="48" height="48" alt=""> | **Turbulence** | Floats through the zero gravity fight on the plane with you | 🟢&nbsp;Fully&nbsp;working |
+| <img src="docs/pictures/icon-plane.png" width="48" height="48" alt=""> | **Scorched Earth** | Flies the **A-10** strafing runs | ⚪&nbsp;Not&nbsp;tested |
+| <img src="docs/pictures/icon-drone.png" width="48" height="48" alt=""> | **Down the Rabbit Hole** | Steers the **drone** and fires its missiles | ⚪&nbsp;Not&nbsp;tested |
+| <img src="docs/pictures/icon-tank.png" width="48" height="48" alt=""> | **Goalpost** | Fires the **tank's** main gun | ⚪&nbsp;Not&nbsp;tested |
 
 In every mission:
 
@@ -48,6 +57,10 @@ You both need Windows 11, your own copy of the game on Steam, and the same versi
 2. Player two types in player one's address and presses **Join**. On the same home network, the address can stay empty.
 3. The mission starts by itself when you're both in.
 
+![The launcher: missions on the left, Host and Join at the bottom](docs/pictures/launcher.png)
+
+![Player one hosts, player two joins, over the same home network or a VPN](docs/pictures/two-pcs.png)
+
 **Not in the same house?** The mod currently works over LAN connections only. We use [Radmin VPN](https://www.radmin-vpn.com/), which is free and makes your two PCs act as if they were on the same network. Type in the address that Radmin VPN shows for player one. Don't open a port on your router.
 
 **Getting short freezes?** Set the game to **Windowed (no border)** in its video settings, on both PCs. Alt+Tab in full screen makes both games pause.
@@ -58,9 +71,9 @@ Step-by-step help is in the [full guide](docs/INSTALL.md).
 
 | Status | Missions |
 |---|---|
-| **Fully working:** two people finished it | Hunter Killer, Persona Non Grata, Turbulence, Blood Brothers, Dust to Dust |
-| **Partially tested:** two people played part of it | Black Tuesday, Back on the Grid, Iron Lady, Stronghold |
-| **Not tested:** only our test program has been in it | Prologue, Mind the Gap, Davis Family Vacation, Goalpost, Return to Sender, Bag and Drag (both parts), Eye of the Storm, Scorched Earth, Down the Rabbit Hole |
+| 🟢 **Fully working:** two people finished it | Hunter Killer, Persona Non Grata, Turbulence, Blood Brothers, Dust to Dust |
+| 🟡 **Partially tested:** two people played part of it | Black Tuesday, Back on the Grid, Iron Lady, Stronghold |
+| ⚪ **Not tested:** only our test program has been in it | Prologue, Mind the Gap, Davis Family Vacation, Goalpost, Return to Sender, Bag and Drag (both parts), Eye of the Storm, Scorched Earth, Down the Rabbit Hole |
 
 ## Before you play
 
