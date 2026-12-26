@@ -42,6 +42,9 @@ One player start (8919 2295 1570): `_cw3` puts player two beside player one. No 
 | 7 | Scenes with their own hands (ledge, manhole) are not announced to `_cw3` | found by name, player two shares the camera | STAND-IN |
 | 8 | Player one's death shield is switched off after scenes, revive needs it | switched on again 5 times a second | STAND-IN |
 | 9 | The manhole takes player one from anywhere. If player two lies on the ground then, nobody can revive him, and he may bleed to death in the last scene | he gets up and comes along | STAND-IN, `content/tests/play-paris_a.js` |
+| 10 | The mission ends the guide of the ledge as soon as somebody gets to the stairs behind the roofs. With player one just on the ledge (the first 0.6 seconds, later player two is fetched) nothing let him go any more: tied for good, without a gun, and then player two with him. The jump key refuses both (READ in the scripts) | he is let go in the same step and put beside player two at the stairs | OBSERVED (run 2026-12-26-11-43-59): tied to the guide, let go at the mission's word (the test said it), beside player two with his gun, and he could walk. STAND-IN, `content/tests/play-paris_a.js` with the mission's own guide |
+
+Good to know with row 10: as soon as anybody has jumped over the gap behind the ledge, the mission switches off the zone in the street that kills who falls (READ). Who falls after that may lie shot down in the street, where nobody can reach him; then both restart when he has bled to death. If he can still stand there, the jump key takes him up again.
 
 Good to know, unchanged: anyone can open the manhole, player one is pulled in. The mission stores player one's guns for the next part; there player two copies him in the first 10 seconds. The BTR and a few enemies who vanish "unseen" look at player one only. On the roofs Sandman moves the debris away only when player one looks at him; until then player two waits at it too.
 

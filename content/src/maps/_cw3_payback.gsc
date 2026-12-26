@@ -800,8 +800,32 @@ carry_nikolai()
     foreach ( player in level.players )
         player thread keeps_running();
 
+    foreach ( zone in getentarray( "street_run_anim_check_triggers", "script_noteworthy" ) ) // the mission has just switched them on
+        zone thread counts_for_player_one();
+
     wait 0.1;
     as_tough_as_player_one();
+}
+
+// Seven zones across the street: whoever is there before Price or Soap makes him leave out a scene and run on. Alone nobody is, or hardly ever:
+// with Nikolai player one is slow. Player two is not. When he ran ahead the two were gone 1.5 to 2.5 seconds earlier, and player one was shot for
+// being 1000 units behind them (READ, the seconds are a sum from the animations). So only player one counts here.
+// self: one of the zones. Its name is the name of the flag.
+counts_for_player_one()
+{
+    level endon( "cw3_over" );
+    level notify( self.targetname ); // ends the mission's own watch over this zone, nothing else listens to it
+
+    while ( !is_set( "slide_started" ) )
+    {
+        if ( level.player istouching( self ) )
+        {
+            common_scripts\utility::flag_set( self.targetname );
+            return;
+        }
+
+        wait 0.05;
+    }
 }
 
 // The lines behind them count from the moment of the pickup. Player two may be running up to the wreck just there, and is with player one only when

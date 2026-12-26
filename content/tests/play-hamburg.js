@@ -5,6 +5,7 @@ const T = require('../standin.js'), { parse, Obj, Arr, V, d, list, trees, check,
 T.zones.push('hamburg.ff');
 trees.set('maps/_audio', parse('aud_send_msg( message, more )\n{\n}\n')); // no sound here
 // Player one is let go for a moment, in the same steps as in player_on_minigun_gets_shot_down (maps/hamburg_landing_zone) and in tank_crash_exit (maps/hamburg_a_to_b).
+// comes_in: how sjp_launch_javelins (maps/hamburg_end_streets) waits for player one before it starts what the rest of the mission needs.
 trees.set('maps/let_go', parse(`
 rockets( belly )
 {
@@ -24,6 +25,14 @@ landed( hands, wreck )
     wait 0.05;
     level.player playerlinktoblend( wreck, "tag_player", 0.3 );
 }
+
+comes_in()
+{
+    while ( level.streets_player_outside == 1 )
+        wait 1;
+
+    level.mission_goes_on = 1;
+}
 `));
 
 const CODE = 'maps/hamburg_code', STREETS = 'maps/hamburg_end_streets';
@@ -32,6 +41,7 @@ const FLAGS = ['over_hovercrafts', 'player_unloaded', 'ramp_crash', 'tank_crash_
 // [from x, y, to x, y]: the two lines between the street (left) and the shops, as thick as in the map (triggers 1494 and 1495) and as far apart (their
 // middles 56 where they run aslant, 48 at the narrowest), and as much more as half a player is wide.
 const IN_LINE = [996 - 21, -5000, 1004 + 21, 5000], OUT_LINE = [942 - 21, -5000, 947 + 21, 5000];
+// wide: what of that is the half player. A thing without a body of its own touches only the line itself.
 const inside = (p, [x0, y0, x1, y1]) => { const [x, y] = p.f.get('origin').v; return +(x > x0 && x < x1 && y > y0 && y < y1); };
 
 // Of all that wake in one step the game takes the newest first: who began to wait last. It puts whoever waits for a time or a message at the head of one
@@ -47,10 +57,10 @@ function newestFirst(w) {
 function level(start, after) {
   const w = T.playedGame({ script: 'hamburg', template: 'hamburg', start, mission: w => {
     newestFirst(w); const E = w.engine, L = w.level.f; w.hits = []; w.marks = []; w.later = [];
-    const zone = (name, at) => { const o = new Obj('trigger'); o.zone = at; w.ents[name] = o; };
+    const zone = (name, at) => { const o = new Obj('trigger'); o.zone = at; o.wide = 21; w.ents[name] = o; };
     zone('streets_inside_border', IN_LINE); zone('streets_outside_border', OUT_LINE); zone('sjp_outsiders_retreat', [-9000, -9000, 9000, 9000]);
     Object.assign(E, {
-      istouching: (s, o) => (o.zone ? inside(s, o.zone) : 0), setcanradiusdamage(s, v) { s.blast = v; }, getfractionmaxammo: (s, x) => (s.weapons.get(x) || 0) / 300,
+      istouching: (s, o) => (!o.zone ? 0 : s === w.p1 || s === w.p2 ? inside(s, o.zone) : inside(s, [o.zone[0] + o.wide, o.zone[1], o.zone[2] - o.wide, o.zone[3]])), setcanradiusdamage(s, v) { s.blast = v; }, getfractionmaxammo: (s, x) => (s.weapons.get(x) || 0) / 300,
       getweaponslistprimaries: s => list([...s.weapons.keys()].filter(x => /m4|smaw|usp/.test(x))), weaponclipsize: (_, x) => (x === GUN ? 30 : 1), setweaponammoclip(s, x, n) { (s.clips ||= {})[x] = n; },
       fireweapon(s) { w.notify(s, 'weapon_fired', []); }, anglestoup: () => V(0, 0, 1), bullettrace: () => { const a = new Arr(); a.m.set('position', w.impact); return a; }, gettagangles: () => V(0, 0, 0),
       vectornormalize: (_, a) => { const n = Math.hypot(...a.v) || 1; return V(...a.v.map(c => c / n)); }, vectortoangles: (_, a) => V(0, Math.atan2(a.v[1], a.v[0]) / T.rad, 0), vectordot: (_, a, b) => a.v.reduce((r, c, i) => r + c * b.v[i], 0), distancesquared: (_, a, b) => d(a, b) ** 2,
@@ -115,6 +125,19 @@ scene('The tank at the end of the street', () => {
   t.f.set('health', 0); w.notify(t, 'death', []); w.settle(); w.tick(0.5); w.engine.radiusdamage(null, V(60, 50, 0), 500, 1400, 710); w.tick(0.3); check('when it is gone he can be hurt again', times(w.p2) === 1); clean(w);
 });
 
+// ---- our own tanks ----------------------------------------------------------------------------------------
+// A tank rolls over the place where he is. The game's own watch over who lies there is the real one (maps/_laststand).
+for (const [who, name] of [['p1', 'Player one'], ['p2', 'Player two']]) scene(name + ' lies in the way of a tank', () => {
+  const rolls = team => {
+    const w = level('beach_landing'), E = w.engine, touching = E.istouching, cars = [], p = w[who]; Object.assign(E, { vehicle_getarray: () => list(cars), vehicle_getspeed: s => s.speed || 0, istouching: (s, o) => (o.kind === 'script_vehicle' ? +(d(w.org(s), w.org(o)) < 120) : touching(s, o)) });
+    w.put(V(0, 0, 0), V(300, 0, 0)); cars.push(new Obj('script_vehicle')); w.tick(0.3); const t = w.tank(team === 'axis' ? 't90' : 'm1a1_abrams', team, V(0, 900, 0)); cars.push(t); w.p = p; w.t = t; t.speed = 5; w.tick(1); return w;
+  };
+  let w = rolls('allies'); w.hurt(w.p); w.tick(1); check('(he is down)', w.down(w.p)); w.t.f.set('origin', w.org(w.p)); w.tick(3); check('our own does nothing to him', !w.p.dead && w.down(w.p) && !w.facts.includes('missionfailed'));
+  w.start('maps/_laststand', 'player_laststand_revive_self', w.p); w.tick(2); check('and he can be helped up', !w.p.dead && !w.down(w.p)); clean(w);
+  w = rolls('allies'); w.p.f.set('health', 1); w.notify(w.p, 'deathshield', [9999, w.t, undefined, undefined, 'MOD_CRUSH']); w.settle(); w.tick(1); check('it hits him while he stands: he goes down', !w.p.dead && w.down(w.p)); clean(w);
+  w = rolls('axis'); w.hurt(w.p); w.tick(1); w.t.f.set('origin', w.org(w.p)); w.tick(1); check('one of the enemy is as deadly as before', !!w.p.dead); clean(w);
+});
+
 // ---- the barrage ----------------------------------------------------------------------------------------
 function barrage(w) {
   const L = w.level.f, structs = new Arr(), by = new Arr(); structs.m.set('targetname', by); L.set('struct_class_names', structs);
@@ -156,6 +179,73 @@ scene('The streets: one in the shops, one outside', () => {
   const lost = []; for (let from = 0; from < 16; from++) { w.p2.f.set('origin', V(900 + from, 500, 0)); w.tick(0.05); w.p2.f.set('origin', V(870 + from, 500, 0)); w.level.f.get('player').group = 'ally_outside'; run(w.p2, 700, 16); run(w.p2, 1200, 16); if (g(w.p2) !== 'ally_inside') lost.push('in ' + from); run(w.p2, 700, 16); if (g(w.p2) !== 'ally_outside') lost.push('out ' + from); }
   check('he runs in and out as fast as he can, from anywhere', !lost.length, lost.join());
   run(w.p2, 1300, 9.5); w.tick(0.2); check('(he is inside)', g(w.p2) === 'ally_inside'); w.p2.f.set('origin', V(560, 500, 0)); w.tick(0.2); check('put beside player one he has his side', g(w.p2) === 'ally_outside', g(w.p2)); clean(w);
+});
+
+// The mission's own watch over the two lines and over player one, with both at x, side by side. corner: as at that start point, where the
+// mission gives player one the group of the street and counts him as inside.
+// The lines are 48 apart and not aslant: the narrowest place in the map.
+const IN = [1000 - 19, -5000, 1000 + 19, 5000], OUT = [952 - 19, -5000, 952 + 19, 5000];
+function shops(x = 500, corner = 0) {
+  const w = level(corner ? 'hamburg_end_streetcorner' : 'hamburg_end_street'), L = w.level.f, E = w.engine, lines = [w.ents.streets_inside_border, w.ents.streets_outside_border]; [lines[0].zone, lines[1].zone] = [IN, OUT]; for (const line of lines) line.wide = 15; E.meleebuttonpressed = p => p.use || 0; w.p1.safe = w.p2.safe = 1;
+  for (const n of ['red1', 'green1', 'green2']) { const o = new Obj('actor'); o.f.set('health', 100); L.set(n, o); } for (const n of ['greenend1_spawned', 'greenend2_spawned']) { w.start('common_scripts/utility', 'flag_init', w.level, [n]); w.raise(n); }
+  const move = w.move; w.move = () => { move(); for (const line of lines) for (const p of [w.p1, w.p2]) if (inside(p, line.zone)) w.notify(line, 'trigger', [p]); }; for (const p of [w.p1, w.p2]) p.f.set('team', 'allies');
+  w.out = () => L.get('streets_player_outside'); w.side = p => E.getthreatbiasgroup(p); w.at = p => w.org(p).v[0];
+  w.goes = (p, x, pace = 9.5) => { while (w.at(p) !== x) { p.f.set('origin', V(w.at(p) + Math.max(-pace, Math.min(pace, x - w.at(p))), w.org(p).v[1], 0)); w.tick(0.05); } };
+  w.jumps = p => { p.use = 1; w.tick(3.2); p.use = 0; w.tick(0.2); }; w.door = () => { w.wall = p => Math.abs(p.v[1] - 500) > 30; }; // no room to the left and right
+  w.put(V(x, 500, 0), V(x + 60, 500, 0)); for (const n of ['handle_ally_threatbiasgroup', 'watch_inside_trigger', 'watch_outside_trigger']) w.start(STREETS, n, w.level); if (corner) L.set('streets_player_outside', 0); w.tick(0.2); return w;
+}
+scene('The barrage: player one jumps to player two in the shops', () => {
+  const w = shops(), { p1, p2 } = w; w.raise('can_save'); w.goes(p2, 1500); barrage(w); w.start('maps/let_go', 'comes_in', w.level); w.tick(25);
+  check('(he is outside: the shells look for him, and the mission waits)', w.out() === 1 && w.side(p2) === 'ally_inside' && on(w, p1) > 0 && !w.level.f.has('mission_goes_on'), `${w.out()} ${on(w, p1)}`);
+  w.jumps(p1); check('(he is beside player two)', d(w.org(p1), w.org(p2)) < 100 && w.at(p2) === 1500, String(w.at(p1))); check('he counts as inside', w.out() === 0 && w.side(p1) === 'ally_inside' && w.side(p2) === 'ally_inside', `${w.out()} ${w.side(p1)}`);
+  w.tick(2); check('the mission goes on', w.level.f.has('mission_goes_on')); w.marks.length = 0; w.tick(20); check('and no shell falls on him under the roof', w.marks.length > 3 && on(w, p1) === 0, `${on(w, p1)} of ${w.marks.length}`); clean(w);
+});
+scene('The barrage: player one jumps out to player two in the street', () => {
+  const w = shops(), { p1, p2 } = w; w.raise('can_save'); w.raise('monitor_outside_for_saves'); w.goes(p1, 1500); w.goes(p2, 1400); w.goes(p2, 560); check('(he is inside)', w.out() === 0 && w.side(p1) === 'ally_inside'); w.jumps(p1);
+  check('he counts as outside, with all that follows', w.at(p1) < 700 && w.out() === 1 && w.side(p1) === 'ally_outside' && w.side(p2) === 'ally_outside' && !w.flag('can_save'), `${w.out()} ${w.side(p1)}`);
+  w.goes(p1, 1500); check('back in on foot, as without us', w.out() === 0 && !!w.flag('can_save')); clean(w);
+});
+scene('The streets: a jump through the narrowest door', () => {
+  const run = (who, from, to, facing) => { const w = shops(), jumps = who === 1 ? w.p1 : w.p2, stays = who === 1 ? w.p2 : w.p1; w.goes(stays, to); w.goes(jumps, from); w.door(); stays.angles = V(0, facing, 0); const was = w.at(jumps); w.jumps(jumps); w.far = w.at(jumps) - was; w.now = w.at(jumps); return w; };
+  let w = run(1, 932, 1085, 0); check('player one, less than 100 units', w.far > 86 && w.far < 100 && w.now > 1019 && w.out() === 0, `${w.far} units, ${w.out()}`); clean(w);
+  w = run(2, 932, 1085, 0); check('player two', w.far > 86 && w.far < 100 && w.side(w.p2) === 'ally_inside', `${w.far} units, ${w.side(w.p2)}`); clean(w);
+  w = run(1, 800, 970, 180); check('player two stands on the outer line, and the free spot is behind him', w.now > 1019 && w.out() === 0, `${w.now} ${w.out()}`); clean(w);
+  w = run(1, 1200, 940, 0); check('or before him, in the street', w.now < 933 && w.out() === 1, `${w.now} ${w.out()}`); w.wall = () => false; w.goes(w.p1, 950); check('the next line he steps on tells the side again', w.out() === 1); w.goes(w.p1, 1100); check('and the next', w.out() === 0); clean(w);
+});
+// The lines as they are in the map: [how far apart, half as thick the inner one, the outer one, half a player] - twice along the axes, once aslant.
+for (const [apart, thickIn, thickOut, wide] of [[48, 4, 4, 15], [64, 4, 4, 15], [56, 4.1, 2.3, 21.2]]) scene(`The streets: the other one stands in the door or beside it, the lines are ${apart} apart`, () => {
+  const w = shops(), { p1, p2 } = w, [lineIn, lineOut] = [w.ents.streets_inside_border, w.ents.streets_outside_border], out = 952, wrong = [[], []]; let n = 0; w.door();
+  for (const [line, at, half] of [[lineIn, out + apart, thickIn], [lineOut, out, thickOut]]) { line.zone = [at - half - wide, -5000, at + half + wide, 5000]; line.wide = wide; }
+  const clear = x => (x < lineOut.zone[0] ? 1 : x > lineIn.zone[2] ? 0 : undefined); // where he is, unless he is on a line or between them: there his next step tells
+  // stands: came from there and stopped at that place. jumps: in the street or in the shop before. Both walk there, so the mission and we count them as we should.
+  for (const stands of [p1, p2]) for (const from of [860, 1100]) for (let to = out - 32; to <= out + apart + 32; to += 4) for (const facing of [0, 180]) for (const before of [780, 1180]) {
+    const jumps = stands === p1 ? p2 : p1; w.goes(p1, 860, 14); w.goes(p2, 860, 14); for (const [p, x] of [[stands, from], [stands, to], [jumps, before]]) w.goes(p, x, 14);
+    stands.angles = V(0, facing, 0); w.ask('maps/_cw3', 'move_beside', jumps, stands); if (jumps === p1) p1.f.set('cw3_jumped', 1); w.tick(0.15); const now = clear(w.at(jumps)); n++;
+    if (now !== undefined && (jumps === p1 ? w.out() !== now : w.side(p2) !== (now ? 'ally_outside' : 'ally_inside'))) wrong[+(jumps === p2)].push(`${from} to ${to}, ${before} to ${w.at(jumps)}`);
+  }
+  check('player one is counted where he is', n > 200 && !wrong[0].length, `${wrong[0].length} of ${n / 2}: ${wrong[0].slice(0, 3).join('; ')}`); check('player two as well', !wrong[1].length, `${wrong[1].length} of ${n / 2}: ${wrong[1].slice(0, 3).join('; ')}`); clean(w);
+});
+scene('The barrage: player two came in, stopped in the door and turned round', () => {
+  const w = shops(), { p1, p2 } = w; w.goes(p2, 976); barrage(w); w.start('maps/let_go', 'comes_in', w.level); w.tick(2); w.door(); p2.angles = V(0, 180, 0); w.goes(p1, 780); w.jumps(p1);
+  check('(player one gets the spot behind him, in the shop, and touches no line)', w.at(p1) > 1019, String(w.at(p1))); w.tick(2); check('he counts as inside, and the mission goes on', w.out() === 0 && w.level.f.has('mission_goes_on'), String(w.out())); clean(w);
+});
+for (const [who, other] of [['p1', 'p2'], ['p2', 'p1']]) scene('The streets: ' + (who === 'p1' ? 'player one' : 'player two') + ' stands in the door, and the other one is near', () => {
+  const w = shops(), jumps = w[who], stays = w[other]; w.goes(stays, 1130); w.goes(jumps, 976); check('(he is between the lines, and came from the street)', w.side(jumps) === 'ally_outside'); w.wall = p => Math.hypot(p.v[0] - w.at(stays) + 96, p.v[1] - 500) > 30; w.jumps(jumps);
+  check('a jump of 58 units counts too', w.at(jumps) === 1034 && w.side(jumps) === 'ally_inside' && w.out() === 0, `${w.at(jumps)} ${w.side(jumps)}`); check('nothing of ours is left there', !w.spawned.some(o => o.kind === 'script_origin' && !o.gone)); clean(w);
+});
+scene('The streets: one jump after the other', () => {
+  const w = shops(), { p1, p2 } = w; w.goes(p2, 1500); w.jumps(p2); check('player two jumps out to player one', w.at(p2) < 700 && w.out() === 1 && w.side(p2) === 'ally_outside', w.side(p2)); w.goes(p1, 1500); w.jumps(p1);
+  check('player one, who went in, jumps out to him', w.at(p1) < 700 && w.out() === 1 && w.side(p1) === 'ally_outside', `${w.out()} ${w.side(p1)}`); clean(w);
+});
+scene('The streets: the mission moves player one', () => {
+  const w = shops(), { p1, p2 } = w; w.goes(p2, 1500); p1.f.set('origin', V(500, 4000, 0)); w.tick(1); check('he keeps his side, and player two has it beside him', w.out() === 1 && w.side(p1) === 'ally_outside' && w.side(p2) === 'ally_outside' && w.at(p2) < 700, `${w.out()} ${w.side(p2)}`); clean(w);
+});
+scene('The streets: nobody jumps', () => {
+  const w = shops(), { p1, p2 } = w; w.goes(p2, 1040); w.goes(p1, 915); let wrong = 0; w.tick(5, () => { p1.f.set('origin', V(915, 500 + Math.abs(w.time / 50 % 16 - 8) * 14, 0)); if (w.out() !== 1 || w.side(p1) !== 'ally_outside') wrong++; });
+  check('player one runs along the shops, player two is behind the window: each keeps his side', !wrong && w.side(p2) === 'ally_inside', wrong + ' steps wrong'); clean(w);
+});
+scene('The streets: begun at the corner, in the shops', () => {
+  const w = shops(1500, 1); w.goes(w.p2, 1900); w.jumps(w.p1); check('after a jump he is still inside', w.at(w.p1) > 1800 && w.out() === 0, `${w.at(w.p1)} ${w.out()}`); clean(w);
 });
 
 // ---- let go for a moment ----------------------------------------------------------------------------------

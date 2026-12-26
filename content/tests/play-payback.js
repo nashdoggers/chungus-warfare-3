@@ -14,15 +14,21 @@ const ZONES = [
   ['carry_kill', 'carry_kill', -1256, -8464, -24, -8432], ['carry_kill', 'carry_kill', -1256, -8464, -1224, -7008], ['carry_kill', 'carry_kill', -1256, -7040, 344, -7008],
   ['Player_Left_Compound_Trigger', 'Player_Left_Compound', -2054, 3548, -1391, 3788],
 ];
+// The street, after the pickup: who is in one of these before Price or Soap makes him leave out a scene. From the map file too.
+const HURRY = [
+  ['soap_check_anim_ref_2', , 200, -8344, 248, -7696], ['price_check_anim_ref_2', , 304, -8368, 352, -7720], ['soap_check_anim_ref_3', , 728, -8360, 776, -7600], ['price_check_anim_ref_3', , 912, -8352, 944, -7608],
+  ['soap_check_anim_ref_4', , 1080, -8232, 1824, -8184], ['price_check_anim_ref_4', , 992, -8432, 1640, -8384], ['soap_check_anim_ref_5', , 848, -9160, 1664, -9112],
+];
 const FLAGS = ['Player_Left_Compound', 'compound_stair_landing2', 'chopper_in_use_by_player', 'chopper_final_ride', 'player_in_escape_jeep', 'player_in_jeep', 'carry_warn', 'carry_kill', 'slide_started', 'price_at_ridge'];
 const WRECK = V(-340, -7900, 0), STORM = V(772, -5100, 0), OUT = V(772, -5950, 0), INSIDE = V(-1600, 4300, 107);
 
 function level(more = {}) {
   const w = T.playedGame({ script: 'sp_payback', template: 'payback', start: 's1_x', mission: w => {
     const E = w.engine, L = w.level.f, far = new Obj('trigger'); far.f.set('origin', V(0, 0, 99999)); far.box = [0, 0, 0, 0]; w.zones = [];
-    for (const [name, flag, ...box] of ZONES) { const o = new Obj('trigger'); o.box = box; o.flag = flag; o.f.set('targetname', name); o.f.set('origin', V((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0)); w.zones.push(o); }
+    for (const [name, flag, ...box] of [...ZONES, ...HURRY]) { const o = new Obj('trigger'); o.box = box; o.flag = flag; o.f.set('targetname', name); o.f.set('origin', V((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0)); w.zones.push(o); }
     const all = v => w.zones.filter(o => o.f.get('targetname') === v), old = E.getentarray;
-    E.getentarray = (_, v, k) => (all(v).length ? T.list(all(v)) : k === 'classname' && v === 'player' ? old(_, v, k) : k === 'script_noteworthy' && v === 'rescue_contain_player_triggers' ? T.list(w.zones.filter(o => [KILL, WARN].includes(o.f.get('targetname')))) : k === 'classname' && v === 'script_model' ? T.list(w.spawned.filter(o => o.kind === v && !o.gone)) : new Arr());
+    const hurry = w.zones.filter(o => HURRY.some(z => z[0] === o.f.get('targetname'))); for (const o of hurry) w.start('common_scripts/utility', 'trigger_off', o, []); // maps/payback_main 50
+    E.getentarray = (_, v, k) => (v === 'street_run_anim_check_triggers' ? T.list(hurry) : all(v).length ? T.list(all(v)) : k === 'classname' && v === 'player' ? old(_, v, k) : k === 'script_noteworthy' && v === 'rescue_contain_player_triggers' ? T.list(w.zones.filter(o => [KILL, WARN].includes(o.f.get('targetname')))) : k === 'classname' && v === 'script_model' ? T.list(w.spawned.filter(o => o.kind === v && !o.gone)) : new Arr());
     E.getent = (_, v) => all(v)[0] || w.ents[v] || far;
     E.distancesquared = (_, a, b) => T.d(a, b) ** 2;
     E.istouching = (p, o) => +inside(w, p, o);
@@ -160,6 +166,7 @@ for (const [where, to] of [['back north', V(-340, -6800, 0)], ['west', V(-1400, 
 });
 scene('After the pickup player one goes back', () => { const w = running(); picked(w); w.tick(1); w.walk(w.p1, V(-340, -6800, 0), () => w.flag('carry_kill')); w.tick(0.5); check('the mission fails, as it does alone', w.failed()); });
 // The scene at the pickup: the mission ties player one to it in the same moment and lets him go at its end
+const zones_on = w => { for (const o of w.engine.getentarray(null, 'street_run_anim_check_triggers', 'script_noteworthy').m.values()) w.start('common_scripts/utility', 'trigger_on', o, []); };
 function tied(w) { w.code('payback_rescue', 'health_mods'); const rig = w.engine.spawn(null, 'script_origin', V(-384, -8086, 0)); w.engine.enableinvulnerability(w.p1); w.notify(w.level, 'rescue_picking_up_nikolai', []); w.p1.link = rig; w.p1.f.set('origin', V(-384, -8086, 0)); w.engine.disableweapons(w.p1); w.code('payback_rescue', 'carry_warn_and_kill_trigs'); w.code('payback_rescue', 'rescue_contain_player_enable', w.level, 0); }
 function let_go(w) { w.engine.disableinvulnerability(w.p1); w.p1.link = null; w.tick(1); }
 scene('Nikolai is picked up while player two comes running from the square', () => {
@@ -170,6 +177,11 @@ scene('Nikolai is picked up while player two comes running from the square', () 
   const go = () => { const w = running(WRECK, V(-340, -6500, 0)); w.p2.f.set('origin', V(-340, -7020, 0)); w.move(); tied(w); w.tick(4); let_go(w); return w; };
   let w = go(); w.walk(w.p2, V(-340, -6800, 0), () => w.says('wrong way') || w.failed()); w.tick(0.5); check('later he comes to the question: brought back as always', !w.failed() && w.says('wrong way') && w.near()); clean(w);
   w = go(); w.walk(w.p1, V(-340, -6800, 0), () => w.flag('carry_kill')); w.tick(0.5); check('player one goes back there: the mission fails, as it does alone', w.failed());
+});
+scene('With Nikolai player two runs ahead of Price and Soap', () => {
+  const w = running(), names = HURRY.map(z => z[0]), seen = () => names.filter(n => w.flag(n)).join(), way = [[1300, -7950], [1300, -9300]], go = p => { for (const [x, y] of way) w.walk(p, V(x, y, 0)); w.tick(0.2); };
+  for (const n of names) w.code('payback_util', 'notify_on_trigger', w.level, n); w.p2.f.set('origin', V(224, -8000, 0)); zones_on(w); picked(w); w.tick(0.5); check('he already stands in the first zone when they are switched on: it does not count', !seen(), seen()); go(w.p2); check('(he is down the street)', w.org(w.p2).v[1] < -9200, String(w.org(w.p2).v)); check('they play all their scenes and do not leave player one behind', !seen(), seen());
+  go(w.p1); check('player one ahead of them: they leave them out, as the mission has it', seen() === names.join(), seen()); clean(w);
 });
 const TOUGH = { invultime_onshield: 2, invultime_preshield: 2, invultime_postshield: 2, longregentime: 500, playerhealth_regularregendelay: 500, regenrate: 0.1, worthydamageratio: 0.01 };
 const tough = (w, p) => Object.keys(TOUGH).filter(k => Math.abs(w[p].f.get('gs').f.get(k) - TOUGH[k]) > 1e-6).join();

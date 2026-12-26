@@ -46,6 +46,7 @@ run()
     level thread upstairs();
     level thread ending();
     level thread checkpoints();
+    level thread balcony();
     level thread no_way_back();
     level thread floor_breach();
     level thread close_enough();
@@ -385,6 +386,74 @@ goggles()
 }
 
 // ---- the yard -------------------------------------------------------------------------------------
+
+// Two slides go down to it from the balcony, and nobody walks up a slide. The only other way up is in the east: beside the slide onto the containers,
+// and from there up another 44 to 75 units. A jump makes 39, more needs a place to climb. READ in the level's walls; nobody has tried it in the
+// game, and nothing shows that way. So who lies up there, or behind it on the way from the hall, while the other one has been down here for 30
+// seconds, half of the shortest time to bleed out, gets up by himself and is put beside him. If the way can be climbed, a partner who comes back up
+// is with him long before that.
+balcony()
+{
+    level endon( "cw3_over" );
+
+    if ( common_scripts\utility::flag( "cavern_drop_down" ) )
+        return;
+
+    level endon( "cavern_drop_down" ); // from there on no_way_back does it
+    alone = 0;
+
+    for ( ;; )
+    {
+        wait 0.5;
+        player = who_lies_up_there();
+
+        if ( !isdefined( player ) )
+        {
+            alone = 0;
+            continue;
+        }
+
+        other = partner_of( player );
+
+        if ( !is_up( other ) || !( other is_in_the_yard() ) )
+            continue;
+
+        alone += 0.5;
+
+        if ( alone < 30 && player.laststand_info.bleedout_time > 10 ) // the other one may have gone down long after he was hit
+            continue;
+
+        player maps\_laststand::player_laststand_revive_self();
+        say( player.unique_id + " lies above the yard and nobody comes up to him, gets up" );
+        wait 0.2;
+
+        // Not beside one who steers the drone, slides or is in the air. He is on his feet and can go down himself.
+        if ( maps\_cw3::is_free( player ) && maps\_cw3::is_free( other ) && player maps\_cw3::move_beside( other ) )
+            player.cw3_jumped = 1; // else maps\_cw3 takes it for a jump of player one and moves player two as well
+    }
+}
+
+who_lies_up_there()
+{
+    foreach ( player in level.players )
+    {
+        if ( isalive( player ) && !is_up( player ) && !( player is_in_the_yard() ) )
+            return player;
+    }
+
+    return undefined;
+}
+
+// Everything but the balcony, with the upper ends of its slides, and what lies behind it: the corridor, the stairs and the hall. The balcony's floor is
+// at -8248, the yard goes on below it, lower than -8300. In front of the shut doors of the hall nobody gets further back than -7383, behind them
+// nobody further forward than -7439. The containers beside the balcony reach back to -7600: he may stand there and not get any higher.
+is_in_the_yard()
+{
+    if ( self.origin[0] > 6410 )
+        return self.origin[1] > -7600;
+
+    return self.origin[1] > -7411 && !( self.origin[0] > 5640 && self.origin[1] < -7100 && self.origin[2] > -8300 );
+}
 
 // Three enemies hit by player one bring the drone. Player two's count as well. The mission waits for exactly three.
 count_for_both()

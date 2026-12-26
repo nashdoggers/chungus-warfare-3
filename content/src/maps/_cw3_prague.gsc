@@ -12,6 +12,8 @@ main()
     level.player maps\_cw3::body( "body_price_europe_assault_cc", "head_prague_civ_hero_male_a" );
     level.player2 maps\_cw3::body( "body_hero_kamarov_lmg_a", "head_prague_civ_hero_male_c" );
     level.coop_incap_weapon = "usp_silencer"; // a downed player's pistol; the usual one is not loaded here
+    common_scripts\utility::array_thread( take_zones( "damage_trigger" ), ::hurts_who_is_in_it );
+    common_scripts\utility::array_thread( take_zones( "death_trigger" ), ::kills_who_walks_in );
     level thread run();
 }
 
@@ -35,9 +37,11 @@ run()
     level thread ignored();
     level thread loud_gun();
     level thread rockets();
+    level thread water_behind_us();
     level thread sewer_gate();
     level thread rooftop_sniper();
     level thread square_behind_us();
+    level thread cars_behind_us();
     level thread marks_after_the_sewers();
     wait 0.05;
     level.player2 thread maps\_stealth_utility::stealth_default(); // the mission starts it for player one only
@@ -148,6 +152,41 @@ no_gun_in_the_water()
 
 // ---- whoever is behind --------------------------------------------------------------------------
 
+// Under the docks they swim slowly and one behind the other. Four seconds after the first one is past the dog, the water behind him becomes
+// deadly: whoever is still in it, it is player one who dies. So it waits until both are past (READ).
+// The dog gives the same word when somebody stays before it for too long. If nobody is past it by then, it goes as for one alone.
+// One alone is some 180 units further on by then. The second one may stop right behind the first, at the rim: so not before both have some room.
+water_behind_us()
+{
+    level endon( "cw3_over" );
+    wait_for( "docks_get_down" );
+    zone = getent( "dog_spotted_trigger", "targetname" );
+
+    if ( !isdefined( zone ) || !isdefined( zone.realorigin ) || zone.origin == zone.realorigin )
+        return;
+
+    // The mission switches it on after four seconds by putting it back to its place, and whoever is in it is seen in that very step: to switch
+    // it off again in the same step came too late (OBSERVED, run 2026-12-26-11-20-33). So the mission is told that its place is where it lies now, far below.
+    place = zone.realorigin;
+    zone.realorigin = zone.origin;
+    wait 4.05;
+
+    if ( level.player is_past( 3816 ) || level.player2 is_past( 3816 ) )
+    {
+        while ( !( level.player is_past( 3840 ) ) || !( level.player2 is_past( 3840 ) ) )
+            wait 0.05;
+    }
+
+    zone.realorigin = place;
+    zone common_scripts\utility::trigger_on();
+}
+
+// self: a player. The water ends at 3800, and it touches a player until he is 15 further on.
+is_past( x )
+{
+    return self.origin[0] > x;
+}
+
 // Once Soap is through the gate in the sewer, it shuts behind the first player who reaches the exit, far ahead of it. There is no way round.
 // Whoever is still in the sewer would stay there, and player two would even be fetched back to a player one who is. So it opens again until
 // both are through.
@@ -215,6 +254,88 @@ is_in_the_house()
 {
     at = self.origin;
     return at[1] > -11735 || ( at[1] > -12160 && at[0] > 14185 && at[0] < 14357 );
+}
+
+// The last street, behind Soap. An armoured car that comes within 1000 units of player one hurts him every second until he is dead. With revive
+// he never is: his partner helps him up, and he goes down again (READ). So the cars get another name before the mission looks for them, and
+// here they do the same until he has gone down once.
+cars_behind_us()
+{
+    level endon( "cw3_over" );
+    wait_for( "ai_run_into_the_church_from_outside" );
+
+    foreach ( car in getentarray( "back_up_vehicle", "script_noteworthy" ) )
+        car.script_noteworthy = "cw3_back_up_vehicle"; // also what they are made from, some may still come
+
+    level.sandman waittill( "exposed_crouch_idle_twitch" ); // the end of a short scene: in this step the mission looks for them
+
+    foreach ( car in maps\_utility::get_vehicle_array( "cw3_back_up_vehicle", "script_noteworthy" ) )
+        car thread hurts_who_hangs_back();
+}
+
+// self: a car
+hurts_who_hangs_back()
+{
+    level endon( "cw3_over" );
+    level.player endon( "player_downed" ); // maps\_laststand says it, and no other car begins after that
+
+    while ( distance( level.player.origin, self.origin ) >= 1000 )
+        wait 0.05;
+
+    while ( is_up( level.player ) )
+    {
+        level.player dodamage( 70, level.player.origin + common_scripts\utility::randomvector( 1 ) );
+        wait 1;
+    }
+}
+
+// ---- forbidden places ---------------------------------------------------------------------------
+
+// Zones that hurt, and behind them zones that kill, as in the side streets before the church. The mission does it to player one, whoever is
+// in them: he went down where he lay, and the one who had to turn back felt nothing (READ). So they get another name before the mission
+// looks for them, and it happens here to the one who is there. The mission switches some of them on and off, by a name they keep.
+take_zones( name )
+{
+    zones = getentarray( name, "targetname" );
+
+    foreach ( zone in zones )
+        zone.targetname = "cw3_" + name;
+
+    return zones;
+}
+
+// self: a zone. Both may be in it, and the word "trigger" tells of one of them only. While one of the two lies on the ground it hurts nobody:
+// whoever comes to help him up has done nothing wrong, and with both down the mission is over.
+hurts_who_is_in_it()
+{
+    level endon( "cw3_over" );
+
+    for ( ;; )
+    {
+        self waittill( "trigger" );
+        maps\_utility::script_delay();
+
+        if ( is_up( level.player ) && is_up( level.player2 ) )
+        {
+            foreach ( player in level.players )
+            {
+                if ( player istouching( self ) )
+                    player dodamage( 50, player.origin + anglestoforward( player.angles ) );
+            }
+        }
+
+        wait 1;
+    }
+}
+
+// self: a zone
+kills_who_walks_in()
+{
+    level endon( "cw3_over" );
+    self waittill( "trigger", who );
+    maps\_utility::script_delay();
+    who disableinvulnerability();
+    who kill();
 }
 
 // ---- stealth ------------------------------------------------------------------------------------

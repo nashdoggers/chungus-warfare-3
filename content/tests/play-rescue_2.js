@@ -39,6 +39,46 @@ function level(at = BELOW, begun = [], zones = []) {
   w.arm(); w.tick(1); w.move2(); w.put(w.p1, at); w.put(w.p2, [at[0] + 60, at[1], at[2]]); w.tick(2); return w;
 }
 
+// ---- the balcony above the first yard ----------------------------------------------------------------------
+// Heights as in the map: the balcony, its two slides (only the middle of one is used here), the containers in the east, the yard, the hall behind.
+const BALCONY = [5740, -7400, -8248], YARD = [5740, -6800, -8545], CONTAINER = [6470, -7500, -8310], HALL = [5700, -7900, -8650], CORRIDOR = [5500, -7980, -8264];
+const balcony = () => {
+  const w = level(BALCONY); w.floor = p => { const [x, y, z] = p.v; if (y < -7411 && x < 6410) return z > -8300 ? (y < -7600 ? CORRIDOR[2] : BALCONY[2]) : HALL[2]; return x > 6410 && y < -7000 && z > -8400 ? -8310 : y < -7170 ? (z > -8300 ? -8248 : -8512) : y > -6931 ? -8545 : -8248 - (y + 7170) * 297 / 239; };
+  return w;
+};
+for (const [who, other, name] of [['p2', 'p1', 'Player two'], ['p1', 'p2', 'Player one']]) scene(`The balcony: ${name.toLowerCase()} lies there, the other one has gone down the slide`, () => {
+  const w = balcony(); w.hurt(w[who]); w.tick(1); check('(he is down)', w.down(w[who])); w.walk(w[other], YARD); w.tick(25); check('the other one gets the time to come back up', w.down(w[who])); const stood = String(w.org(w[other]).v);
+  w.tick(6); check('then he gets up', !w.down(w[who])); check('and is beside the other one', w.near(), String(w.org(w[who]).v)); check('with his gun', w[who].armed === 1); check('the other one was not moved', String(w.org(w[other]).v) === stood, w.org(w[other]).v); clean(w);
+});
+for (const [name, at] of [['in the corridor behind it', CORRIDOR], ['in the hall', HALL], ['at the shut doors of the hall', [6040, -7439.1, -8650]]]) scene(`The balcony: he lies ${name}`, () => {
+  const w = balcony(); w.put(w.p2, at); w.hurt(w.p2); w.walk(w.p1, YARD); w.tick(25); check('(he is down)', w.down(w.p2)); w.tick(6); check('nobody gets back to him there either: he gets up and is beside the other one', !w.down(w.p2) && w.near(), String(w.org(w.p2).v)); clean(w);
+});
+scene('The balcony: his partner tries to get up over the containers', () => {
+  const w = balcony(); w.hurt(w.p1); w.walk(w.p2, YARD); w.tick(5); w.put(w.p2, CONTAINER); w.tick(27); check('he need not come down again for it', !w.down(w.p1) && w.near(), String(w.org(w.p1).v)); clean(w);
+});
+scene('The balcony: his partner comes up in time', () => {
+  const w = balcony(); w.hurt(w.p1); w.walk(w.p2, YARD); w.tick(20); w.put(w.p2, [5800, -7400, -8248]); w.tick(20); check('beside him: it is his job', w.down(w.p1)); w.up(w.p1); w.tick(3); w.hurt(w.p1); w.tick(0.5); check('(down again)', w.down(w.p1));
+  w.walk(w.p2, YARD); w.tick(20); check('the time begins anew', w.down(w.p1)); w.tick(9); check('and ends as before', !w.down(w.p1)); clean(w);
+});
+scene('The balcony: his partner goes down late, and there are 60 seconds in all', () => {
+  const w = balcony(), info = w.p1.f.get('laststand_info').f; info.set('bleedout_time_default', 60); w.hurt(w.p1); w.tick(35); w.walk(w.p2, YARD); w.tick(7); check('(he is down)', w.down(w.p1)); w.tick(13); check('he does not bleed out, he gets up', !w.down(w.p1) && !w.p1.dead && w.near(), String(info.get('bleedout_time'))); clean(w);
+});
+scene('The balcony: his partner steers the drone', () => {
+  const w = balcony(); w.hurt(w.p1); w.walk(w.p2, YARD); w.p2.f.set('is_controlling_uav', 1); w.tick(25); check('(he is down)', w.down(w.p1)); w.tick(6); check('he gets up all the same', !w.down(w.p1)); check('and stays up there: he can go down himself', !w.near() && w.org(w.p1).v[2] === BALCONY[2], String(w.org(w.p1).v));
+  w.p2.f.delete('is_controlling_uav'); w.tick(10); check('also when his partner is back', !w.near()); clean(w);
+});
+scene('The balcony: his partner is on a slide in that moment', () => {
+  const w = balcony(); w.hurt(w.p1); w.walk(w.p2, YARD); w.tick(26); const tie = new Obj('script_origin'); tie.f.set('origin', w.org(w.p2)); w.p2.link = tie; w.p2.f.set('slidemodel', tie); w.tick(6); check('he gets up and stays up there', !w.down(w.p1) && !w.near()); w.p2.link = null; w.p2.f.delete('slidemodel'); w.walk(w.p1, [5740, -7000, -8459]); w.tick(5); check('nobody pulls him away on his way down', w.org(w.p1).v[1] === -7000, String(w.org(w.p1).v)); clean(w);
+});
+scene('The balcony: he gets up at the end of a slide and is on it at once', () => {
+  const w = balcony(); w.hurt(w.p1); w.walk(w.p2, YARD); for (let i = 0; i < 800 && w.down(w.p1); i++) w.tick(0.05); const tie = new Obj('script_origin'); tie.f.set('origin', w.org(w.p1)); w.p1.link = tie; w.p1.f.set('slidemodel', tie); w.tick(2); check('nobody pulls him off it', !w.down(w.p1) && !w.near(), String(w.org(w.p1).v)); w.p1.link = null; clean(w);
+});
+scene('The balcony: both are up there, or both below', () => {
+  { const w = balcony(); w.hurt(w.p2); w.tick(60); check('both up there: his partner can get to him', w.down(w.p2)); clean(w); }
+  { const w = balcony(); w.walk(w.p1, YARD); w.put(w.p2, [5740, -7300, -8512]); w.hurt(w.p2); w.tick(60); check('below, also under the balcony: the same', w.down(w.p2)); clean(w); }
+  { const w = balcony(); w.put(w.p2, [6040, -7439.1, -8650]); w.hurt(w.p1); w.tick(60); check('he is still in the hall and on his way up, even at its shut doors: the same', w.down(w.p1)); clean(w); }
+});
+
 // ---- the drop into the cavern ------------------------------------------------------------------------------
 for (const [who, other, name] of [['p2', 'p1', 'Player two'], ['p1', 'p2', 'Player one']]) scene(`The drop: ${name.toLowerCase()} lies above, the other one is below`, () => {
   const w = level(ABOVE); w.hurt(w[who]); w.tick(1); check('(he is down)', w.down(w[who])); w.tick(2); check('both above: it is his partner\'s job', w.down(w[who]));

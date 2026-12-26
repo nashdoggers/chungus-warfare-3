@@ -1,8 +1,8 @@
 # Scorched Earth (sp_berlin): two players
 
-**Verdict: works with our script.** Seen in the running game: 85 seconds of two test players from `rappel` (run 2026-12-23-21-03-08). Player two fell off the roof again and again (see "The rope"); then both went on through the street to the tank. No script error, no difference. Nobody has used the rope yet. Then player two in the plane, three times (run 2026-12-24-22-57-34, see "The plane"), and once more with his gun killing three of four enemies placed under his way (run 2026-12-25-18-21-47). Nothing else has been seen. OBSERVED means read in the game's own files or seen in one of these runs, STAND-IN means played offline with our real scripts and the game's revive in a copy of the stand-in from `content/test.js`, DERIVED means concluded from code, GUESS means not checked.
+**Verdict: works with our script.** Seen in the running game: 85 seconds of two test players from `rappel` (run 2026-12-23-21-03-08). Player two fell off the roof again and again (see "The rope"); then both went on through the street to the tank. No script error, no difference. Nobody has used the rope yet. Then player two in the plane, three times (run 2026-12-24-22-57-34, see "The plane"), and once more with his gun killing three of four enemies placed under his way (run 2026-12-25-18-21-47). Nothing else has been seen. OBSERVED means read in the game's own files or seen in one of these runs, READ means only read in its files, STAND-IN means played offline with our real scripts and the game's revive in a copy of the stand-in from `content/test.js`, DERIVED means concluded from code, GUESS means not checked.
 
-Script: `content/src/maps/_cw3_berlin.gsc`, in addition to `maps/_cw3`. The rope uses `maps/_cw3_turn` (docs/SCRIPTS.md, "Own turn"). Tests: `content/tests/castle-berlin.js`, `content/tests/turn-berlin.js` (the mission's own scripts for the rope and the last door, with and without ours), `content/tests/play-berlin.js` (the tanks and a fall from the roof, with the mission's own rules), `content/tests/walk-warlord-berlin.js` (waking up in the ruin, both times, with the mission's own script) and `content/tests/fly-berlin.js` (player two in the plane, with the mission's own strike).
+Script: `content/src/maps/_cw3_berlin.gsc`, in addition to `maps/_cw3`. The rope uses `maps/_cw3_turn` (docs/SCRIPTS.md, "Own turn"). Tests: `content/tests/castle-berlin.js`, `content/tests/turn-berlin.js` (the mission's own scripts for the rope and the last door, with and without ours), `content/tests/play-berlin.js` (the tanks, the launchers on the bridge and a fall from the roof, with the mission's own rules), `content/tests/walk-warlord-berlin.js` (waking up in the ruin, both times, with the mission's own script) and `content/tests/fly-berlin.js` (player two in the plane, with the mission's own strike).
 
 ## How it goes
 
@@ -55,8 +55,9 @@ They move player one only; `_cw3` puts player two beside him. The map has one pl
 | 12 | Anybody falls from the roof before the rope: the mission kills player one, but the shield of revive may catch that (DERIVED). He would lie in the street for up to two minutes, out of reach. When player two falls, revive may let only him go down (one player within two seconds) and player one stays on the roof | after one second both start again when either of them is down | STAND-IN |
 | 13 | Waking up in the ruin is a scene of player one alone, 15 seconds, at the beginning and again after the tower; player two only looked through his eyes | player two walks about, and player one sees him, see "The ruin" | STAND-IN |
 | 14 | Only player one has something to do with the planes | player two is asked at each strike whether he wants to fly it, see "The plane" | OBSERVED |
+| 15 | **The tank on the bridge was not counted when player two destroyed it.** Five launchers lie there, one is marked. The mission waits until player one holds a loaded one or the marked one is gone, and looks at the tank only then. With another one player two destroyed it, and the mission stood still: no checkpoint, the squad does not move on, the wide road never begins | a loaded launcher of player two counts too, and a tank that is gone ends the waiting | OBSERVED (run 2026-12-26-11-35-43): player two alone was given a launcher, it counted at once; the test destroyed the tank, the mission counted it, made a checkpoint and sent the next enemies |
 
-Checked and no problem (OBSERVED in the scripts): the sniper part counts kills by anybody and both have the scoped rifle; the tank on the bridge can be destroyed by anybody, five launchers lie around; zones on the way react to any player; no door or wall closes for good behind the first one.
+Checked and no problem (OBSERVED in the scripts): the sniper part counts kills by anybody and both have the scoped rifle; zones on the way react to any player; no door or wall closes for good behind the first one.
 
 ## The ruin
 
@@ -161,6 +162,7 @@ The mission counts the two men whoever shoots them. So player two gets the same 
 - the fall of the tower: a shared camera through several cuts
 - the slow motion at the last door: does the time stay equal on both PCs
 - the change to `rescue_2` with both players
+- the launchers on the bridge: that the squad moves on when player two has destroyed the tank
 - the tanks: whether player one dies or goes down when one shoots him. `local/turns/berlin-two.gsc` asks this, and rows 10 to 12
 
 Best first test on foot: `Chopper_Crash`. Then `Sniper` (strikes), `Rappel`, `Building_Collapse`, `Reverse Breach`.

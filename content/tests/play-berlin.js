@@ -1,11 +1,12 @@
 'use strict';
-// Scorched Earth (berlin): the tanks that shoot player one, and a fall from the roof, with two players and revive. The mission's own rules run
+// Scorched Earth (berlin): the tanks that shoot player one, the launchers for the one on the bridge, and a fall from the roof, with two players and revive. The mission's own rules run
 // here (maps/berlin_code), with its zones where they are in the map. Everything is flat.
 // STAND-IN for one thing nobody has seen in the game: whether the shield that revive needs catches "kill". Played both ways.
 const T = require('../standin.js'), { parse, Obj, Arr, V, list, trees, check, scene, clean, done } = T;
 T.zones.push('berlin.ff', 'sp_berlin.ff');
 trees.set('maps/_audio', parse('aud_send_msg( message, more )\n{\n}\nset_deathsdoor()\n{\n}\nrestore_after_deathsdoor()\n{\n}\n')); // no sound here
-const FLAGS = ['start_intro_fade_2_white', 'intro_start_on_path', 'player_unloaded_from_intro_flight', 'a10_interface_enabled', 'ambush_after_building_collapse_start', 'tank_killed_player', 'player_rappels', 'kill_player_sniper', 'player_interacting_with_wounded_lonestar', 'reverse_breach_start', 'reverse_breach_complete', 'game_saving'];
+const FLAGS = ['start_intro_fade_2_white', 'intro_start_on_path', 'player_unloaded_from_intro_flight', 'a10_interface_enabled', 'ambush_after_building_collapse_start', 'tank_killed_player', 'player_rappels', 'kill_player_sniper', 'player_interacting_with_wounded_lonestar', 'reverse_breach_start', 'reverse_breach_complete', 'game_saving',
+  'player_sees_bridge_battle', 'stop_rpg_glow', 'bridge_rpg_picked_up', 'bridge_one_tank_destroyed', 'rus_all_tanks_dead'];
 // [from x, y, z, to x, y, z] of the map
 const ZONES = {
   tank1_fire_at_player_volume: [968, -368, -96, 2384, -8, 80], trig_bridge_kill_player: [1040, -312, -96, 1984, -64, 80],
@@ -57,6 +58,35 @@ scene('The bridge: he stays there after he was revived', () => {
 });
 scene('The bridge: the shield does not catch it', () => {
   const w = level({ shield: false }); w.bridge(); w.put(INNER, SAFE); w.tick(1); check('he is dead and both start again', w.p1.dead === 1 && w.over());
+});
+
+// ---- the launchers on the bridge ---------------------------------------------------------------------------
+// The mission's own destroy_tanks_objective. Five launchers lie there, one of them is marked.
+function launchers() {
+  const w = level(), E = w.engine, L = w.level.f, marked = new Obj('weapon_rpg_player'); for (const [k, v] of [['origin', V(2923.9, 238.3, -6)], ['model', 'weapon_rpg7'], ['classname', 'weapon_rpg_player']]) marked.f.set(k, v);
+  w.ents.bridge_rpg = marked; E.getweaponslistprimaries = s => list([...s.weapons.keys()].filter(x => /m4|xm25|usp|rpg/.test(x))); E.getammocount = (s, x) => s.weapons.get(x) ?? 0; E.getcurrentprimaryweapon = s => s.held; E.getweaponhidetags = () => list([]);
+  w.marked = marked; w.target = w.tank(); L.set('objective_count', 1); L.set('tanks_killed', 0);
+  w.battle = () => { L.set('rus_tanks', list([w.target])); w.code('destroy_tanks_objective', list([w.target])); w.raise('player_sees_bridge_battle'); w.tick(2); }; // bridge_tank_battle, berlin_clear_bridge
+  w.takes = (p, shots = 2) => { E.giveweapon(p, 'rpg_player'); p.weapons.set('rpg_player', shots); E.switchtoweapon(p, 'rpg_player'); w.tick(0.2); };
+  w.destroyed = () => { w.target.dead = 1; w.target.f.set('health', 0); w.notify(w.target, 'death', []); w.settle(); };
+  w.goes_on = () => w.flag('rus_all_tanks_dead') === 1 && w.flag('bridge_one_tank_destroyed') === 1; return w;
+}
+scene('The launchers: player two takes one that is not marked', () => {
+  const w = launchers(); w.battle(); check('(the mission waits for a launcher)', !w.flag('bridge_rpg_picked_up')); w.takes(w.p2); check('it counts, the mission looks at the tank', w.flag('bridge_rpg_picked_up') === 1 && !w.goes_on());
+  w.tick(3); w.destroyed(); w.tick(1); check('he destroys the tank and the mission goes on', w.goes_on()); check('it was counted once', w.level.f.get('tanks_killed') === 1); clean(w);
+});
+scene('The launchers: the tank is destroyed while nobody holds one', () => {
+  const w = launchers(); w.battle(); w.destroyed(); w.tick(1); check('the mission goes on', w.goes_on()); check('it was counted once', w.level.f.get('tanks_killed') === 1); clean(w);
+});
+scene('The launchers: the tank is gone before anybody sees the battle', () => {
+  const w = launchers(); w.target.gone = 1; w.battle(); check('the mission goes on', w.goes_on()); clean(w);
+});
+scene('The launchers: nobody has one, or an empty one', () => {
+  const w = launchers(); w.raise('player_sees_bridge_battle'); w.tick(3); check('no battle yet: nothing happens', !w.flag('stop_rpg_glow') && !w.flag('bridge_one_tank_destroyed'));
+  w.battle(); w.tick(10); check('the marked one goes on glowing', !w.flag('stop_rpg_glow') && !w.flag('bridge_rpg_picked_up')); w.takes(w.p2, 0); w.tick(3); check('also when player two has an empty one', !w.flag('stop_rpg_glow')); check('and the tank is not counted', !w.flag('bridge_one_tank_destroyed') && !w.flag('rus_all_tanks_dead')); clean(w);
+});
+scene('The launchers: player one has one, or somebody takes the marked one', () => {
+  for (const how of [w => w.takes(w.p1), w => { w.marked.gone = 1; w.tick(0.2); }]) { const w = launchers(); w.battle(); how(w); check('the mission looks at the tank, as before', w.flag('bridge_rpg_picked_up') === 1); w.tick(2); w.destroyed(); w.tick(1); check('and goes on when it is destroyed', w.goes_on() && w.level.f.get('tanks_killed') === 1); clean(w); }
 });
 
 // ---- the last stand ----------------------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 # Stronghold (castle): two players
 
-**Verdict: works with our script.** Without it the guards would see player two from far away and give both away, and one of the two could be locked out by a door. Seen in the running game: 85 seconds of two test players in the cellar at `into_wet_wall`, no script error, no difference (run 2026-12-23-21-03-08). The climb did not begin, and nothing else has been seen. OBSERVED means read in the game's own files or seen in that run, STAND-IN means played offline with our real scripts and the game's (stealth, revive) in a copy of the stand-in from `content/test.js`, DERIVED means concluded from code, GUESS means not checked.
+**Verdict: works with our script.** Without it the guards would see player two from far away and give both away, and one of the two could be locked out by a door. Seen in the running game: 85 seconds of two test players in the cellar at `into_wet_wall`, no script error, no difference (run 2026-12-23-21-03-08). The climb did not begin, and nothing else has been seen. OBSERVED means read in the game's own files or seen in that run, READ means only read in its files, STAND-IN means played offline with our real scripts and the game's (stealth, revive) in a copy of the stand-in from `content/test.js`, DERIVED means concluded from code, GUESS means not checked.
 
-Script: `content/src/maps/_cw3_castle.gsc`, in addition to `maps/_cw3`. The climb between the walls and the jump use `maps/_cw3_turn` (docs/SCRIPTS.md, "Own turn"). Tests: `content/tests/castle-berlin.js`, `content/tests/turn-castle.js` and `content/tests/play-castle.js` (the clock at the truck, with the game's own checkpoints).
+Script: `content/src/maps/_cw3_castle.gsc`, in addition to `maps/_cw3`. The climb between the walls and the jump use `maps/_cw3_turn` (docs/SCRIPTS.md, "Own turn"). Tests: `content/tests/castle-berlin.js`, `content/tests/turn-castle.js` and `content/tests/play-castle.js` (the clock at the truck, with the game's own checkpoints, and the cart in the kitchen).
 
 ## How it goes
 
@@ -57,6 +57,7 @@ There is no body of Yuri in the files: the mission never shows him. Price's is t
 | 10 | In the truck the mission protects only player one, and nobody could be revived | from getting in to the end nobody can be hurt; revive is off | STAND-IN |
 | 11 | The last jump and the parachute | shared camera; player one has to press use within 2 seconds, else both start again | STAND-IN for the logic |
 | 12 | **The clock at the truck** (35 seconds, from 22 seconds after somebody is in the outer courtyard). The checkpoint from before this fight waits while one is down. After a late revive it would be made with seconds left, and every try from it would fail | no checkpoint from 10 seconds after the clock began until somebody is in the truck; what waits is made there | STAND-IN |
+| 13 | **The cart in the kitchen** rolls to the way to the stairs and stops there, 933 3788. The mission lets player one walk through it while he touches it, so that it can't shut him in. It does not ask for player two | the same for player two, until the mission stops it for player one too. A safety net | OBSERVED (run 2026-12-26-11-20-33): the cart stopped on player two, pushed him 5 units and went on touching him; with our script 5 of 8 ways were free for him. Whether he would have been shut in without it was not tried |
 
 Checked and no problem (OBSERVED in the scripts): all other zones react to any player, anybody can get into the truck. Price does his own part of the fights and blows up the bridge by himself after about 9 seconds. If nobody is in the truck when its clock runs out, the mission fails, as alone.
 

@@ -27,6 +27,7 @@ run()
     level thread shield( ::on_the_gun );
     level thread no_gun_yet();
     level thread spare_him_too();
+    level thread own_tanks();
     level thread street_tank();
     level thread loose_for_a_moment();
     level thread blackout();
@@ -170,34 +171,82 @@ barrage()
     }
 }
 
+// ---- our own tanks -------------------------------------------------------------------------------
+
+// The game kills who lies shot down as soon as a moving vehicle touches him (maps\_laststand), and one dead is the end for both. Our own
+// tanks drive where the two fight: over the beach, through the alley, and down the last street up to player one. Who lies there can't get
+// out of the way. With this mark they do nothing to him, and who stands in the way goes down and does not die at once. Only maps\_laststand
+// asks for it. The enemy's tanks don't get it. READ in the scripts, not seen in the game.
+own_tanks()
+{
+    level endon( "cw3_over" );
+
+    for ( ;; )
+    {
+        foreach ( vehicle in vehicle_getarray() )
+        {
+            if ( isdefined( vehicle.script_team ) && vehicle.script_team == "allies" )
+                vehicle.dont_crush_player = 1;
+        }
+
+        wait 0.5; // new ones come all the time
+    }
+}
+
 // ---- the streets ---------------------------------------------------------------------------------
 
 // Who is inside the shops and who is in the street don't fight each other: the mission sorts everybody into groups for that.
 // maps\_cw3 gives player two the group of player one again and again. From here on he has the one of the side where he is.
 // The two triggers are thin lines along the shops, about 50 units apart: the last one he touched tells the side.
+// The mission does the same with player one. When he uses the jump key to get to player two in the shops, he touches no line: he stood under
+// the roof, the shells went on falling on him, and the mission waited for him to come in, for good (READ in the scripts). So after a jump
+// he counts as being where player two is, or on the other side when one of the lines is between the two.
 own_side()
 {
     level endon( "cw3_over" );
+    one = level.player;
     two = level.player2;
 
-    while ( !is_a_side( level.player getthreatbiasgroup() ) )
+    while ( !is_a_side( one getthreatbiasgroup() ) )
         wait 0.05;
 
     inside = getent( "streets_inside_border", "targetname" );
     outside = getent( "streets_outside_border", "targetname" );
-    side = level.player getthreatbiasgroup();
-    was = two.origin;
+    side = one getthreatbiasgroup();
+    in_street = level.streets_player_outside; // begun at the corner, player one is in the shops and has the group of the street
+    one_was = one.origin;
+    two_was = two.origin;
 
     for ( ;; )
     {
-        if ( distance( two.origin, was ) > 100 ) // he was put beside player one
-            side = level.player getthreatbiasgroup();
-        else if ( two istouching( inside ) )
-            side = "ally_inside";
-        else if ( two istouching( outside ) )
-            side = "ally_outside";
+        // More than 40 units in one step is a jump: who runs comes 14 far, and the jump key takes nobody less than 54, from 150 away to a spot
+        // 96 beside the other one.
+        if ( distance( two.origin, two_was ) > 40 ) // he was put beside player one
+        {
+            side = one getthreatbiasgroup();
+            in_street = two is_in_street( one, level.streets_player_outside, inside, outside );
 
-        was = two.origin;
+            if ( in_street && !level.streets_player_outside )
+                side = "ally_outside";
+            else if ( !in_street && level.streets_player_outside )
+                side = "ally_inside";
+        }
+        else if ( two istouching( inside ) )
+        {
+            side = "ally_inside";
+            in_street = 0;
+        }
+        else if ( two istouching( outside ) )
+        {
+            side = "ally_outside";
+            in_street = 1;
+        }
+
+        if ( distance( one.origin, one_was ) > 40 && distance( one.origin, two.origin ) < 150 ) // he was put beside player two
+            count_player_one( one is_in_street( two, in_street, inside, outside ) );
+
+        one_was = one.origin;
+        two_was = two.origin;
 
         waittillframeend; // after maps\_cw3
 
@@ -205,6 +254,48 @@ own_side()
             two setthreatbiasgroup( side );
 
         wait 0.05;
+    }
+}
+
+// self was put beside the other one, of whom in_street tells the side. Where that one stands in a door, the free spot behind him is on the other
+// side, and between the lines nothing tells from where he came. So a point goes the straight way from him to self and touches what is between them.
+// The mission asks with such a point too (delete_vehicle_corpses_in_volumes in maps\hamburg_code). The lines run along the whole front of
+// the shops and are 5 and 8 units thick (OBSERVED in the map), the point goes less than 4 at a time.
+is_in_street( other, in_street, inside, outside )
+{
+    way = self.origin - other.origin;
+
+    if ( length( way ) >= 150 )
+        return in_street; // the mission has moved him somewhere
+
+    point = spawn( "script_origin", other.origin );
+
+    for ( i = 0; i <= 40; i++ )
+    {
+        point.origin = other.origin + way * ( i * 0.025 ) + ( 0, 0, 30 );
+
+        if ( point istouching( inside ) )
+            in_street = 0;
+        else if ( point istouching( outside ) )
+            in_street = 1;
+    }
+
+    point delete();
+    return in_street;
+}
+
+// With the mission's own functions: his group, whom the shells look for, and whether there may be a checkpoint.
+count_player_one( in_street )
+{
+    if ( in_street && !level.streets_player_outside )
+    {
+        maps\hamburg_end_streets::setplayeroutside();
+        say( "player one jumped out into the street" );
+    }
+    else if ( !in_street && level.streets_player_outside )
+    {
+        maps\hamburg_end_streets::setplayerinside();
+        say( "player one jumped into the shops" );
     }
 }
 

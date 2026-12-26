@@ -25,6 +25,7 @@ after_load()
     level thread truck();
     level thread no_late_checkpoint();
     level thread climb();
+    level thread cart();
     level thread jump();
 
     // doors that close for good behind the first one: the far side of each
@@ -420,6 +421,36 @@ is_inside( spot, low, high )
     }
 
     return 1;
+}
+
+// ---- the kitchen ---------------------------------------------------------------------------------
+
+// A cart rolls to the way to the stairs and stops there. The mission lets player one walk through it while he touches it (cart_clip_failsafe), so
+// that it can't shut him in. The same for player two, for as long as the mission does it. READ; nobody has seen whether the cart really shuts in
+// a player or pushes him aside. When it pushes, all this does is that he can walk through it as player one can.
+cart()
+{
+    level endon( "cw3_over" );
+    when( "cart_stopped" );
+    level endon( "flash_grenade_spawn" );
+    clip = getent( "freezer_cart_clip", "targetname" );
+    open = 0;
+
+    while ( isdefined( clip ) )
+    {
+        if ( clip istouching( level.player2 ) )
+        {
+            clip notsolid(); // in every step: the mission makes it solid again as soon as player one steps away
+            open = 1;
+        }
+        else if ( open && !( clip istouching( level.player ) ) )
+        {
+            clip solid();
+            open = 0;
+        }
+
+        wait 0.05;
+    }
 }
 
 // ---- the truck -----------------------------------------------------------------------------------

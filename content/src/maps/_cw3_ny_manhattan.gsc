@@ -16,7 +16,7 @@ main()
 
     level.no_friendly_fire_penalty = 1; // the mission counts hits on friends for player one only; Spec Ops switches it off too
     remove_backtrack_zones();
-    take_zone( "backtrack_warn" ); // "turn around": the mission tells player one, also when the other one has run ahead. Nobody is told now; nothing happens to who goes there
+    take_zone( "backtrack_warn" ); // "turn around": the mission tells player one, also when the other one has run ahead. This zone tells nobody now, and nothing happens to who goes there. On the roof nobody_leaves_the_roof() raises the flag
     level.cw3_street = take_zone( "broad_player_kill" );
     level.cw3_burn = take_zone( "thermite_burn" );
     level.cw3_collapse = take_zone( "jammer_destruct_kill" );
@@ -304,6 +304,7 @@ same_hints()
     level.trigger_hint_string["cw3_detonate"] = level.trigger_hint_string["hint_thermite_detonate"];
     level.trigger_hint_func["cw3_detonate"] = ::no_charge_in_hand;
     level.trigger_hint_func["hint_thermite_switch"] = ::no_switch_needed; // the mission asks player one only, also when he has no detonator
+    level.trigger_hint_func["hint_hind_dmg_predator"] = ::turn_back_comes_first;
 }
 
 always()
@@ -321,6 +322,13 @@ no_charge_in_hand()
 no_switch_needed()
 {
     return common_scripts\utility::flag( "thermite_detonated" ) || !is_up( self ) || !self hasweapon( level.c4_weaponname ) || self getcurrentweapon() == level.c4_weaponname;
+}
+
+// Player one shoots at the helicopter with his rifle: the mission tells him for up to 30 seconds to use the drone, and no other line comes onto
+// his screen meanwhile. On the stairs behind the roof he has only ten (READ).
+turn_back_comes_first()
+{
+    return common_scripts\utility::flag( "backtrack_warn" ) || maps\ny_manhattan::should_break_hind_dmg_hint();
 }
 
 // self: a player
@@ -807,10 +815,12 @@ end_of_mission_watch()
         level notify( "predator_defend_complete" );
 }
 
-// The rule of the mission: who leaves the roof has ten seconds to come back. One is brought back, both fail.
+// The rule of the mission: who leaves the roof has ten seconds to come back. One is brought back, both fail. Both read the mission's
+// "Turn back" from the first moment they are down there together, as one who plays alone does. Its own watch, which raised this flag, is ended above (READ).
 nobody_leaves_the_roof()
 {
     level endon( "cw3_over" );
+    told = 0;
     gone = [];
     gone[0] = 0;
     gone[1] = 0;
@@ -818,6 +828,10 @@ nobody_leaves_the_roof()
     while ( !common_scripts\utility::flag( "predator_defend_complete" ) )
     {
         wait 0.5;
+
+        if ( common_scripts\utility::flag( "predator_defend_complete" ) )
+            break; // won in this half second: nobody fails any more
+
         common_scripts\utility::flag_clear( "predator_player_ranaway" );
 
         for ( i = 0; i < 2; i++ )
@@ -828,9 +842,22 @@ nobody_leaves_the_roof()
                 gone[i] = 0;
         }
 
+        if ( gone[0] == 0 || gone[1] == 0 )
+        {
+            told = 0;
+            common_scripts\utility::flag_clear( "backtrack_warn" ); // the words go from both screens
+        }
+        else if ( !told ) // not the flag: the mission's watch may have raised it in the moment before it was ended, and tells player one alone
+        {
+            told = 1;
+            common_scripts\utility::flag_set( "backtrack_warn" ); // the mission shows them to player one
+            level.player2 maps\_utility::display_hint( "hint_backtrack" );
+        }
+
         if ( gone[0] >= 10 && gone[1] >= 10 )
         {
             say( "both left the roof" );
+            common_scripts\utility::flag_clear( "backtrack_warn" );
             setdvar( "ui_deadquote", &"NY_MANHATTAN_BRAVO_KILLED" );
             maps\_utility::missionfailedwrapper();
             return;
@@ -842,6 +869,8 @@ nobody_leaves_the_roof()
                 gone[i] = 0;
         }
     }
+
+    common_scripts\utility::flag_clear( "backtrack_warn" ); // the way down is free now
 }
 
 // The way back down starts north of the roof.

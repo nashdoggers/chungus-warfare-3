@@ -19,6 +19,7 @@ after_load()
     level thread up_for_scenes();
     level thread mask();
     level thread rooftops();
+    level thread ledge();
     level thread shots_wake_them();
     level thread air_strikes();
 }
@@ -148,6 +149,29 @@ rooftops()
     level.player2 enableweapons();
     when( "flag_bookstore_spray_moment" );
     level.player2 setmovespeedscale( 1 );
+}
+
+// On the ledge between the roofs the mission ties player one to a guide and takes his gun (player_shimmy in paris_a_code). It ends that guide
+// when somebody gets to the stairs behind the roofs, wherever player one is, and only the guide itself would let him go: he hung there for good,
+// and then player two with him. That takes a player two who is there within the first 0.6 seconds of the ledge, before maps\_cw3 fetches
+// him (READ in the scripts). Player one goes on beside him: without the guide he would fall, and since player two's jump over the gap the
+// zone below no longer ends it at once.
+ledge()
+{
+    level endon( "cw3_over" );
+    level waittill( "player_shimmy_stop" );
+
+    if ( !( level.player islinked() ) )
+        return;
+
+    level.player unlink();
+    level.player maps\paris_shared::player_control_on();
+
+    while ( !( level.player maps\_cw3::move_beside( level.player2 ) ) ) // player two is in the air
+        wait 0.05;
+
+    level.player.cw3_jumped = 1; // maps\_cw3 asks for it: player two stays where he is
+    maps\_cw3::say( "player one is let go on the ledge and put beside player two" );
 }
 
 // Until the first shot the Russians ignore everybody. The mission only listens for player one's shots.

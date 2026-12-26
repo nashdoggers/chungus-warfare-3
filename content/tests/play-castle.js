@@ -1,10 +1,10 @@
 'use strict';
-// Stronghold (castle): the clock at the truck, with one of two down in the fight before it. The mission's own clock runs here
-// (maps/castle_courtyard_battle) and the game's own checkpoints (maps/_autosave). Nobody shoots; who gets into the truck is a flag.
+// Stronghold (castle): the clock at the truck, with one of two down in the fight before it, and the cart in the kitchen. The mission's own clock
+// (maps/castle_courtyard_battle), its own cart (maps/castle_kitchen_battle) and the game's own checkpoints (maps/_autosave) run here. Nobody shoots; who gets into the truck is a flag.
 const T = require('../standin.js'), { parse, Obj, Arr, V, list, trees, check, scene, clean, done } = T;
 T.zones.push('castle.ff');
 trees.set('maps/_audio', parse('aud_send_msg( message, more )\n{\n}\nset_deathsdoor()\n{\n}\nrestore_after_deathsdoor()\n{\n}\n')); // no sound here
-const FLAGS = ['player_landed', 'inside_security_office', 'entered_security_office_cage', 'exited_prison', 'get_to_escape_truck', 'player_entering_truck', 'truck_goes_off_road', 'game_saving', '_radiation_poisoning'];
+const FLAGS = ['player_landed', 'inside_security_office', 'entered_security_office_cage', 'exited_prison', 'get_to_escape_truck', 'player_entering_truck', 'truck_goes_off_road', 'game_saving', '_radiation_poisoning', 'cart_stopped', 'flash_grenade_spawn'];
 
 function level() {
   const w = T.playedGame({ script: 'castle', template: 'castle', start: 'courtyard_battle', prepare: w => {
@@ -52,5 +52,32 @@ scene('He gets up early', () => {
 scene('Nobody gets into the truck', () => { const w = level(); w.zone(); w.tick(40); check('the mission fails as before', w.failed()); });
 scene('Started in the truck', () => {
   const w = level(); w.raise('get_to_escape_truck'); w.truck(); w.tick(60); check('checkpoints as ever', w.made().length === 1 && !w.level.f.has('savehere'), JSON.stringify(w.saves)); clean(w);
+});
+
+// ---- the cart in the kitchen -------------------------------------------------------------------------------
+// The mission's own cart_clip_failsafe looks after player one. The cart stands at 933 3788.
+const IN = V(933, 3788, 0), AWAY = V(700, 4000, 0), AWAY_TOO = V(640, 4000, 0);
+function kitchen() {
+  const w = level(), E = w.engine, clip = new Obj('script_brushmodel'); clip.f.set('origin', IN); w.ents.freezer_cart_clip = clip; w.solid = 1;
+  E.solid = s => { if (s === clip) w.solid = 1; }; E.notsolid = s => { if (s === clip) w.solid = 0; };
+  E.istouching = (s, p) => +(s === clip && Math.abs(w.org(p).v[0] - 933) < 40 && Math.abs(w.org(p).v[1] - 3788) < 40);
+  w.put = (one, two) => { w.p1.f.set('origin', one); w.tick(0.05); w.p2.f.set('origin', two); };
+  w.put(AWAY, AWAY_TOO); w.thread(w.fn('maps/castle_kitchen_battle', 'cart_clip_failsafe'), w.level, [clip]); w.tick(1); return w;
+}
+scene('The cart stops where player two stands', () => {
+  const w = kitchen(); w.put(AWAY, IN); w.tick(1); check('(it still rolls)', w.solid === 1); w.raise('cart_stopped'); w.tick(0.1); check('he can walk out of it', w.solid === 0); w.tick(5); check('however long he takes', w.solid === 0);
+  w.put(AWAY, AWAY_TOO); w.tick(0.1); check('then it is solid again', w.solid === 1); clean(w);
+});
+scene('Both are in it, and player one steps away first', () => {
+  const w = kitchen(); w.put(IN, IN); w.raise('cart_stopped'); w.tick(2); w.put(AWAY, IN); let shut = 0; w.tick(3, () => { shut = w.solid ? shut + 1 : 0; if (shut > 1) w.shut_in = 1; }); check('it does not shut in player two', !w.shut_in && w.solid === 0);
+  w.put(AWAY, AWAY_TOO); w.tick(0.1); check('then it is solid again', w.solid === 1); clean(w);
+});
+scene('Both are in it, and player two steps away first', () => {
+  const w = kitchen(); w.put(IN, IN); w.raise('cart_stopped'); w.tick(2); w.put(IN, AWAY_TOO); w.tick(3); check('it does not shut in player one', w.solid === 0); w.put(AWAY, AWAY_TOO); w.tick(1); check('then it is solid again', w.solid === 1); clean(w);
+});
+scene('Nobody is in it, or player one alone', () => {
+  const w = kitchen(); let calls = 0; const { solid, notsolid } = w.engine; w.raise('cart_stopped'); w.engine.solid = s => { calls++; solid(s); }; w.engine.notsolid = s => { calls++; notsolid(s); };
+  w.tick(5); check('nobody touches the cart', calls === 0); w.put(IN, AWAY_TOO); w.tick(3); check('player one: the mission does it, once', w.solid === 0 && calls === 1, calls); w.put(AWAY, AWAY_TOO); w.tick(1); check('and takes it back, once', w.solid === 1 && calls === 2, calls);
+  w.raise('flash_grenade_spawn'); w.put(AWAY, IN); w.tick(1); check('(they are gone from there: it is over)', calls === 2, calls); clean(w);
 });
 done();

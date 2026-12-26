@@ -1,4 +1,4 @@
 // The version of the mod, for the DLL, the launcher and the package. Both PCs need the same one.
 #pragma once
-#define CW3_VERSION "0.7.0"
-#define CW3_VERSION_NUMBERS 0, 7, 0, 0
+#define CW3_VERSION "0.7.1"
+#define CW3_VERSION_NUMBERS 0, 7, 1, 0

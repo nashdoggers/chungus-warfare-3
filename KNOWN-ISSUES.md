@@ -1,6 +1,6 @@
 # Known issues
 
-For version 0.7.0, state of 25 December 2026.
+For version 0.7.1, state of 26 December 2026.
 
 "Seen" means that somebody saw it in the running game. "Test program" means two copies of the game on one PC, steered by a program, mostly with players who cannot die.
 

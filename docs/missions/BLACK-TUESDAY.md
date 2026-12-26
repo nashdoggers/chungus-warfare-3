@@ -85,6 +85,7 @@ Seen in the game on 2026-12-24: the end, a hit by player two, his place for the 
 - OBSERVED (level file, pictures): pale blocks that belong to the map lie hidden inside the crashed Humvee behind the start, the car itself does not belong to the map. Only the intro puts the car around them. At every other start point our script does it, or they hang in the air. The knife and the rifle of the intro are hidden there.
 - The open street in front of the exchange, until its guards are dead: after 3 seconds a rocket, then 10 damage every 0.1 s until the player is out. Who comes to help a downed partner is spared while he lies there, then both have 3 seconds. STAND-IN only.
 - When player two plants the charge at the jammer, he gets both hints (set it off, switch to the detonator) and player one gets none. STAND-IN only.
+- The stairs behind the roof, during the drone part: one there for 10 seconds is brought back to the other one. Both there for 10 seconds: the mission fails, as when one plays alone. Since 25 December both read the mission's "Turn back" from the first moment; before, nothing announced it, because the mission's own watch is ended for two. When player one shoots at the helicopter with his rifle, the mission tells him for up to 30 seconds to use the drone; that line gives way to "Turn back". When the fight is won in the last half second, nobody fails any more. Who steers the drone does not count as gone. STAND-IN only (`content/tests/manhattan.js`).
 
 ## Checked
 

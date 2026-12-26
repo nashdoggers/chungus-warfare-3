@@ -29,6 +29,7 @@ after_load()
     level thread goggles();
     level thread fall();
     level thread rope();
+    level thread launcher();
     level thread tank_flag();
     level thread tank_zone( "trig_bridge_kill_player", ( 1040, -312, -96 ), ( 1984, -64, 80 ) );
     level thread collapse();
@@ -751,6 +752,52 @@ wait_for_flag( name )
         wait 0.25;
 
     common_scripts\utility::flag_wait( name );
+}
+
+// ---- the tank on the bridge ------------------------------------------------------------------------
+
+// Five launchers lie there and one of them is marked. The mission waits until player one holds a loaded one or the marked one is gone, and only
+// then does it look at the tank (READ in destroy_tanks_objective, berlin_code). When player two takes another one and destroys the tank, nobody
+// counts it and the mission stands still. So a launcher of player two counts as one of player one does, and a tank that is gone ends the waiting.
+launcher()
+{
+    level endon( "cw3_over" );
+    wait_for_flag( "player_sees_bridge_battle" );
+
+    while ( !common_scripts\utility::flag( "rus_all_tanks_dead" ) && !bridge_tank_is_gone() )
+    {
+        if ( !common_scripts\utility::flag( "stop_rpg_glow" ) && level.player2 has_a_launcher() )
+        {
+            say( "player two has a launcher for the tank on the bridge" );
+            common_scripts\utility::flag_set( "stop_rpg_glow" );
+        }
+
+        wait 0.05;
+    }
+
+    common_scripts\utility::flag_set( "stop_rpg_glow" );
+    common_scripts\utility::flag_set( "bridge_one_tank_destroyed" ); // the last enemies there wait for it, and the mission sets it only for a tank it has looked at
+}
+
+// Before the battle there is no list yet. The mission asks for the tank in the same way.
+bridge_tank_is_gone()
+{
+    if ( !isdefined( level.rus_tanks ) )
+        return 0;
+
+    tank = level.rus_tanks[0];
+    return !isdefined( tank ) || !isalive( tank );
+}
+
+has_a_launcher()
+{
+    foreach ( weapon in self getweaponslistprimaries() )
+    {
+        if ( ( weapon == "rpg_player" || weapon == "rpg" ) && self getammocount( weapon ) > 0 )
+            return 1;
+    }
+
+    return 0;
 }
 
 // ---- the tanks that shoot player one ---------------------------------------------------------------
